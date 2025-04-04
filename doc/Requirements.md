@@ -39,7 +39,15 @@ Version: V1 - description of Geocontrol as described in the swagger
 GeoControl is a software system designed for monitoring physical and environmental variables in various contexts: from hydrogeological analyses of mountain areas to the surveillance of historical buildings, and even the control of internal parameters (such as temperature or lighting) in residential or working environments.
 
 # Business Model 
-Funded by Union of Mountain Communities of the Piedmont region, sold as a license to public or private entities.
+Funded by Union of Mountain Communities of the Piedmont region, sold as a license to public or private entities. 
+The license is sold separatly between public and private, with a free trial of a week for private.
+There 3 types of license:
+  - free trial license, duration of 1 week, the number of devices is limited to 1 network, 2 Gateway of max 4 sensors.
+  After the week is neccesary to buy one of the other 2 license to access the app.
+  - base license, duration of 1 year, the number of devices is limited to 1 network, 20 Gateway of max 100 sensors
+  After the year is necessary to renew the license or buy a enterprise one.
+  - enterprise license, duration of 1 year, the number of devices is not limited.
+  After the year is necessary to renew the license.
 
 # Stakeholders
 
@@ -50,45 +58,51 @@ Funded by Union of Mountain Communities of the Piedmont region, sold as a licens
 | IT Company |  |
 | Data Analysis Business||
 | Hardware Productor Company||
-<!-- | System Admin | User with full access to all system functionalities, including user management, networks, gateways, and sensors|
-| Operator | User with permissions to manage networks, gateways, sensors, and measurements, but without access to user or system-wide configuration management|
-| Viewer | Read-only user who can consult data, configurations, and measurements but cannot modify any system elements | -->
+| Third-Party Services||
+
 
 # Context Diagram and interfaces
 
 ## Context Diagram
 
-\<Define here Context diagram using UML use case diagram>
 ```plantuml
 @startuml
 left to right direction
-Rectangle System {
-(GEOCONTROL)
+
+' Blocco principale System
+rectangle System {
+  (GEOCONTROL)
 }
 
-:Admin: ----> (GEOCONTROL)
+' Sistema esterno rappresentato come rettangolo
+rectangle "Payment System"
 
-:Operator: ----> (GEOCONTROL)
+' Attori
+:Admin: ---- (GEOCONTROL)
+:Operator: ---- (GEOCONTROL)
+:Viewer: ---- (GEOCONTROL)
+(GEOCONTROL) ---- :Enviroment:
 
-:Viewer: ----> (GEOCONTROL)
-
-(GEOCONTROL) <---- :Ambiente:
+(GEOCONTROL) ---- "Payment System"
 @enduml
+
 ```
-\<actors are a subset of stakeholders>
 
 ## Interfaces
 
-\<describe here each interface in the context diagram>
 
 
 |   Actor   | Logical Interface | Physical Interface |
 | :-------: | :---------------: | :----------------: |
-| Actor x.. |                   |                    |
+| Admin | GUI | Internet Connection, Web Browser, Dekstop App |
+| Operator  | GUI | Internet Connection (via API), PC |
+| Viewer | GUI | Internet Connection, Web browser, PC |
+| Enviroment | Indirect interaction through sensor detection | Sensors | 
 
 # Stories and personas
 
 \<A Persona is a realistic impersonation of an actor. Define here a few personas and describe in plain text how a persona interacts with the system>
+
 
 \<Persona is-an-instance-of actor>
 
@@ -104,9 +118,18 @@ Rectangle System {
 
 |  ID   | Description |
 | :---: | :---------: |
-|  FR1  |             |
-|  FR2  |             |
-| FRx.. |             |
+|  FR1 | Accounts Management |
+|  FR2 | Sensors Management |
+|  FR3 | Gateways Management |
+|  FR4 | Networks Management |
+|  FR5 | Measurements Management |
+|  FR6 | Computing Management |
+|  FR7 | License Management |
+|  FR7.1| |
+|  FR8 | Payment Management |
+|  FR8.1 | Payment Request |
+
+
 
 ## Non Functional Requirements
 
