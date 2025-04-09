@@ -112,24 +112,61 @@ rectangle "Payment System"
 
 ## Functional Requirements
 
-\<In the form DO SOMETHING, or VERB NOUN, describe high level capabilities of the system>
-
-\<they match to high level use cases>
-
 |  ID   | Description |
 | :---: | :---------: |
-|  FR1 | Accounts Management |
-|  FR2 | Sensors Management |
-|  FR3 | Gateways Management |
-|  FR4 | Networks Management |
-|  FR5 | Measurements Management |
-|  FR6 | Computing Management |
-|  FR7 | License Management |
-|  FR7.1| |
-|  FR8 | Payment Management |
+|  __FR1__ | __Accounts Management__ |
+| FR1.1| User sign-up |
+| FR1.2| Login |
+| FR1.2.1| Authentication |
+| FR1.3| Logout |
+| FR1.4| Change password (?)|
+| FR1.5| Delete account |
+|  __FR2__ | __Sensors Management__ |
+| FR2.1| Create a new sensor for a gateway |
+| FR2.2| Update a sensor |
+| FR2.3| Retrieve a specific sensor |
+| FR2.4| Retrieve all sensors of a gateway |
+| FR2.5| Delete a sensor |
+|  __FR3__ | __Gateways Management__ |
+| FR3.1| Create a new gateway for a network |
+| FR3.2| Update a gateway |
+| FR3.3| Retrieve a specific gateway |
+| FR3.3| Retrieve all gateways of a network |
+| FR3.4| Delete a gateway |
+|  __FR4__ | __Networks Management__ |
+| FR4.1| Create a new network |
+| FR4.2| Update a network |
+| FR4.3| Retrieve a specific network |
+| FR4.4| Retrieve all networks |
+| FR4.5| Delete a network |
+|  __FR5__ | __Measurements and Statistics Management__ |
+| FR5.1| Store measurements for a sensor |
+| FR5.2| Retrieve measurements for a set of sensors of a specific network |
+| FR5.3|Retrieve only statistics for a set of sensors of a specific network |
+| FR5.4|Retrieve only outliers measurements for a set of sensors of a specific network |
+| FR5.5| Retrieve measurements for a specific sensor |
+| FR5.6| Retrieve statistics for a specific sensor |
+| FR5.7| Retrieve only outliers measurements for a specific sensor |
+| FR5.8 | Update a measurement (?)|
+| FR5.9 | Delete a measurement (?)| 
+|  __FR6__ | __Stats Computing Management__ |
+| FR6.1| Compute mean|
+| FR6.2| Compute variance|
+| FR6.3| Compute outlier|
+| FR6.4| Store stats (?)|
+| FR6.5| Update stats (?)|
+| FR6.6| Delete stats (?)|
+|__FR7__| __Users and Operators Management__|
+| FR7.1| Show all users|
+| FR7.2| Show a specific user|
+| FR7.3| Delete a specific user|
+|  __FR8__ | __License Management__ |
+|  FR7.1| Create license|
+|  FR7.2| Update license|
+|  FR7.3| License authentication|
+|  __FR9__ | __Payment Management__ |
 |  FR8.1 | Payment Request |
-
-
+|  FR8.2 | Provide info payment |
 
 ## Non Functional Requirements
 
@@ -137,10 +174,11 @@ rectangle "Payment System"
 
 |   ID    | Type (efficiency, reliability, ..) | Description | Refers to |
 | :-----: | :--------------------------------: | :---------: | :-------: |
-|  NFR1   |                                    |             |           |
-|  NFR2   |                                    |             |           |
-|  NFR3   |                                    |             |           |
-| NFRx .. |                                    |             |           |
+|  NFR1   | Reliability | No more than six measurements per year, per sensor, are lost.| FR5,FR6 |
+|  NFR2   | Security |  The system must implement a token-based authentication mechanism with distinct user roles (Admin, Operator, Viewer), ensuring that only authorised users can access the corresponding functionalities.|FR1,FR2,FR3,FR4,FR5,FR6,FR7,FR8|
+|  NFR3   | Usability |All timestamps must be in ISO 8601, saved in UTC, with the possibility of local client-side conversion.|FR5,FR6,FR7,FR8,FR9|
+|NFR4|Usability|A new operator/admin must be able to perform the main operations (such as network, gateway and sensor management) within 2 hours of training.|FR2,FR3,FR4,FR7|
+|NFR6|Efficiency|The reading frequency of the sensors is one measurement every 10 minutes; the system must automatically detect and report any anomalies in the frequency.|FR5,FR6|
 
 # Use case diagram and use cases
 
