@@ -6,14 +6,14 @@ Version: V1 - description of Geocontrol as described in the swagger
 
 | Version number | Change |
 | :------------: | :----: |
-|                |        |
+| 1.0.1 | Added description as proposted by the team |
 
 # Contents
 
 - [Requirements Document - GeoControl](#requirements-document---geocontrol)
 - [Contents](#contents)
 - [Informal description](#informal-description)
-- [Business model](#business-model)
+- [Business Model](#business-model)
 - [Stakeholders](#stakeholders)
 - [Context Diagram and interfaces](#context-diagram-and-interfaces)
   - [Context Diagram](#context-diagram)
@@ -24,12 +24,34 @@ Version: V1 - description of Geocontrol as described in the swagger
   - [Non Functional Requirements](#non-functional-requirements)
 - [Use case diagram and use cases](#use-case-diagram-and-use-cases)
   - [Use case diagram](#use-case-diagram)
-    - [Use case 1, UC1](#use-case-1-uc1)
+    - [Use case 1, UC1 Login](#use-case-1-uc1-login)
       - [Scenario 1.1](#scenario-11)
       - [Scenario 1.2](#scenario-12)
-      - [Scenario 1.x](#scenario-1x)
-    - [Use case 2, UC2](#use-case-2-uc2)
-    - [Use case x, UCx](#use-case-x-ucx)
+    - [Use case 2, UC2 Create User](#use-case-2-uc2-create-user)
+    - [Use case 3, UC3 View All User Details](#use-case-3-uc3-view-all-user-details)
+    - [Use case 4, UC4 View User Details](#use-case-4-uc4-view-user-details)
+    - [Use case 5, UC5 Delete User](#use-case-5-uc5-delete-user)
+    - [Use case 6, UC6 View All Networks](#use-case-6-uc6-view-all-networks)
+    - [Use case 7, UC7 View a Specific Networks](#use-case-7-uc7-view-a-specific-networks)
+    - [Use case 8, UC8 Create a Network](#use-case-8-uc8-create-a-network)
+    - [Use case 9, UC9 Delete a Network](#use-case-9-uc9-delete-a-network)
+    - [Use case 10, UC10 View all Gateway of a Network](#use-case-10-uc10-view-all-gateway-of-a-network)
+    - [Use case 11, UC11 View a Gateway of a Network](#use-case-11-uc11-view-a-gateway-of-a-network)
+    - [Use case 12, UC12 Delete a Gateway](#use-case-12-uc12-delete-a-gateway)
+    - [Use case 13, UC13 Update a Gateway](#use-case-13-uc13-update-a-gateway)
+    - [Use case 14, UC14 Create a Gateway](#use-case-14-uc14-create-a-gateway)
+    - [Use case 15, UC15 View all Sensor of a Gateway](#use-case-15-uc15-view-all-sensor-of-a-gateway)
+    - [Use case 16, UC16 View a Specific Sensor of a Gateway](#use-case-16-uc16-view-a-specific-sensor-of-a-gateway)
+    - [Use case 17, UC17 Delete a Sensor](#use-case-17-uc17-delete-a-sensor)
+    - [Use case 18, UC18 Update a Sensor](#use-case-18-uc18-update-a-sensor)
+    - [Use case 19, UC19 Create a Sensor](#use-case-19-uc19-create-a-sensor)
+    - [Use case 20, UC20 View Outliers of a Sensor](#use-case-20-uc20-view-outliers-of-a-sensor)
+    - [Use case 21, UC21 View Measurements of a Sensor](#use-case-21-uc21-view-measurements-of-a-sensor)
+    - [Use case 22, UC22 View All Stats of a Sensor](#use-case-22-uc22-view-all-stats-of-a-sensor)
+    - [Use case 23, UC23 View Measurements of a Network](#use-case-23-uc23-view-measurements-of-a-network)
+    - [Use case 24, UC24 View all stats of a Network](#use-case-24-uc24-view-all-stats-of-a-network)
+    - [Use case 25, UC25 View Outliers of a Network](#use-case-25-uc25-view-outliers-of-a-network)
+    - [Use case 26, UC26 Store Measurement of a Sensor](#use-case-26-uc26-store-measurement-of-a-sensor)
 - [Glossary](#glossary)
 - [System Design](#system-design)
 - [Deployment Diagram](#deployment-diagram)
@@ -53,12 +75,11 @@ There 3 types of license:
 
 | Stakeholder name  | Description |
 | :--------------:  | :---------: |
-| Union of Mountain Communities of the Piedmont region   |             |
+| Union of Mountain Communities of the Piedmont region   | Entity that funded the project and receives the functional application |
 | Entity | Private or public company requiring continuous monitoring of physical parameters in various contexts.|
-| IT Company |  |
-| Data Analysis Business||
-| Hardware Productor Company||
-| Third-Party Services||
+| IT Company | Company that develops and sells the GeoControl application |
+| Hardware Productor Company| Company that sells sensor and gateway compatible with GeoControl App|
+| Third-Party Services| External payment service integrated into the platform |
 
 
 # Context Diagram and interfaces
@@ -90,14 +111,13 @@ rectangle "Payment System"
 
 ## Interfaces
 
-
-
 |   Actor   | Logical Interface | Physical Interface |
 | :-------: | :---------------: | :----------------: |
 | Admin | GUI | Internet Connection, Web Browser, Dekstop App |
 | Operator  | GUI | Internet Connection (via API), PC |
 | Viewer | GUI | Internet Connection, Web browser, PC |
 | Enviroment | Indirect interaction through sensor detection | Sensors | 
+| Payment System| Paypal, VISA | Internet Connection (API) |
 
 # Stories and personas
 Stories and personas
@@ -131,12 +151,6 @@ La sua startup ha creato una nuova linea di sensori ambientali e sta testando l�
 Lavora a stretto contatto con Serena (la freelance) e altri tecnici sul territorio per verificare che tutto funzioni perfettamente.
 Ha creato uno script che simula i dati dei sensori per testare il comportamento del sistema in condizioni estreme.
 Dice che GeoControl è uno dei pochi software con cui “non ti viene voglia di riscrivere tutto da zero”.
-\<A Persona is a realistic impersonation of an actor. Define here a few personas and describe in plain text how a persona interacts with the system>
-
-
-\<Persona is-an-instance-of actor>
-
-\<stories will be formalized later as scenarios in use cases>
 
 # Functional and non functional requirements
 
@@ -172,35 +186,31 @@ Dice che GeoControl è uno dei pochi software con cui “non ti viene voglia di 
 |  __FR5__ | __Measurements and Statistics Management__ |
 | FR5.1| Store measurements for a sensor |
 | FR5.2| Retrieve measurements for a set of sensors of a specific network |
-| FR5.3|Retrieve only statistics for a set of sensors of a specific network |
-| FR5.4|Retrieve only outliers measurements for a set of sensors of a specific network |
+| FR5.3| Retrieve only statistics for a set of sensors of a specific network |
+| FR5.4| Retrieve only outliers measurements for a set of sensors of a specific network |
 | FR5.5| Retrieve measurements for a specific sensor |
 | FR5.6| Retrieve statistics for a specific sensor |
 | FR5.7| Retrieve only outliers measurements for a specific sensor |
-| FR5.8 | Update a measurement (?)|
-| FR5.9 | Delete a measurement (?)| 
 |  __FR6__ | __Stats Computing Management__ |
 | FR6.1| Compute mean|
 | FR6.2| Compute variance|
-| FR6.3| Compute outlier|
+| FR6.3| Identify outlier|
 | FR6.4| Store stats (?)|
 | FR6.5| Update stats (?)|
 | FR6.6| Delete stats (?)|
-|__FR7__| __Users and Operators Management__|
+|__FR7__| __Users Management__|
 | FR7.1| Show all users|
 | FR7.2| Show a specific user|
 | FR7.3| Delete a specific user|
 |  __FR8__ | __License Management__ |
-|  FR7.1| Create license|
-|  FR7.2| Update license|
-|  FR7.3| License authentication|
+|  FR7.1| Create license (?)|
+|  FR7.2| Update license (?)|
+|  FR7.3| License authentication (?)|
 |  __FR9__ | __Payment Management__ |
-|  FR8.1 | Payment Request |
-|  FR8.2 | Provide info payment |
+|  FR8.1 | Payment Request (?)|
+|  FR8.2 | Provide info payment (?)|
 
 ## Non Functional Requirements
-
-\<Describe constraints on functional requirements>
 
 |   ID    | Type (efficiency, reliability, ..) | Description | Refers to |
 | :-----: | :--------------------------------: | :---------: | :-------: |
@@ -218,46 +228,90 @@ Dice che GeoControl è uno dei pochi software con cui “non ti viene voglia di 
 
 \<next describe here each use case in the UCD>
 
-### Use case 1, UC1
+### Use case 1, UC1 Login
 
-| Actors Involved  |                                                                      |
-| :--------------: | :------------------------------------------------------------------: |
-|   Precondition   | \<Boolean expression, must evaluate to true before the UC can start> |
-|  Post condition  |  \<Boolean expression, must evaluate to true after UC is finished>   |
-| Nominal Scenario |         \<Textual description of actions executed by the UC>         |
-|     Variants     |                      \<other normal executions>                      |
-|    Exceptions    |                        \<exceptions, errors >                        |
+| Actors Involved |  User |
+| :---: | :---: |
+| Precondition | User is not logged in the system |
+|  | User has already been registered into the system |
+| Post Condition | User is logged in |
+| Nominal Scenario | Scenario 1.1 |
+| Variants |  |
+| Exceptions |  |
 
-##### Scenario 1.1
+#### Scenario 1.1
 
-\<describe here scenarios instances of UC1>
+| Scenario 1.1 |  |
+| --- | --- |
+| Precondition | User is registered in the system |
+| Post Condition | User is logged in |
+| Step# | Description |
+| 1 | System asks for username and password |
+| 2 | User inserts username and password |
+| 3 | System reads values and compares with registration credentials |
+| 4 | If they match, User is Authenticated |
 
-\<a scenario is a sequence of steps that corresponds to a particular execution of one use case>
+#### Scenario 1.2
 
-\<a scenario is a more formal description of a story>
+| Scenario 1.2 |  |
+| --- | --- |
+| Precondition | User is not registered in the system |
+| Post Condition | User is not logged in |
+| Step# | Description |
+| 1 | System asks for username and password |
+| 2 | User inserts username and password |
+| 3 | System reads values and compares with registration credentials |
+| 4 | No match is found, so the system throws an error |
 
-\<only relevant scenarios should be described>
+### Use case 2, UC2 Create User
 
-|  Scenario 1.1  |                                                                            |
-| :------------: | :------------------------------------------------------------------------: |
-|  Precondition  | \<Boolean expression, must evaluate to true before the scenario can start> |
-| Post condition |  \<Boolean expression, must evaluate to true after scenario is finished>   |
-|     Step#      |                                Description                                 |
-|       1        |                                                                            |
-|       2        |                                                                            |
-|      ...       |                                                                            |
+### Use case 3, UC3 View All User Details
 
-##### Scenario 1.2
+### Use case 4, UC4 View User Details
 
-##### Scenario 1.x
+### Use case 5, UC5 Delete User
 
-### Use case 2, UC2
+### Use case 6, UC6 View All Networks
 
-..
+### Use case 7, UC7 View a Specific Networks
 
-### Use case x, UCx
+### Use case 8, UC8 Create a Network
 
-..
+### Use case 9, UC9 Delete a Network
+
+### Use case 10, UC10 View all Gateway of a Network
+
+### Use case 11, UC11 View a Gateway of a Network
+
+### Use case 12, UC12 Delete a Gateway
+
+### Use case 13, UC13 Update a Gateway
+<!-- -->
+### Use case 14, UC14 Create a Gateway
+
+### Use case 15, UC15 View all Sensor of a Gateway
+
+### Use case 16, UC16 View a Specific Sensor of a Gateway
+
+### Use case 17, UC17 Delete a Sensor
+
+### Use case 18, UC18 Update a Sensor
+
+### Use case 19, UC19 Create a Sensor
+
+### Use case 20, UC20 View Outliers of a Sensor
+
+### Use case 21, UC21 View Measurements of a Sensor
+
+### Use case 22, UC22 View All Stats of a Sensor
+
+### Use case 23, UC23 View Measurements of a Network
+
+### Use case 24, UC24 View all stats of a Network
+
+### Use case 25, UC25 View Outliers of a Network
+
+### Use case 26, UC26 Store Measurement of a Sensor
 
 # Glossary
 
