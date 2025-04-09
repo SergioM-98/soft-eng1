@@ -100,7 +100,37 @@ rectangle "Payment System"
 | Enviroment | Indirect interaction through sensor detection | Sensors | 
 
 # Stories and personas
+Stories and personas
+Persona 1 – Davide, tecnico della protezione ambientale locale (Operator)
+Davide lavora per una piccola Unione Montana del Piemonte, ed è sempre in giro tra boschi, vallate e sentieri pericolosi.
+Usa GeoControl principalmente dal suo laptop mentre è in ufficio, ma gli capita spesso di connettersi dal tablet mentre è sul campo, per controllare in tempo reale cosa stanno rilevando i sensori sulle frane.
+Un giorno, grazie a un alert ricevuto mentre stava tornando a casa, ha potuto anticipare l’intervento su una zona che stava cedendo, evitando danni a una strada comunale.
 
+Persona 2 – Serena, ingegnera freelance per il restauro di edifici antichi (Admin)
+Serena è una libera professionista molto apprezzata che lavora tra Torino e il Monferrato.
+Sta seguendo il monitoraggio di un campanile del ‘700, dove ha installato alcuni sensori di vibrazione e inclinazione.
+Utilizza GeoControl per gestire la rete, visualizzare le anomalie, e far partire le analisi automatiche.
+Ha scelto la licenza base perché è sufficiente per il numero limitato di sensori, ma ha già avuto un’occasione in cui avrebbe voluto avere più flessibilità: “Mi sa che passo all’enterprise”, ci ha detto durante un workshop.
+
+Persona 3 – Nico, residente curioso con voglia di capire cosa succede sotto casa (Viewer)
+Nico ha 24 anni e abita in una casa in collina dove da anni si parla di “frane potenziali”.
+Quando ha scoperto che il Comune ha iniziato a usare GeoControl, si è registrato con un profilo Viewer per tenere d’occhio la situazione.
+Non ha accesso a tutto, ma gli basta per vedere i grafici dell’umidità del terreno e l’inclinazione rilevata dai sensori vicino casa sua.
+Dice che controllare quei dati lo fa sentire “un po’ come se avessi una centrale operativa in tasca”.
+
+Persona 4 – Valentina, imprenditrice agricola che vuole innovare (Admin - Free Trial)
+Valentina gestisce una serra hi-tech nelle Langhe dove coltiva erbe officinali.
+Ha attivato la licenza di prova di GeoControl per capire se può davvero aiutarla a migliorare i cicli di crescita e risparmiare sull’irrigazione.
+Nel giro di 3 giorni ha già collegato 2 gateway con sensori di temperatura e umidità, e ha iniziato a farsi mandare dei report automatici via email.
+Dice che il sistema le dà una sensazione di controllo totale, e le piace che “non è una di quelle robe dove devi chiamare l’assistenza ogni 10 minuti”.
+Se tutto va bene, intende attivare una licenza annuale prima della fine della settimana.
+
+Persona 5 – Edoardi, sviluppatore hardware di una startup tech di Torino (Third-party service)
+Edo ha 29 anni, barba lunga e passione per le cose che “parlano tra loro”.
+La sua startup ha creato una nuova linea di sensori ambientali e sta testando l’integrazione con GeoControl tramite le API pubbliche.
+Lavora a stretto contatto con Serena (la freelance) e altri tecnici sul territorio per verificare che tutto funzioni perfettamente.
+Ha creato uno script che simula i dati dei sensori per testare il comportamento del sistema in condizioni estreme.
+Dice che GeoControl è uno dei pochi software con cui “non ti viene voglia di riscrivere tutto da zero”.
 \<A Persona is a realistic impersonation of an actor. Define here a few personas and describe in plain text how a persona interacts with the system>
 
 
