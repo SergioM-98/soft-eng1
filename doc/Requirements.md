@@ -34,75 +34,116 @@ Version: V1 - description of Geocontrol as described in the swagger
     - [Use case 1, UC1 Login](#use-case-1-uc1-login)
       - [Scenario 1.1](#scenario-11)
       - [Scenario 1.2](#scenario-12)
+      - [Scenario 1.3](#scenario-13)
+      - [Scenario 1.4](#scenario-14)
     - [Use case 2, UC2 Create User](#use-case-2-uc2-create-user)
+      - [Scenario 2.1](#scenario-21)
+      - [Scenario 2.2](#scenario-22)
+      - [Scenario 2.3](#scenario-23)
+      - [Scenario 2.4](#scenario-24)
     - [Use case 3, UC3 View All User Details](#use-case-3-uc3-view-all-user-details)
+      - [Scenario 3.1](#scenario-31)
+      - [Scenario 3.2](#scenario-32)
     - [Use case 4, UC4 View User Details](#use-case-4-uc4-view-user-details)
+      - [Scenario 4.1](#scenario-41)
+      - [Scenario 4.2](#scenario-42)
+      - [Scenario 4.3](#scenario-43)
     - [Use case 5, UC5 Delete User](#use-case-5-uc5-delete-user)
+      - [Scenario 5.1](#scenario-51)
+      - [Scenario 5.2](#scenario-52)
+      - [Scenario 5.3](#scenario-53)
     - [Use case 6, UC6 View All Networks](#use-case-6-uc6-view-all-networks)
-    - [Use case 7, UC7 View a Specific Networks](#use-case-7-uc7-view-a-specific-networks)
+      - [Scenario 6.1](#scenario-61)
+    - [Use case 7, UC7 View a Specific Network](#use-case-7-uc7-view-a-specific-network)
+      - [Scenario 7.1](#scenario-71)
+      - [Scenario 7.2](#scenario-72)
     - [Use case 8, UC8 Create a Network](#use-case-8-uc8-create-a-network)
-    - [Use case 9, UC9 Delete a Network](#use-case-9-uc9-delete-a-network)
-    - [Use case 10, UC10 View all Gateway of a Network](#use-case-10-uc10-view-all-gateway-of-a-network)
-    - [Use case 11, UC11 View a Gateway of a Network](#use-case-11-uc11-view-a-gateway-of-a-network)
-    - [Use case 12, UC12 Delete a Gateway](#use-case-12-uc12-delete-a-gateway)
-    - [Use case 13, UC13 Update a Gateway](#use-case-13-uc13-update-a-gateway)
-    - [Use case 14, UC14 Create a Gateway](#use-case-14-uc14-create-a-gateway)
+      - [Scenario 8.1](#scenario-81)
+      - [Scenario 8.2](#scenario-82)
+      - [Scenario 8.3](#scenario-83)
+      - [Scenario 8.4](#scenario-84)
+    - [Use case 9, UC9 Update a Network](#use-case-9-uc9-update-a-network)
+      - [Scenario 9.1](#scenario-91)
+      - [Scenario 9.2](#scenario-92)
+      - [Scenario 9.3](#scenario-93)
+      - [Scenario 9.4](#scenario-94)
+      - [Scenario 9.5](#scenario-95)
+    - [Use case 10, UC10 Delete a Network](#use-case-10-uc10-delete-a-network)
+      - [Scenario 10.1](#scenario-101)
+      - [Scenario 10.2](#scenario-102)
+      - [Scenario 10.3](#scenario-103)
+    - [Use case 11, UC11 View all Gateways of a Network](#use-case-11-uc11-view-all-gateways-of-a-network)
+      - [Scenario 11.1](#scenario-111)
+      - [Scenario 11.2](#scenario-112)
+    - [Use case 12, UC12 View a Gateway of a Network](#use-case-12-uc12-view-a-gateway-of-a-network)
+      - [Scenario 12.1](#scenario-121)
+      - [Scenario 12.2](#scenario-122)
+    - [Use case 13, UC13 Delete a Gateway](#use-case-13-uc13-delete-a-gateway)
+      - [Scenario 13.1](#scenario-131)
+      - [Scenario 13.2](#scenario-132)
+      - [Scenario 13.3](#scenario-133)
+    - [Use case 14, UC14 Update a Gateway](#use-case-14-uc14-update-a-gateway)
       - [Scenario 14.1](#scenario-141)
       - [Scenario 14.2](#scenario-142)
       - [Scenario 14.3](#scenario-143)
       - [Scenario 14.4](#scenario-144)
-      - [Scenario 14.5](#scenario-145)
-    - [Use case 15, UC15 View all Sensor of a Gateway](#use-case-15-uc15-view-all-sensor-of-a-gateway)
+    - [Use case 15, UC15 Create a Gateway](#use-case-15-uc15-create-a-gateway)
       - [Scenario 15.1](#scenario-151)
       - [Scenario 15.2](#scenario-152)
-    - [Use case 16, UC16 View a Specific Sensor of a Gateway](#use-case-16-uc16-view-a-specific-sensor-of-a-gateway)
+      - [Scenario 15.3](#scenario-153)
+      - [Scenario 15.4](#scenario-154)
+      - [Scenario 15.5](#scenario-155)
+    - [Use case 16, UC16 View all Sensor of a Gateway](#use-case-16-uc16-view-all-sensor-of-a-gateway)
       - [Scenario 16.1](#scenario-161)
       - [Scenario 16.2](#scenario-162)
-    - [Use case 17, UC17 Delete a Sensor](#use-case-17-uc17-delete-a-sensor)
+    - [Use case 17, UC17 View a Specific Sensor of a Gateway](#use-case-17-uc17-view-a-specific-sensor-of-a-gateway)
       - [Scenario 17.1](#scenario-171)
       - [Scenario 17.2](#scenario-172)
-      - [Scenario 17.3](#scenario-173)
-    - [Use case 18, UC18 Update a Sensor](#use-case-18-uc18-update-a-sensor)
+    - [Use case 18, UC18 Delete a Sensor](#use-case-18-uc18-delete-a-sensor)
       - [Scenario 18.1](#scenario-181)
       - [Scenario 18.2](#scenario-182)
       - [Scenario 18.3](#scenario-183)
-      - [Scenario 18.4](#scenario-184)
-      - [Scenario 18.5](#scenario-185)
-    - [Use case 19, UC19 Create a Sensor](#use-case-19-uc19-create-a-sensor)
+    - [Use case 19, UC19 Update a Sensor](#use-case-19-uc19-update-a-sensor)
       - [Scenario 19.1](#scenario-191)
       - [Scenario 19.2](#scenario-192)
       - [Scenario 19.3](#scenario-193)
       - [Scenario 19.4](#scenario-194)
       - [Scenario 19.5](#scenario-195)
-    - [Use case 20, UC20 View Measurements of a Sensor](#use-case-20-uc20-view-measurements-of-a-sensor)
+    - [Use case 20, UC20 Create a Sensor](#use-case-20-uc20-create-a-sensor)
       - [Scenario 20.1](#scenario-201)
       - [Scenario 20.2](#scenario-202)
       - [Scenario 20.3](#scenario-203)
-    - [Use case 21, UC21 View Outliers of a Sensor](#use-case-21-uc21-view-outliers-of-a-sensor)
+      - [Scenario 20.4](#scenario-204)
+      - [Scenario 20.5](#scenario-205)
+    - [Use case 21, UC21 View Measurements of a Sensor](#use-case-21-uc21-view-measurements-of-a-sensor)
       - [Scenario 21.1](#scenario-211)
       - [Scenario 21.2](#scenario-212)
       - [Scenario 21.3](#scenario-213)
-    - [Use case 22, UC22 View All Stats of a Sensor](#use-case-22-uc22-view-all-stats-of-a-sensor)
+    - [Use case 22, UC22 View Outliers of a Sensor](#use-case-22-uc22-view-outliers-of-a-sensor)
       - [Scenario 22.1](#scenario-221)
       - [Scenario 22.2](#scenario-222)
       - [Scenario 22.3](#scenario-223)
-    - [Use case 23, UC23 View Measurements of a Network](#use-case-23-uc23-view-measurements-of-a-network)
+    - [Use case 23, UC23 View All Stats of a Sensor](#use-case-23-uc23-view-all-stats-of-a-sensor)
       - [Scenario 23.1](#scenario-231)
       - [Scenario 23.2](#scenario-232)
       - [Scenario 23.3](#scenario-233)
-    - [Use case 24, UC24 View all Stats of a Network](#use-case-24-uc24-view-all-stats-of-a-network)
+    - [Use case 24, UC24 View Measurements of a Network](#use-case-24-uc24-view-measurements-of-a-network)
       - [Scenario 24.1](#scenario-241)
       - [Scenario 24.2](#scenario-242)
       - [Scenario 24.3](#scenario-243)
-    - [Use case 25, UC25 View Outliers of a Network](#use-case-25-uc25-view-outliers-of-a-network)
+    - [Use case 25, UC25 View all Stats of a Network](#use-case-25-uc25-view-all-stats-of-a-network)
       - [Scenario 25.1](#scenario-251)
       - [Scenario 25.2](#scenario-252)
       - [Scenario 25.3](#scenario-253)
-    - [Use case 26, UC26 Store Measurement of a Sensor](#use-case-26-uc26-store-measurement-of-a-sensor)
+    - [Use case 26, UC26 View Outliers of a Network](#use-case-26-uc26-view-outliers-of-a-network)
       - [Scenario 26.1](#scenario-261)
       - [Scenario 26.2](#scenario-262)
       - [Scenario 26.3](#scenario-263)
-      - [Scenario 26.4](#scenario-264)
+    - [Use case 27, UC27 Store Measurement of a Sensor](#use-case-27-uc27-store-measurement-of-a-sensor)
+      - [Scenario 27.1](#scenario-271)
+      - [Scenario 27.2](#scenario-272)
+      - [Scenario 27.3](#scenario-273)
+      - [Scenario 27.4](#scenario-274)
 - [Glossary](#glossary)
 - [System Design](#system-design)
 - [Deployment Diagram](#deployment-diagram)
@@ -332,6 +373,7 @@ Dice che GeoControl è uno dei pochi software con cui “non ti viene voglia di 
 | Exceptions | Scenario 2.2, Scenario 2.3, Scenario 2.4 |
 
 #### Scenario 2.1
+
 | Scenario 2.1 | |
 | --- | --- |
 | Precondition | Admin is logged in the system |
@@ -345,6 +387,7 @@ Dice che GeoControl è uno dei pochi software con cui “non ti viene voglia di 
 | 6 | System returns a success confirmation |
 
 #### Scenario 2.2
+
 | Scenario 2.2 | |
 | --- | --- |
 | Precondition | Admin is logged in the system |
@@ -358,6 +401,7 @@ Dice che GeoControl è uno dei pochi software con cui “non ti viene voglia di 
 | 6 | System returns an error |
 
 #### Scenario 2.3
+
 | Scenario 2.3 | |
 | --- | --- |
 | Precondition | Admin is logged in the system |
@@ -372,6 +416,7 @@ Dice che GeoControl è uno dei pochi software con cui “non ti viene voglia di 
 
 
 #### Scenario 2.4
+
 | Scenario 2.4 | |
 | --- | --- |
 | Precondition | Operator/Viewer is logged in the system |
@@ -383,6 +428,7 @@ Dice che GeoControl è uno dei pochi software con cui “non ti viene voglia di 
 | 4 | System returns an error | 
 
 ### Use case 3, UC3 View All User Details
+
 | Actors Involved | Admin |
 | :---: | :---: |
 | Precondition | Admin is logged in the system |
@@ -392,6 +438,7 @@ Dice che GeoControl è uno dei pochi software con cui “non ti viene voglia di 
 | Exceptions | Scenario 3.2 |
 
 #### Scenario 3.1
+
 | Scenario 3.1 | |
 | --- | --- |
 | Precondition | Admin is logged in the system |
@@ -415,6 +462,7 @@ Dice che GeoControl è uno dei pochi software con cui “non ti viene voglia di 
 | 4 | System returns an error |
 
 ### Use case 4, UC4 View User Details
+
 | Actors Involved | Admin |
 | :---: | :---: |
 | Precondition | Admin is logged in the system |
@@ -424,6 +472,7 @@ Dice che GeoControl è uno dei pochi software con cui “non ti viene voglia di 
 | Exceptions | Scenario 4.2, Scenario 4.34 |
 
 #### Scenario 4.1
+
 | Scenario 4.1 | |
 | --- | --- |
 | Precondition | Admin is logged in the system |
@@ -435,6 +484,7 @@ Dice che GeoControl è uno dei pochi software con cui “non ti viene voglia di 
 | 4 | System displays the user details |
 
 #### Scenario 4.2
+
 | Scenario 4.2 | |
 | --- | --- |
 | Precondition | Admin is logged in the system but the username requested does not exist |
@@ -458,6 +508,7 @@ Dice che GeoControl è uno dei pochi software con cui “non ti viene voglia di 
 | 4 | System returns an error |
 
 ### Use case 5, UC5 Delete User
+
 | Actors Involved | Admin |
 | :---: | :---: |
 | Precondition | Admin is logged in the system |
@@ -467,6 +518,7 @@ Dice che GeoControl è uno dei pochi software con cui “non ti viene voglia di 
 | Exceptions | Scenario 5.2, Scenario 5.3 |
 
 #### Scenario 5.1
+
 | Scenario 5.1 | |
 | --- | --- |
 | Precondition | Admin is logged in the system |
@@ -479,6 +531,7 @@ Dice che GeoControl è uno dei pochi software con cui “non ti viene voglia di 
 | 5 | System returns a success confirmation |
 
 #### Scenario 5.2
+
 | Scenario 5.2 | |
 | --- | --- |
 | Precondition | Admin is logged in the system |
@@ -491,6 +544,7 @@ Dice che GeoControl è uno dei pochi software con cui “non ti viene voglia di 
 | 5 | System returns an error |
 
 #### Scenario 5.3
+
 | Scenario 5.3 | |
 | --- | --- |
 | Precondition | Operator/Viewer user is logged in the system |
@@ -502,6 +556,7 @@ Dice che GeoControl è uno dei pochi software con cui “non ti viene voglia di 
 | 4 | System returns an error |
 
 ### Use case 6, UC6 View All Networks
+
 | Actors Involved | User (Admin, Operator, or Viewer) |
 | :---: | :---: |
 | Precondition | User is logged in the system |
@@ -511,6 +566,7 @@ Dice che GeoControl è uno dei pochi software con cui “non ti viene voglia di 
 | Exceptions | |
 
 #### Scenario 6.1
+
 | Scenario 6.1 | |
 | --- | --- |
 | Precondition | User is logged in the system |
@@ -522,6 +578,7 @@ Dice che GeoControl è uno dei pochi software con cui “non ti viene voglia di 
 | 4 | System returns the list of all networks |
 
 ### Use case 7, UC7 View a Specific Network
+
 | Actors Involved | User (Admin, Operator, or Viewer) |
 | :---: | :---: |
 | Precondition | User is logged in the system |
@@ -530,8 +587,8 @@ Dice che GeoControl è uno dei pochi software con cui “non ti viene voglia di 
 | Variants | |
 | Exceptions | Scenario 7.2 |
 
-
 #### Scenario 7.1
+
 | Scenario 7.1 | |
 | --- | --- |
 | Precondition | User is logged in the system |
@@ -544,6 +601,7 @@ Dice che GeoControl è uno dei pochi software con cui “non ti viene voglia di 
 | 5 | System returns the network details |
 
 #### Scenario 7.2
+
 | Scenario 7.2 | |
 | --- | --- |
 | Precondition | User is logged in the system |
@@ -556,6 +614,7 @@ Dice che GeoControl è uno dei pochi software con cui “non ti viene voglia di 
 | 4 | System returns an error (404 Not Found) |
 
 ### Use case 8, UC8 Create a Network
+
 | Actors Involved | Admin/Operator |
 | :---: | :---: |
 | Precondition | Admin/Operator is logged in the system |
@@ -565,6 +624,7 @@ Dice che GeoControl è uno dei pochi software con cui “non ti viene voglia di 
 | Exceptions | Scenario 8.2, Scenario 8.3, Scenario 8.4 |
 
 #### Scenario 8.1
+
 | Scenario 8.1 | |
 | --- | --- |
 | Precondition | User (Admin or Operator) is logged in the system |
@@ -578,6 +638,7 @@ Dice che GeoControl è uno dei pochi software con cui “non ti viene voglia di 
 | 6 | System successfully creates the new network |
 
 #### Scenario 8.2
+
 | Scenario 8.2 | |
 | --- | --- |
 | Precondition | Admin/Operator is logged in the system |
@@ -591,6 +652,7 @@ Dice che GeoControl è uno dei pochi software con cui “non ti viene voglia di 
 | 6 | System returns an error |
 
 #### Scenario 8.3
+
 | Scenario 8.3 | |
 | --- | --- |
 | Precondition | Admin/Operator is logged in the system |
@@ -615,7 +677,7 @@ Dice che GeoControl è uno dei pochi software con cui “non ti viene voglia di 
 | 3 | System detects that the user has insufficient privileges |
 | 4 | System returns an error |
 
-## Use case 9, UC9 Update a Network
+### Use case 9, UC9 Update a Network
 
 | Actors Involved | Admin/Operator |
 | :---: | :---: |
@@ -667,7 +729,6 @@ Dice che GeoControl è uno dei pochi software con cui “non ti viene voglia di 
 | 4 | System detects invalid input data |
 | 5 | System returns an error |
 
-
 #### Scenario 9.4
 
 | Scenario 9.4 | |
@@ -694,6 +755,7 @@ Dice che GeoControl è uno dei pochi software con cui “non ti viene voglia di 
 | 5 | System returns an error |
 
 ### Use case 10, UC10 Delete a Network
+
 | Actors Involved | Admin/Operator |
 | :---: | :---: |
 | Precondition | Admin/Operator is logged in the system |
@@ -703,6 +765,7 @@ Dice che GeoControl è uno dei pochi software con cui “non ti viene voglia di 
 | Exceptions | Scenario 10.2, Scenario 10.3, Scenario 10.4 |
 
 #### Scenario 10.1
+
 | Scenario 10.1 | |
 | --- | --- |
 | Precondition | Admin/Operator is logged in the system |
@@ -715,6 +778,7 @@ Dice che GeoControl è uno dei pochi software con cui “non ti viene voglia di 
 | 5 | System returns a success confirmation |
 
 #### Scenario 10.2
+
 | Scenario 10.2 | |
 | --- | --- |
 | Precondition | Admin/Operator is logged in the system |
@@ -727,6 +791,7 @@ Dice che GeoControl è uno dei pochi software con cui “non ti viene voglia di 
 | 5 | System returns an error |
 
 #### Scenario 10.3
+
 | Scenario 10.3 | |
 | --- | --- |
 | Precondition | Viewer user is logged in the system |
@@ -739,6 +804,7 @@ Dice che GeoControl è uno dei pochi software con cui “non ti viene voglia di 
 
 
 ### Use case 11, UC11 View all Gateways of a Network
+
 | Actors Involved | User (Admin, Operator, or Viewer) |
 | :---: | :---: |
 | Precondition | User is logged in the system |
@@ -748,6 +814,7 @@ Dice che GeoControl è uno dei pochi software con cui “non ti viene voglia di 
 | Exceptions | Scenario 11.2 |
 
 #### Scenario 11.1
+
 | Scenario 11.1 | |
 | --- | --- |
 | Precondition | User (Admin, Operator, or Viewer) is logged in the system |
@@ -759,6 +826,7 @@ Dice che GeoControl è uno dei pochi software con cui “non ti viene voglia di 
 | 4 | System returns the list of all gateways in the network |
 
 #### Scenario 11.2
+
 | Scenario 11.2 | |
 | --- | --- |
 | Precondition | User (Admin, Operator, or Viewer) is logged in the system |
@@ -771,6 +839,7 @@ Dice che GeoControl è uno dei pochi software con cui “non ti viene voglia di 
 | 4 | System returns an error |
 
 ### Use case 12, UC12 View a Gateway of a Network
+
 | Actors Involved | User (Admin, Operator, or Viewer) |
 | :---: | :---: |
 | Precondition | User is logged in the system |
@@ -780,6 +849,7 @@ Dice che GeoControl è uno dei pochi software con cui “non ti viene voglia di 
 | Exceptions | Scenario 12.2 |
 
 #### Scenario 12.1
+
 | Scenario 12.1 | |
 | --- | --- |
 | Precondition | User (Admin, Operator, or Viewer) is logged in the system |
@@ -791,6 +861,7 @@ Dice che GeoControl è uno dei pochi software con cui “non ti viene voglia di 
 | 4 | System returns the gateway details |
 
 #### Scenario 12.2
+
 | Scenario 12.2 | |
 | --- | --- |
 | Precondition | User (Admin, Operator, or Viewer) is logged in the system |
@@ -802,6 +873,7 @@ Dice che GeoControl è uno dei pochi software con cui “non ti viene voglia di 
 | 4 | System returns an error (404 Not Found) |
 
 ### Use case 13, UC13 Delete a Gateway
+
 | Actors Involved | Admin/Operator |
 | :---: | :---: |
 | Precondition | Admin/Operator is logged in the system |
@@ -811,6 +883,7 @@ Dice che GeoControl è uno dei pochi software con cui “non ti viene voglia di 
 | Exceptions | Scenario 13.2, Scenario 13.3 |
 
 #### Scenario 13.1
+
 | Scenario 13.1 | |
 | --- | --- |
 | Precondition | Admin/Operator is logged in the system |
@@ -822,6 +895,7 @@ Dice che GeoControl è uno dei pochi software con cui “non ti viene voglia di 
 | 4 | System returns a success confirmation |
 
 #### Scenario 13.2
+
 | Scenario 13.2 | |
 | --- | --- |
 | Precondition | Admin/Operator is logged in the system |
@@ -833,6 +907,7 @@ Dice che GeoControl è uno dei pochi software con cui “non ti viene voglia di 
 | 4 | System returns an error |
 
 #### Scenario 13.3
+
 | Scenario 13.3 | |
 | --- | --- |
 | Precondition | Viewer user is logged in the system |
@@ -844,6 +919,7 @@ Dice che GeoControl è uno dei pochi software con cui “non ti viene voglia di 
 | 4 | System returns an error |
 
 ### Use case 14, UC14 Update a Gateway
+
 | Actors Involved | Admin/Operator |
 | :---: | :---: |
 | Precondition | Admin/Operator is logged in the system |
@@ -853,6 +929,7 @@ Dice che GeoControl è uno dei pochi software con cui “non ti viene voglia di 
 | Exceptions | Scenario 14.2, Scenario 14.3, Scenario 14.4 |
 
 #### Scenario 14.1
+
 | Scenario 14.1 | |
 | --- | --- |
 | Precondition | Admin/Operator is logged in the system |
@@ -868,6 +945,7 @@ Dice che GeoControl è uno dei pochi software con cui “non ti viene voglia di 
 | 8 | System returns a success confirmation |
 
 #### Scenario 14.2
+
 | Scenario 14.2 | |
 | --- | --- |
 | Precondition | Admin or Operator is logged in the system |
@@ -879,6 +957,7 @@ Dice che GeoControl è uno dei pochi software con cui “non ti viene voglia di 
 | 4 | System returns an error |
 
 #### Scenario 14.3
+
 | Scenario 14.3 | |
 | --- | --- |
 | Precondition | Admin/Operator is logged in the system |
@@ -890,6 +969,7 @@ Dice che GeoControl è uno dei pochi software con cui “non ti viene voglia di 
 | 4 | System returns an error |
 
 #### Scenario 14.4
+
 | Scenario 14.4 | |
 | --- | --- |
 | Precondition | Admin/Operator is logged in the system |
