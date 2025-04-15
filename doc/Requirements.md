@@ -14,6 +14,7 @@ Version: V1 - description of Geocontrol as described in the swagger
 | 1.4.1 | Business model and Functional Requirement fix |
 | 1.4.2 | Added Descriptions and Scenarios of Use Cases from 14 to 26 |
 | 1.4.3 | Added Descriptions and Scenarios of Use Cases from 1 to 13 |
+| 1.5 | Added Glossary, System and Deploymeny Diagrams |
 
 # Contents
 
@@ -1640,16 +1641,176 @@ Dice che GeoControl è uno dei pochi software con cui “non ti viene voglia di 
 
 # Glossary
 
-\<use UML class diagram to define important terms, or concepts in the domain of the application, and their relationships>
+```plantuml
+@startuml
 
-\<concepts must be used consistently all over the document, ex in use cases, requirements etc>
+' ENUM Role
+enum Role {
+  Admin
+  Operator
+  Viewer
+}
+
+' CLASSI UTENTI
+class User {
+  - username
+  - type
+  - password
+}
+
+class Token {
+  - value
+  - expiration
+}
+
+class ComputingUnit {
+}
+
+class Measurement {
+  - value
+  - timestamp
+}
+
+class Statistics {
+  - mean
+  - variance
+  - upperThreshold
+  - lowerThreshold
+}
+
+class Network {
+  - code
+  - name
+  - description
+}
+
+class Gateway {
+  - macAddress
+  - name
+  - description
+}
+
+class Sensor {
+  - macAddress
+  - name
+  - description
+}
+
+' RUOLI SPECIFICI
+class Admin
+class Operator
+class Viewer
+
+' EREDITARIETÀ RUOLI
+Admin --|> User 
+Operator --|> User
+Viewer --|> User
+
+' RELAZIONI TRA CLASSI
+User "1" -- "1" Token : gets >
+User "*" -- "*" Measurement : views >
+User "*" -- "*" Statistics : accesses >
+
+Admin "*" -- "*" Network : manage >
+Admin "*" -- "*" User : manage >
+Operator "*" -- "*" Network : manage >
+
+User "*" --  "*" Network :consults >
+
+Network *-- "*" Gateway : contains >
+Gateway *-- "*" Sensor : connected to <
+Sensor "1" -- "*" Measurement : sends >
+
+Measurement "*" -- "*" Statistics : contributes to >
+
+ComputingUnit "1" -- "*" Statistics : computes >
+ComputingUnit "1" -- "1" Token : generates >
+
+Operator "1" --  "*" Measurement :stores >
+Admin  "1" --  "*" Measurement :stores >
+
+
+@enduml
+
+```
 
 # System Design
+```plantuml
+@startuml
 
-\<describe here system design>
+class "GeoControl System" as geocontrol{
+}
 
-\<must be consistent with Context diagram>
+class Network{
+}
+
+class Sensors{
+}
+
+class Gateway{
+}
+
+class "Computing Unit" as cu {
+calculateMean()
+calculateUpperThreshold()
+calculateLowerThreshold()
+calculateOutlier()
+sensorMeasurements
+}
+
+geocontrol o-- Network
+Network o-- Gateway
+Gateway o-- Sensors
+cu --* geocontrol
+
+@enduml
+```
 
 # Deployment Diagram
 
-\<describe here deployment diagram >
+```plantuml
+
+@startuml
+' TIPO CORRETTO DI DIAGRAMMA: Deployment
+skinparam componentStyle rectangle
+
+node "GeoControl Backend" as Backend {
+}
+
+node "GeoControl Frontend" as Frontend {
+}
+
+node "GeoControl Server" as Server {
+  artifact "statistics computing and measurement storing" as cu
+  database "DB" as Database
+}
+
+node "User Browser" as Browser {
+  
+}
+
+
+artifact Network {
+
+node "Gateway"{
+    [network interface] as nw1
+    artifact "conversion data" as cd
+}
+    
+node "Sensors"{
+}
+
+}
+
+Sensors --> Gateway :sends measurement
+nw1 --> Server
+
+
+Backend --> Server : deploy  
+Frontend --> Server : deploy  
+Browser --> Server : internet connection
+cu -- Database
+cd --> nw1 :provides
+@enduml
+
+```
