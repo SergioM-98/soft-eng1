@@ -13,6 +13,7 @@ Version: V1 - description of Geocontrol as described in the swagger
 | 1.4 | Added a list of Use Cases |
 | 1.4.1 | Business model and Functional Requirement fix |
 | 1.4.2 | Added Descriptions and Scenarios of Use Cases from 14 to 26 |
+| 1.4.3 | Added Descriptions and Scenarios of Use Cases from 1 to 13 |
 
 # Contents
 
@@ -256,10 +257,6 @@ Dice che GeoControl è uno dei pochi software con cui “non ti viene voglia di 
 
 ## Use case diagram
 
-\<define here UML Use case diagram UCD summarizing all use cases, and their relationships>
-
-\<next describe here each use case in the UCD>
-
 ### Use case 1, UC1 Login
 
 | Actors Involved |  User |
@@ -268,70 +265,654 @@ Dice che GeoControl è uno dei pochi software con cui “non ti viene voglia di 
 |  | User has already been registered into the system |
 | Post Condition | User is logged in |
 | Nominal Scenario | Scenario 1.1 |
-| Variants |  |
-| Exceptions |  |
+| Variants | None |
+| Exceptions | Scenario 1.2, Scenario 1.3, Scenario 1.4 |
 
 #### Scenario 1.1
 
 | Scenario 1.1 |  |
 | --- | --- |
-| Precondition | User is registered in the system |
-| Post Condition | User is logged in |
+| Precondition | User is registered in the system and attempts to log in|
+| Post Condition | User is authenticated |
 | Step# | Description |
 | 1 | System asks for username and password |
-| 2 | User inserts username and password |
-| 3 | System reads values and compares with registration credentials |
-| 4 | If they match, User is Authenticated |
+| 2 | User provides username and password |
+| 3 | System reads and validates credentials |
+| 4 | System generates an authentication token |
+| 5 | System returns the authentication token to the user |
+| 6 | User is authenticated |
 
 #### Scenario 1.2
 
 | Scenario 1.2 |  |
 | --- | --- |
 | Precondition | User is not registered in the system |
-| Post Condition | User is not logged in |
+| Post Condition | User does not receive an authentication token |
 | Step# | Description |
 | 1 | System asks for username and password |
-| 2 | User inserts username and password |
-| 3 | System reads values and compares with registration credentials |
-| 4 | No match is found, so the system throws an error |
+| 2 | User provides username and password |
+| 3 | System reads and validates credentials |
+| 4 | System cannot find a user with the provided username|
+| 5 | System returns an error |
+
+#### Scenario 1.3
+
+| Scenario 1.3 |  |
+| --- | --- |
+| Precondition | User is registered in the system and attempts to log in |
+| Post Condition | User does not receive an authentication token |
+| Step# | Description |
+| 1 | System asks for username and password |
+| 2 | User provides username and password |
+| 3 | System reads and validates credentials |
+| 4 | System finds the user but the password is incorrect |
+| 5 | System returns an error |
+
+#### Scenario 1.4
+
+| Scenario 1.4 |  |
+| --- | --- |
+| Precondition | User is registered in the system and attempts to log in |
+| Post Condition | User does not receive an authentication token |
+| Step# | Description |
+| 1 | System asks for username and password |
+| 2 | User provides invalid or incomplete input data |
+| 3 | System validates input format |
+| 4 | System detects invalid input format or missing required fields |
+| 5 | System returns an error |
 
 ### Use case 2, UC2 Create User
 
+| Actors Involved | Admin |
+| :---: | :---: |
+| Precondition | Admin is logged in the system |
+| Post Condition | A new user is created in the system |
+| Nominal Scenario | Scenario 2.1 |
+| Variants | |
+| Exceptions | Scenario 2.2, Scenario 2.3, Scenario 2.4 |
+
+#### Scenario 2.1
+| Scenario 2.1 | |
+| --- | --- |
+| Precondition | Admin is logged in the system |
+| Post Condition | A new user is created in the system |
+| Step# | Description |
+| 1 | Admin request to create a new user |
+| 2 | System asks for new username, password, and user type |
+| 3 | Admin provides username, password, and user type |
+| 4 | System validates the input data |
+| 5 | System creates the new user |
+| 6 | System returns a success confirmation |
+
+#### Scenario 2.2
+| Scenario 2.2 | |
+| --- | --- |
+| Precondition | Admin is logged in the system |
+| Post Condition | No new user is created |
+| Step# | Description |
+| 1 | Admin request to create a new user |
+| 2 | System asks for new username, password, and user type |
+| 3 | Admin provides username, password, and user type |
+| 4 | System validates the input data |
+| 5 | System detects that the username is already in use |
+| 6 | System returns an error |
+
+#### Scenario 2.3
+| Scenario 2.3 | |
+| --- | --- |
+| Precondition | Admin is logged in the system |
+| Post Condition | No new user is created |
+| Step# | Description |
+| 1 | Admin request to create a new user |
+| 2 | System asks for new username, password, and user type |
+| 3 | Admin provides incomplete or invalid user data |
+| 4 | System validates the input data |
+| 5 | System detects invalid input data |
+| 6 | System returns an error |
+
+
+#### Scenario 2.4
+| Scenario 2.4 | |
+| --- | --- |
+| Precondition | Operator/Viewer is logged in the system |
+| Post Condition | No new user is created |
+| Step# | Description |
+| 1 | Operator/Viewer user attempts to create a new user |
+| 2 | System checks user permissions |
+| 3 | System detects that the current user doesn't have admin privileges |
+| 4 | System returns an error | 
+
 ### Use case 3, UC3 View All User Details
+| Actors Involved | Admin |
+| :---: | :---: |
+| Precondition | Admin is logged in the system |
+| Post Condition | Admin sees the list of all users |
+| Nominal Scenario | Scenario 3.1 |
+| Variants | |
+| Exceptions | Scenario 3.2 |
+
+#### Scenario 3.1
+| Scenario 3.1 | |
+| --- | --- |
+| Precondition | Admin is logged in the system |
+| Post Condition | Admin sees the list of all users |
+| Step# | Description |
+| 1 | Admin requests to view all users |
+| 2 | System authenticates the Admin's token |
+| 3 | System retrieves all user data |
+| 4 | System displays the list of all users with their details |
+
+#### Scenario 3.2
+
+| Scenario 3.3 | |
+| --- | --- |
+| Precondition | Operator/Viewer is logged in the system |
+| Post Condition | Operator/Viewer does not see the list of users |
+| Step# | Description |
+| 1 | Operator/Viewer user requests to view all users |
+| 2 | System validates the user's permissions |
+| 3 | System detects that the user doesn't have admin privileges |
+| 4 | System returns an error |
 
 ### Use case 4, UC4 View User Details
+| Actors Involved | Admin |
+| :---: | :---: |
+| Precondition | Admin is logged in the system |
+| Post Condition | Admin sees the details of a specific user |
+| Nominal Scenario | Scenario 4.1 |
+| Variants | |
+| Exceptions | Scenario 4.2, Scenario 4.34 |
+
+#### Scenario 4.1
+| Scenario 4.1 | |
+| --- | --- |
+| Precondition | Admin is logged in the system |
+| Post Condition | Admin sees the details of a specific user |
+| Step# | Description |
+| 1 | Admin requests to view a specific user by username |
+| 2 | System authenticates the Admin's token and verifies privileges|
+| 3 | System retrieves the requested user's data |
+| 4 | System displays the user details |
+
+#### Scenario 4.2
+| Scenario 4.2 | |
+| --- | --- |
+| Precondition | Admin is logged in the system but the username requested does not exist |
+| Post Condition | Admin does not see any user details |
+| Step# | Description |
+| 1 | Admin requests to view a specific user by username |
+| 2 | System authenticates the Admin's token and verifies privileges|
+| 3 | System cannot find the requested user |
+| 4 | System returns an error |
+
+#### Scenario 4.3
+
+| Scenario 4.3 | |
+| --- | --- |
+| Precondition | Operator/Viewer user is logged in the system |
+| Post Condition | Operator/Viewer does not see the user details |
+| Step# | Description |
+| 1 | Operator/Viewer requests to view a specific user by username |
+| 2 | System validates the user's permissions |
+| 3 | System detects that the user doesn't have admin privileges |
+| 4 | System returns an error |
 
 ### Use case 5, UC5 Delete User
+| Actors Involved | Admin |
+| :---: | :---: |
+| Precondition | Admin is logged in the system |
+| Post Condition | A user is deleted from the system |
+| Nominal Scenario | Scenario 5.1 |
+| Variants | |
+| Exceptions | Scenario 5.2, Scenario 5.3 |
+
+#### Scenario 5.1
+| Scenario 5.1 | |
+| --- | --- |
+| Precondition | Admin is logged in the system |
+| Post Condition | A user is deleted from the system |
+| Step# | Description |
+| 1 | Admin requests to delete a specific user by username |
+| 2 | System authenticates the Admin's token |
+| 3 | System searches for requested user |
+| 4 | System finds and deletes the specified user from the system|
+| 5 | System returns a success confirmation |
+
+#### Scenario 5.2
+| Scenario 5.2 | |
+| --- | --- |
+| Precondition | Admin is logged in the system |
+| Post Condition | No user is deleted |
+| Step# | Description |
+| 1 | Admin requests to delete a specific user by username |
+| 2 | System authenticates the Admin's token |
+| 3 | System searches for requested user |
+| 4 | System cannot find the requested user |
+| 5 | System returns an error |
+
+#### Scenario 5.3
+| Scenario 5.3 | |
+| --- | --- |
+| Precondition | Operator/Viewer user is logged in the system |
+| Post Condition | No user is deleted |
+| Step# | Description |
+| 1 | Operator/Viewer user requests to delete a specific user by username |
+| 2 | System validates the user's permissions |
+| 3 | System detects that the user doesn't have admin privileges |
+| 4 | System returns an error |
 
 ### Use case 6, UC6 View All Networks
+| Actors Involved | User (Admin, Operator, or Viewer) |
+| :---: | :---: |
+| Precondition | User is logged in the system |
+| Post Condition | User sees the list of all networks |
+| Nominal Scenario | Scenario 6.1 |
+| Variants | |
+| Exceptions | |
 
-### Use case 7, UC7 View a Specific Networks
+#### Scenario 6.1
+| Scenario 6.1 | |
+| --- | --- |
+| Precondition | User is logged in the system |
+| Post Condition | User sees the list of all networks |
+| Step# | Description |
+| 1 | User requests to view all networks |
+| 2 | System authenticates the User's token |
+| 3 | System retrieves all network data |
+| 4 | System returns the list of all networks |
+
+### Use case 7, UC7 View a Specific Network
+| Actors Involved | User (Admin, Operator, or Viewer) |
+| :---: | :---: |
+| Precondition | User is logged in the system |
+| Post Condition | User sees the details of a specific network |
+| Nominal Scenario | Scenario 7.1 |
+| Variants | |
+| Exceptions | Scenario 7.2 |
+
+
+#### Scenario 7.1
+| Scenario 7.1 | |
+| --- | --- |
+| Precondition | User is logged in the system |
+| Post Condition | User sees the details of a specific network |
+| Step# | Description |
+| 1 | User requests to view a specific network by networkCode |
+| 2 | System authenticates the User's token |
+| 3 | System searches for the requested network|
+| 4 | System finds network and retrieves the requested network's data |
+| 5 | System returns the network details |
+
+#### Scenario 7.2
+| Scenario 7.2 | |
+| --- | --- |
+| Precondition | User is logged in the system |
+| Post Condition | User does not see any network details |
+| Step# | Description |
+| 1 | User requests to view a specific network by networkCode |
+| 2 | System authenticates the User's token |
+| 3 | System searches for the requested network|
+| 3 | System cannot find the network |
+| 4 | System returns an error (404 Not Found) |
 
 ### Use case 8, UC8 Create a Network
+| Actors Involved | Admin/Operator |
+| :---: | :---: |
+| Precondition | Admin/Operator is logged in the system |
+| Post Condition | A new network is created in the system |
+| Nominal Scenario | Scenario 8.1 |
+| Variants | |
+| Exceptions | Scenario 8.2, Scenario 8.3, Scenario 8.4 |
 
-### Use case 9, UC9 Delete a Network
+#### Scenario 8.1
+| Scenario 8.1 | |
+| --- | --- |
+| Precondition | User (Admin or Operator) is logged in the system |
+| Post Condition | A new network is created in the system |
+| Step# | Description |
+| 1 | User request to create a new network |
+| 2 | System asks for network code, name, and description|
+| 3 | User provides network code, name, and description |
+| 4 | System validates the input data |
+| 5 | System checks if the network code is available |
+| 6 | System successfully creates the new network |
 
-### Use case 10, UC10 View all Gateway of a Network
+#### Scenario 8.2
+| Scenario 8.2 | |
+| --- | --- |
+| Precondition | Admin/Operator is logged in the system |
+| Post Condition | No new network is created |
+| Step# | Description |
+| 1 | Admin/Operator request to create a new network |
+| 2 | System asks for network code, name, and description|
+| 3 | Admin/Operator provides network code, name, and description |
+| 4 | System validates the input data |
+| 5 | System detects that the network code is already in use |
+| 6 | System returns an error |
 
-### Use case 11, UC11 View a Gateway of a Network
+#### Scenario 8.3
+| Scenario 8.3 | |
+| --- | --- |
+| Precondition | Admin/Operator is logged in the system |
+| Post Condition | No new network is created |
+| Step# | Description |
+| 1 | Admin/Operator request to create a new network |
+| 2 | System asks for network code, name, and description|
+| 3 | Admin/Operator provides invalid or incomplete newtwork data |
+| 4 | System validates the input data |
+| 5 | System detects invalid input data |
+| 6 | System returns an error |
 
-### Use case 12, UC12 Delete a Gateway
+#### Scenario 8.4
 
-### Use case 13, UC13 Update a Gateway
-<!-- -->
-### Use case 14, UC14 Create a Gateway
+| Scenario 8.4 | |
+| --- | --- |
+| Precondition | Viewer user is logged in the system |
+| Post Condition | No new network is created |
+| Step# | Description |
+| 1 | Viewer user requests to create a new network |
+| 2 | System validates the user's permissions |
+| 3 | System detects that the user has insufficient privileges |
+| 4 | System returns an error |
+
+## Use case 9, UC9 Update a Network
+
+| Actors Involved | Admin/Operator |
+| :---: | :---: |
+| Precondition | Admin/Operator is logged in the system |
+| Post Condition | A network is updated in the system |
+| Nominal Scenario | Scenario 9.1 |
+| Variants | |
+| Exceptions | Scenario 9.2, Scenario 9.3, Scenario 9.4, Scenario 9.5|
+
+#### Scenario 9.1
+
+| Scenario 9.1 | |
+| --- | --- |
+| Precondition | Admin/Operator is logged in the system |
+| Post Condition | A network is updated in the system |
+| Step# | Description |
+| 1 | Admin/Operator requests to update a specific network by networkCode |
+| 2 | System authenticates the Admin/Operator's token and verifies permissions |
+| 3 | System asks for updated network data (code, name, description) |
+| 4 | Admin/Operator provides updated network data |
+| 5 | System validates the input data |
+| 6 | If network code changed, check if new code is available |
+| 7 | System updates the network |
+| 8 | System returns a success confirmation |
+
+#### Scenario 9.2
+
+| Scenario 9.2 | |
+| --- | --- |
+| Precondition | Admin/Operator is logged in the system |
+| Post Condition | No network is updated |
+| Step# | Description |
+| 1 | Admin/Operator requests to update a specific network by networkCode |
+| 2 | System authenticates the Admin/Operator's token and verifies permissions |
+| 3 | System searches for the requested network |
+| 4 | System cannot find the requested network |
+| 5 | System returns an error |
+
+#### Scenario 9.3
+
+| Scenario 9.3 | |
+| --- | --- |
+| Precondition | Admin/Operator is logged in the system |
+| Post Condition | No network is updated |
+| Step# | Description |
+| 1 | Admin/Operator requests to update a specific network by networkCode |
+| 2 | Admin/Operator provides invalid or incomplete network data |
+| 3 | System validates the input data |
+| 4 | System detects invalid input data |
+| 5 | System returns an error |
+
+
+#### Scenario 9.4
+
+| Scenario 9.4 | |
+| --- | --- |
+| Precondition | Viewer user is logged in the system |
+| Post Condition | No network is updated |
+| Step# | Description |
+| 1 | Viewer user requests to update a specific network by networkCode |
+| 2 | System validates the user's permissions |
+| 3 | System detects that the user has insufficient privileges |
+| 4 | System returns an error |
+
+#### Scenario 9.5
+
+| Scenario 9.5 | |
+| --- | --- |
+| Precondition | Admin/Operator is logged in the system |
+| Post Condition | No network is updated |
+| Step# | Description |
+| 1 | Admin/Operator requests to update a specific network by networkCode |
+| 2 | Admin/Operator provides updated network data with a code that is already in use by another network |
+| 3 | System validates the input data |
+| 4 | System detects that the network code is already in use |
+| 5 | System returns an error |
+
+### Use case 10, UC10 Delete a Network
+| Actors Involved | Admin/Operator |
+| :---: | :---: |
+| Precondition | Admin/Operator is logged in the system |
+| Post Condition | A network is deleted from the system |
+| Nominal Scenario | Scenario 10.1 |
+| Variants | |
+| Exceptions | Scenario 10.2, Scenario 10.3, Scenario 10.4 |
+
+#### Scenario 10.1
+| Scenario 10.1 | |
+| --- | --- |
+| Precondition | Admin/Operator is logged in the system |
+| Post Condition | A network is deleted from the system |
+| Step# | Description |
+| 1 | Admin/Operator requests to delete a specific network by networkCode |
+| 2 | System authenticates the user's token and verifies permissions |
+| 3 | System searches for requested network |
+| 4 | System finds and deletes the specified network |
+| 5 | System returns a success confirmation |
+
+#### Scenario 10.2
+| Scenario 10.2 | |
+| --- | --- |
+| Precondition | Admin/Operator is logged in the system |
+| Post Condition | No network is deleted |
+| Step# | Description |
+| 1 | Admin/Operator requests to delete a specific network by networkCode |
+| 2 | System authenticates the User's token and verifies permissions |
+| 3 | System searches for requested network |
+| 4 | System cannot find the requested network |
+| 5 | System returns an error |
+
+#### Scenario 10.3
+| Scenario 10.3 | |
+| --- | --- |
+| Precondition | Viewer user is logged in the system |
+| Post Condition | No network is deleted |
+| Step# | Description |
+| 1 | Viewer user requests to delete a specific network by networkCode |
+| 2 | System validates the user's permissions |
+| 3 | System detects that the user has insufficient privileges |
+| 4 | System returns an error |
+
+
+### Use case 11, UC11 View all Gateways of a Network
+| Actors Involved | User (Admin, Operator, or Viewer) |
+| :---: | :---: |
+| Precondition | User is logged in the system |
+| Post Condition | User sees the list of all gateways in a specific network |
+| Nominal Scenario | Scenario 11.1 |
+| Variants | |
+| Exceptions | Scenario 11.2 |
+
+#### Scenario 11.1
+| Scenario 11.1 | |
+| --- | --- |
+| Precondition | User (Admin, Operator, or Viewer) is logged in the system |
+| Post Condition | User sees the list of all gateways in a specific network |
+| Step# | Description |
+| 1 | User requests to view all gateways of a specific network by networkCode |
+| 2 | System authenticates the User's token |
+| 3 | System retrieves all gateway data for the specified network |
+| 4 | System returns the list of all gateways in the network |
+
+#### Scenario 11.2
+| Scenario 11.2 | |
+| --- | --- |
+| Precondition | User (Admin, Operator, or Viewer) is logged in the system |
+| Post Condition | User does not see any gateway list |
+| Step# | Description |
+| 1 | User requests to view all gateways of a specific network by networkCode |
+| 2 | System authenticates the User's token |
+| 3 | System searches for requested network |
+| 3 | System cannot find the network |
+| 4 | System returns an error |
+
+### Use case 12, UC12 View a Gateway of a Network
+| Actors Involved | User (Admin, Operator, or Viewer) |
+| :---: | :---: |
+| Precondition | User is logged in the system |
+| Post Condition | User sees the details of a specific gateway |
+| Nominal Scenario | Scenario 12.1 |
+| Variants | |
+| Exceptions | Scenario 12.2 |
+
+#### Scenario 12.1
+| Scenario 12.1 | |
+| --- | --- |
+| Precondition | User (Admin, Operator, or Viewer) is logged in the system |
+| Post Condition | User (Admin, Operator, or Viewer) sees the details of a specific gateway |
+| Step# | Description |
+| 1 | User (Admin, Operator, or Viewer) requests to view a specific gateway by networkCode and gatewayMac |
+| 2 | System authenticates the User's token |
+| 3 | System finds and retrieves the requested gateway's data |
+| 4 | System returns the gateway details |
+
+#### Scenario 12.2
+| Scenario 12.2 | |
+| --- | --- |
+| Precondition | User (Admin, Operator, or Viewer) is logged in the system |
+| Post Condition | User (Admin, Operator, or Viewer) does not see any gateway details |
+| Step# | Description |
+| 1 | User (Admin, Operator, or Viewer) requests to view a specific gateway by networkCode and gatewayMac |
+| 2 | System authenticates the User's token |
+| 3 | System cannot find the requested network or gateway |
+| 4 | System returns an error (404 Not Found) |
+
+### Use case 13, UC13 Delete a Gateway
+| Actors Involved | Admin/Operator |
+| :---: | :---: |
+| Precondition | Admin/Operator is logged in the system |
+| Post Condition | A gateway is deleted from the system |
+| Nominal Scenario | Scenario 13.1 |
+| Variants | |
+| Exceptions | Scenario 13.2, Scenario 13.3 |
+
+#### Scenario 13.1
+| Scenario 13.1 | |
+| --- | --- |
+| Precondition | Admin/Operator is logged in the system |
+| Post Condition | A gateway is deleted from the system |
+| Step# | Description |
+| 1 | Admin/Operator requests to delete a specific gateway by networkCode and gatewayMac |
+| 2 | System authenticates the User's token and verifies permissions |
+| 3 | System finds and deletes the specified gateway |
+| 4 | System returns a success confirmation |
+
+#### Scenario 13.2
+| Scenario 13.2 | |
+| --- | --- |
+| Precondition | Admin/Operator is logged in the system |
+| Post Condition | No gateway is deleted |
+| Step# | Description |
+| 1 | Admin/Operator requests to delete a specific gateway by networkCode and gatewayMac |
+| 2 | System authenticates the Admin/Operator's token and verifies permissions |
+| 3 | System cannot find the requested network or gateway |
+| 4 | System returns an error |
+
+#### Scenario 13.3
+| Scenario 13.3 | |
+| --- | --- |
+| Precondition | Viewer user is logged in the system |
+| Post Condition | No gateway is deleted |
+| Step# | Description |
+| 1 | Viewer user requests to delete a specific gateway by networkCode and gatewayMac |
+| 2 | System validates the user's permissions |
+| 3 | System detects that the user doesn't have admin privileges |
+| 4 | System returns an error |
+
+### Use case 14, UC14 Update a Gateway
+| Actors Involved | Admin/Operator |
+| :---: | :---: |
+| Precondition | Admin/Operator is logged in the system |
+| Post Condition | A gateway is updated in the system |
+| Nominal Scenario | Scenario 14.1 |
+| Variants | |
+| Exceptions | Scenario 14.2, Scenario 14.3, Scenario 14.4 |
+
+#### Scenario 14.1
+| Scenario 14.1 | |
+| --- | --- |
+| Precondition | Admin/Operator is logged in the system |
+| Post Condition | A gateway is updated in the system |
+| Step# | Description |
+| 1 | Admin/Operator requests to update a specific gateway by networkCode and gatewayMac |
+| 2 | System authenticates the Admin/Operator's token and verifies permissions |
+| 3 | System asks for updated gateway data (macAddress, name, description) |
+| 4 | Admin/Operator provides updated gateway data (macAddress, name, description) |
+| 5 | System validates the input data |
+| 6 | If MAC address changed, check if new MAC address is available|
+| 7 | System updates the gateway |
+| 8 | System returns a success confirmation |
+
+#### Scenario 14.2
+| Scenario 14.2 | |
+| --- | --- |
+| Precondition | Admin or Operator is logged in the system |
+| Post Condition | No gateway is updated |
+| Step# | Description |
+| 1 | User provides updated gateway data (macAddress, name, description) |
+| 2 | System validates the input data |
+| 3 | System cannot find the requested network or gateway |
+| 4 | System returns an error |
+
+#### Scenario 14.3
+| Scenario 14.3 | |
+| --- | --- |
+| Precondition | Admin/Operator is logged in the system |
+| Post Condition | No gateway is updated |
+| Step# | Description |
+| 1 | Admin/Operator provides updated gateway data with a MAC address that is already in use |
+| 2 | System validates the input data |
+| 3 | System detects that the MAC address is already in use by another gateway |
+| 4 | System returns an error |
+
+#### Scenario 14.4
+| Scenario 14.4 | |
+| --- | --- |
+| Precondition | Admin/Operator is logged in the system |
+| Post Condition | No gateway is updated |
+| Step# | Description |
+| 1 | Admin/Operator provides incomplete or invalid gateway data |
+| 2 | System validates the input data |
+| 3 | System detects invalid input data |
+| 4 | System returns an error |
+
+### Use case 15, UC15 Create a Gateway
 
 | Actors Involved  |                                    Admin/Operator                 |
 | :--------------: | :------------------------------------------------------------------: |
 |   Precondition   | Logged in Admin/Operator request creation of a new Gateway |
 |  Post condition  |  A new Gateway is created in a specified Network |
-| Nominal Scenario |         Scenario 14.1         |
+| Nominal Scenario |         Scenario 15.1         |
 |     Variants     |               NONE                            |
-|    Exceptions    |                        Scenarios 14.2, 14.3, 14.4, 14.5    |
+|    Exceptions    |                        Scenarios 15.2, 15.3, 15.4, 15.5    |
 
-#### Scenario 14.1
+#### Scenario 15.1
 
-|  Scenario 14.1 |                                                                            |
+|  Scenario 15.1 |                                                                            |
 | :------------: | :------------------------------------------------------------------------: |
 |  Precondition  | Logged in Admin/Operator request creation of a new Gateway |
 | Post condition |  A new Gateway is created in the specified Network |
@@ -341,9 +922,9 @@ Dice che GeoControl è uno dei pochi software con cui “non ti viene voglia di 
 |       3        | System checks if User is logged in, is Admin or Operator, Network Code exists and MAC Address is not used|
 |       4        | All the conditions are met, the Gateway is created in the selected Network |
 
-#### Scenario 14.2
+#### Scenario 15.2
 
-|  Scenario 14.2 |                                                                            |
+|  Scenario 15.2 |                                                                            |
 | :------------: | :------------------------------------------------------------------------: |
 |  Precondition  | Logged in Admin/Operator request creation of a new Gateway, with wrong data for the Gateway |
 | Post condition |  Gateway is not created, system shows an error |
@@ -353,9 +934,9 @@ Dice che GeoControl è uno dei pochi software con cui “non ti viene voglia di 
 |       3        | System checks if User is logged in, is Admin or Operator, Network Code exists and MAC Address is not used |
 |       4        | There is an error in the new data, system shows error |
 
-#### Scenario 14.3
+#### Scenario 15.3
 
-|  Scenario 14.3 |                                                                            |
+|  Scenario 15.3 |                                                                            |
 | :------------: | :------------------------------------------------------------------------: |
 |  Precondition  | Logged Viewer request creation of a new Gateway |
 | Post condition |  Gateway is not created, system shows an error |
@@ -365,9 +946,9 @@ Dice che GeoControl è uno dei pochi software con cui “non ti viene voglia di 
 |       3        | System checks if User is logged in, is Admin or Operator, Network Code exists and MAC Address is not used|
 |       4        | User is not Admin or Operator, system shows error |
 
-#### Scenario 14.4
+#### Scenario 15.4
 
-|  Scenario 14.4 |                                                                            |
+|  Scenario 15.4 |                                                                            |
 | :------------: | :------------------------------------------------------------------------: |
 |  Precondition  | Logged in Admin/Operator request creation of a new Gateway with nonexistent Network Code |
 | Post condition |   Gateway is not created, system shows an error |
@@ -377,9 +958,9 @@ Dice che GeoControl è uno dei pochi software con cui “non ti viene voglia di 
 |       3        | System checks if User is logged in, is Admin or Operator, Network Code exists and MAC Address is not used |
 |       4        | Network Code is not found, system shows error|
 
-#### Scenario 14.5
+#### Scenario 15.5
 
-|  Scenario 14.5 |                                                                            |
+|  Scenario 15.5 |                                                                            |
 | :------------: | :------------------------------------------------------------------------: |
 |  Precondition  | Logged in Admin/Operator request creation of a new Gateway with MAC address already in use |
 | Post condition |   Gateway is not created, system shows an error |
@@ -389,19 +970,19 @@ Dice che GeoControl è uno dei pochi software con cui “non ti viene voglia di 
 |       3        | System checks if User is logged in, is Admin or Operator, Network Code exists and MAC Address is not used |
 |       4        | MAC adress already in use, system shows error |
 
-### Use case 15, UC15 View all Sensor of a Gateway
+### Use case 16, UC16 View all Sensor of a Gateway
 
 | Actors Involved  |                                    User               |
 | :--------------: | :------------------------------------------------------------------: |
 |   Precondition   | Logged in User request to retrieve all the Sensors of a Gateway |
 |  Post condition  |  System shows all the Sensors of the requested Gateway |
-| Nominal Scenario |         Scenario 15.1        |
+| Nominal Scenario |         Scenario 16.1        |
 |     Variants     |                     NONE                   |
-|    Exceptions    |                        Scenario 15.2                   |
+|    Exceptions    |                        Scenario 16.2                   |
 
-#### Scenario 15.1
+#### Scenario 16.1
 
-|  Scenario 15.1 |                                                                            |
+|  Scenario 16.1 |                                                                            |
 | :------------: | :------------------------------------------------------------------------: |
 |  Precondition  | Logged in User request to retrieve all the Sensors of a Gateway |
 | Post condition |  System displays a list of Sensors of the selected Gateway |
@@ -411,9 +992,9 @@ Dice che GeoControl è uno dei pochi software con cui “non ti viene voglia di 
 |       3        | System checks if User is logged in and if Newtork Code and MAC Address of Gateway exists |
 |       4        | All the conditions are met, so the system returns the list of Sensors of the selected Gateway |
 
-#### Scenario 15.2
+#### Scenario 16.2
 
-|  Scenario 15.2  |                                                                            |
+|  Scenario 16.2  |                                                                            |
 | :------------: | :------------------------------------------------------------------------: |
 |  Precondition  | Logged in User request to retrieve all the Sensors of a Gateway, with a nonexistent Network Code/MAC address |
 | Post condition |  Systems doesn't retrieve the Sensors, and shows an error  |
@@ -423,19 +1004,19 @@ Dice che GeoControl è uno dei pochi software con cui “non ti viene voglia di 
 |       3        | System checks if User is logged in and if Newtork Code and MAC Address of Gateway exists |
 |       4        |  Network Code/MAC address not found, system shows error |
 
-### Use case 16, UC16 View a Specific Sensor of a Gateway
+### Use case 17, UC17 View a Specific Sensor of a Gateway
 
 | Actors Involved  |                                    User               |
 | :--------------: | :------------------------------------------------------------------: |
 |   Precondition   | Logged in User request to retrieve a specified Sensor of a Gateway |
 |  Post condition  |  System shows the Sensor of the requested Gateway |
-| Nominal Scenario |         Scenario 16.1        |
+| Nominal Scenario |         Scenario 17.1        |
 |     Variants     |                     NONE                   |
-|    Exceptions    |                        Scenario 16.2              |
+|    Exceptions    |                        Scenario 17.2              |
 
-#### Scenario 16.1
+#### Scenario 17.1
 
-|  Scenario 16.1 |                                                                            |
+|  Scenario 17.1 |                                                                            |
 | :------------: | :------------------------------------------------------------------------: |
 |   Precondition   | Logged in User request to retrieve a specified Sensor of a Gateway |
 |  Post condition  |  System shows the Sensor of the requested Gateway |
@@ -445,9 +1026,9 @@ Dice che GeoControl è uno dei pochi software con cui “non ti viene voglia di 
 |       3        | System checks if User is logged in, and if Newtork Code, MAC Address of Gateway and the MAC address of the Sensor exists  |
 |       4        | All the conditions are met, so the system shows the requested Sensor data |
 
-#### Scenario 16.2
+#### Scenario 17.2
 
-|  Scenario 16.2  |                                                                            |
+|  Scenario 17.2  |                                                                            |
 | :------------: | :------------------------------------------------------------------------: |
 |  Precondition  | Logged in User request to retrieve a specified Sensor of a Gateway, with a nonexistent Network Code/MAC address of Gateway/Sensor |
 | Post condition |  Systems doesn't retrieve the Sensor, and shows an error  |
@@ -457,19 +1038,19 @@ Dice che GeoControl è uno dei pochi software con cui “non ti viene voglia di 
 |       3        | System checks if User is logged in, and if Newtork Code, MAC Address of Gateway and the MAC address of the Sensor exists |
 |       4        |  Network Code/MAC address of Gateway/Sensor not found, system shows error |
 
-### Use case 17, UC17 Delete a Sensor
+### Use case 18, UC18 Delete a Sensor
 
 | Actors Involved  |                                    Admin/Operator                 |
 | :--------------: | :------------------------------------------------------------------: |
 |   Precondition   | Logged in Admin/Operator request to Delete a Sensor |
 |  Post condition  |  Sensor is deleted from the system |
-| Nominal Scenario |         Scenario 17.1         |
+| Nominal Scenario |         Scenario 18.1         |
 |     Variants     |               NONE                            |
-|    Exceptions    |                        Scenarios 17.2, 17.3, 17.4                 |
+|    Exceptions    |                        Scenarios 18.2, 18.3, 18.4                 |
 
-#### Scenario 17.1
+#### Scenario 18.1
 
-|  Scenario 17.1 |                                                                            |
+|  Scenario 18.1 |                                                                            |
 | :------------: | :------------------------------------------------------------------------: |
 |  Precondition  | Logged in Admin/Operator request to Delete a Sensor |
 | Post condition |  Sensor is deleted from the system |
@@ -479,9 +1060,9 @@ Dice che GeoControl è uno dei pochi software con cui “non ti viene voglia di 
 |       3        | System checks if User is logged in, is Admin or Operator, Network Code, MAC address of Gateway and Sensor exist |
 |       4        | All the conditions are met, the Sensor is deleted from the system |
 
-#### Scenario 17.2
+#### Scenario 18.2
 
-|  Scenario 17.2 |                                                                            |
+|  Scenario 18.2 |                                                                            |
 | :------------: | :------------------------------------------------------------------------: |
 |  Precondition  | Logged Viewer request to Delete a Sensor |
 | Post condition | Sensor is not deleted from the system, system shows an error |
@@ -491,9 +1072,9 @@ Dice che GeoControl è uno dei pochi software con cui “non ti viene voglia di 
 |       3        | System checks if User is logged in, is Admin or Operator, Network Code, MAC address of Gateway and Sensor exist |
 |       4        | User is not Admin or Operator, system shows error |
 
-#### Scenario 17.3
+#### Scenario 18.3
 
-|  Scenario 17.3 |                                                                            |
+|  Scenario 18.3 |                                                                            |
 | :------------: | :------------------------------------------------------------------------: |
 |  Precondition  | Logged in Admin/Operator request to Delete a Sensor with nonexistent Network Code/MAC addres of Gateway/Sensor |
 | Post condition |  Sensor is not deleted from the system, system shows an error |
@@ -503,19 +1084,19 @@ Dice che GeoControl è uno dei pochi software con cui “non ti viene voglia di 
 |       3        | System checks if User is logged in, is Admin or Operator, Network Code, MAC address of Gateway and Sensor exist  |
 |       4        | Network Code/MAC address of Gateway/Sensor is not found, system shows error |
 
-### Use case 18, UC18 Update a Sensor
+### Use case 19, UC19 Update a Sensor
 
 | Actors Involved  |                                    Admin/Operator                 |
 | :--------------: | :------------------------------------------------------------------: |
 |   Precondition   | Logged in Admin/Operator request to update data of a Sensor |
 |  Post condition  |  Sensor is updated to the new data |
-| Nominal Scenario |         Scenario 18.1         |
+| Nominal Scenario |         Scenario 19.1         |
 |     Variants     |               NONE                            |
-|    Exceptions    |                        Scenarios 18.2, 18.3, 18.4, 18.5                  |
+|    Exceptions    |                        Scenarios 19.2, 19.3, 19.4, 19.5                  |
 
-#### Scenario 18.1
+#### Scenario 19.1
 
-|  Scenario 18.1 |                                                                            |
+|  Scenario 19.1 |                                                                            |
 | :------------: | :------------------------------------------------------------------------: |
 |  Precondition  | Logged in Admin/Operator request to update data of a Sensor|
 | Post condition |   Sensor is updated to the new data |
@@ -525,9 +1106,9 @@ Dice che GeoControl è uno dei pochi software con cui “non ti viene voglia di 
 |       3        | System checks if User is logged in, is Admin or Operator, Network Code, MAC address of Gateway and Sensor exist, and if the MAC address of Sensor is already in use |
 |       4        | All the conditions are met the Sensor data is updated with the new informations |
 
-#### Scenario 18.2
+#### Scenario 19.2
 
-|  Scenario 18.2 |                                                                            |
+|  Scenario 19.2 |                                                                            |
 | :------------: | :------------------------------------------------------------------------: |
 |  Precondition  | Logged in Admin/Operator request to update data of a Sensor but inserts wrong new data|
 | Post condition |   Sensor is not updated to the new data, system shows an error |
@@ -537,9 +1118,9 @@ Dice che GeoControl è uno dei pochi software con cui “non ti viene voglia di 
 |       3        | System checks if User is logged in, is Admin or Operator, Network Code, MAC address of Gateway and Sensor exist, and if the MAC address of Sensor is already in use |
 |       4        | There is an error in the new data, system shows error |
 
-#### Scenario 18.3
+#### Scenario 19.3
 
-|  Scenario 18.3 |                                                                            |
+|  Scenario 19.3 |                                                                            |
 | :------------: | :------------------------------------------------------------------------: |
 |  Precondition  | Logged Viewer request to update data of a Sensor |
 | Post condition |  Sensor is not updated to the new data, system shows an error |
@@ -549,9 +1130,9 @@ Dice che GeoControl è uno dei pochi software con cui “non ti viene voglia di 
 |       3        | System checks if User is logged in, is Admin or Operator, Network Code, MAC address of Gateway and Sensor exist, and if the MAC address of Sensor is already in use |
 |       4        | User is not Admin or Operator, system shows error |
 
-#### Scenario 18.4
+#### Scenario 19.4
 
-|  Scenario 18.4 |                                                                            |
+|  Scenario 19.4 |                                                                            |
 | :------------: | :------------------------------------------------------------------------: |
 |  Precondition  | Logged in Admin/Operator request to updata data of a Sensor with nonexistent Network Code/MAC addres of Gateway/Sensor |
 | Post condition |  Sensor is not updated to the new data, system shows an error |
@@ -561,9 +1142,9 @@ Dice che GeoControl è uno dei pochi software con cui “non ti viene voglia di 
 |       3        | System checks if User is logged in, is Admin or Operator, Network Code, MAC address of Gateway and Sensor exist, and if the MAC address of Sensor is already in use |
 |       4        | Network Code/MAC address of Gateway/Sensor is not found, system shows error |
 
-#### Scenario 18.5
+#### Scenario 19.5
 
-|  Scenario 18.5 |                                                                            |
+|  Scenario 19.5 |                                                                            |
 | :------------: | :------------------------------------------------------------------------: |
 |  Precondition  | Logged in Admin/Operator request to updata data of a Sensor with MAC addres of Sensor already in use |
 | Post condition |  Sensor is not updated to the new data, system shows an error |
@@ -573,19 +1154,19 @@ Dice che GeoControl è uno dei pochi software con cui “non ti viene voglia di 
 |       3        | System checks if User is logged in, is Admin or Operator, Network Code, MAC address of Gateway and Sensor exist, and if the MAC address of Sensor is already in use |
 |       4        | New MAC address of Sensor already in use, system shows error|
 
-### Use case 19, UC19 Create a Sensor
+### Use case 20, UC20 Create a Sensor
 
 | Actors Involved  |                                    Admin/Operator                 |
 | :--------------: | :------------------------------------------------------------------: |
 |   Precondition   | Logged in Admin/Operator request creation of a new Sensor |
 |  Post condition  |  A new Sensor is created in the selected Gateway of a Network |
-| Nominal Scenario |         Scenario 19.1         |
+| Nominal Scenario |         Scenario 20.1         |
 |     Variants     |               NONE                            |
-|    Exceptions    |                        Scenarios 19.2, 19.3, 19.4, 19.5               |
+|    Exceptions    |                        Scenarios 20.2, 20.3, 20.4, 20.5               |
 
-#### Scenario 19.1
+#### Scenario 20.1
 
-|  Scenario 19.1 |                                                                            |
+|  Scenario 20.1 |                                                                            |
 | :------------: | :------------------------------------------------------------------------: |
 |  Precondition  | Logged in Admin/Operator request creation of a new Sensor  |
 | Post condition |  A new Sensor is created in the selected Gateway|
@@ -595,9 +1176,9 @@ Dice che GeoControl è uno dei pochi software con cui “non ti viene voglia di 
 |       3        | System checks if User is logged in, is Admin or Operator, Network Code and MAC address of Gateway exist, MAC address of Sensor is not used, and the rest of data is in the right format  |
 |       4        | All the conditions are met the Sensor is created in the selected Gateway|
 
-#### Scenario 19.2
+#### Scenario 20.2
 
-|  Scenario 19.2 |                                                                            |
+|  Scenario 20.2 |                                                                            |
 | :------------: | :------------------------------------------------------------------------: |
 |  Precondition  | Logged in Admin/Operator request creation of a new Sensor with wrong data for the Sensor |
 | Post condition |  Sensor is not created, system shows an error |
@@ -607,9 +1188,9 @@ Dice che GeoControl è uno dei pochi software con cui “non ti viene voglia di 
 |       3        | System checks if User is logged in, is Admin or Operator, Network Code and MAC address of Gateway exist, MAC address of Sensor is not used, and the rest of data is in the right format  |
 |       4        | There is an error in the new data, system shows error |
 
-#### Scenario 19.3
+#### Scenario 20.3
 
-|  Scenario 19.3 |                                                                            |
+|  Scenario 20.3 |                                                                            |
 | :------------: | :------------------------------------------------------------------------: |
 |  Precondition  | Logged Viewer request creation of a new Sensor  |
 | Post condition |   Sensor is not created, system shows an error |
@@ -619,9 +1200,9 @@ Dice che GeoControl è uno dei pochi software con cui “non ti viene voglia di 
 |       3        | System checks if User is logged in, is Admin or Operator, Network Code and MAC address of Gateway exist, MAC address of Sensor is not used, and the rest of data is in the right format  |
 |       4        | User is not Admin or Operator, system shows error|
 
-#### Scenario 19.4
+#### Scenario 20.4
 
-|  Scenario 19.4 |                                                                            |
+|  Scenario 20.4 |                                                                            |
 | :------------: | :------------------------------------------------------------------------: |
 |  Precondition  | Logged in Admin/Operator request creation of a new Sensor, with nonexistent Network Code or MAC address Gateway  |
 | Post condition |   Sensor is not created, system shows an error |
@@ -631,9 +1212,9 @@ Dice che GeoControl è uno dei pochi software con cui “non ti viene voglia di 
 |       3        | System checks if User is logged in, is Admin or Operator, Network Code and MAC address of Gateway exist, MAC address of Sensor is not used, and the rest of data is in the right format  |
 |       4        | Network Code or MAC address Gateway is not found, system shows error|
 
-#### Scenario 19.5
+#### Scenario 20.5
 
-|  Scenario 19.5 |                                                                            |
+|  Scenario 20.5 |                                                                            |
 | :------------: | :------------------------------------------------------------------------: |
 |  Precondition  | Logged in Admin/Operator request creation of a new Sensor, with MAC address of Sensor already in use  |
 | Post condition |  Sensor is not created, system shows an error |
@@ -643,19 +1224,19 @@ Dice che GeoControl è uno dei pochi software con cui “non ti viene voglia di 
 |       3        | System checks if User is logged in, is Admin or Operator, Network Code and MAC address of Gateway exist, MAC address of Sensor is not used, and the rest of data is in the right format  |
 |       4        | MAC adress of Sensor is already in use, system shows error|
 
-### Use case 20, UC20 View Measurements of a Sensor
+### Use case 21, UC21 View Measurements of a Sensor
 
 | Actors Involved  |                                    User               |
 | :--------------: | :------------------------------------------------------------------: |
 |   Precondition   | Logged in User request to retrieve Measurements of a specific Sensor  |
 |  Post condition  |  System shows all the Measurements requested |
-| Nominal Scenario |         Scenario 20.1        |
-|     Variants     |                    Scenario 20.2                   |
-|    Exceptions    |                        Scenario 20.3                 |
+| Nominal Scenario |         Scenario 21.1        |
+|     Variants     |                    Scenario 21.2                   |
+|    Exceptions    |                        Scenario 21.3                 |
 
-#### Scenario 20.1
+#### Scenario 21.1
 
-|  Scenario 20.1  |                                                                            |
+|  Scenario 21.1  |                                                                            |
 | :------------: | :------------------------------------------------------------------------: |
 |  Precondition  | Logged in User request to retrieve Measurements of a specific Sensor  |
 | Post condition | System shows all the Measurements requested |
@@ -665,58 +1246,12 @@ Dice che GeoControl è uno dei pochi software con cui “non ti viene voglia di 
 |       3        | System checks if User is logged in and Network Code, MAC address of Gateway and Sensor exists |
 |       4        | Network Code exists, system shows a list of Measurements of the selected Sensor |
 
-#### Scenario 20.2
-
-|  Scenario 20.2  |                                                                            |
-| :------------: | :------------------------------------------------------------------------: |
-|  Precondition  | Logged in User request to retrieve Measurements of a specific Sensors  |
-| Post condition | System shows all the Measurements requested |
-|     Step#      |                                Description                                 |
-|       1        | Systems asks for a Network Code, a MAC address for Gateway and Sensor, optionally also a start date, and a end date of the Measurements |
-|       2        | Logged in User inserts a Network Code and a MAC address for Gateway and Sensor and at least one between start and end date |
-|       3        | System checks if User is logged in and Network Code, MAC address of Gateway and Sensor exists |
-|       4        | Network Code exists, system shows a list of Measurements of the selected Sensor filtered on the optional property |
-
-#### Scenario 20.3
-
-|  Scenario 20.3 |                                                                            |
-| :------------: | :------------------------------------------------------------------------: |
-|  Precondition  | Logged in User request to retrieve Measurements of a specific Sensors, but inputs wrong data in Networ Code/MAC adress of Gateway/Sensor |
-| Post condition | System doesn't found the Sensor, system shows an error |
-|     Step#      |                                Description                                 |
-|       1        | Systems asks for a Network Code, a MAC address for Gateway and Sensor, optionally also a start date, and a end date of the Measurements |
-|       2        | Logged in User inserts wrong data for Network Code or for MAC address of Gateway/Sensor |
-|       3        | System checks if User is logged in and Network Code, MAC address of Gateway and Sensor exists |
-|       4        | Network Code/MAC adress of Gateway/Sensor doesn't exist, system shows error|
-
-### Use case 21, UC21 View Outliers of a Sensor
-
-| Actors Involved  |                                    User               |
-| :--------------: | :------------------------------------------------------------------: |
-|   Precondition   | Logged in User request to retrieve only Outliers of a specific Sensor  |
-|  Post condition  |  System shows all the Outliers requested |
-| Nominal Scenario |         Scenario 21.1        |
-|     Variants     |                   Scenario 21.2                   |
-|    Exceptions    |                        Scenario 21.3                 |
-
-#### Scenario 21.1
-
-|  Scenario 21.1  |                                                                            |
-| :------------: | :------------------------------------------------------------------------: |
-|  Precondition  | Logged in User request to retrieve Outliers of a specific Sensor  |
-| Post condition | System shows all the Outliers requested |
-|     Step#      |                                Description                                 |
-|       1        | Systems asks for a Network Code, a MAC address for Gateway and Sensor, optionally also a start date, and a end date of the Measurements |
-|       2        | Logged in User inserts a Network Code and a MAC address for Gateway and Sensor |
-|       3        | System checks if User is logged in and Network Code, MAC address of Gateway and Sensor exists |
-|       4        | Network Code exists, system shows a list of Outliers of the selected Sensor |
-
 #### Scenario 21.2
 
 |  Scenario 21.2  |                                                                            |
 | :------------: | :------------------------------------------------------------------------: |
-|  Precondition  | Logged in User request to retrieve Outliers of a specific Sensors  |
-| Post condition | System shows all the Outliers requested |
+|  Precondition  | Logged in User request to retrieve Measurements of a specific Sensors  |
+| Post condition | System shows all the Measurements requested |
 |     Step#      |                                Description                                 |
 |       1        | Systems asks for a Network Code, a MAC address for Gateway and Sensor, optionally also a start date, and a end date of the Measurements |
 |       2        | Logged in User inserts a Network Code and a MAC address for Gateway and Sensor and at least one between start and end date |
@@ -727,6 +1262,52 @@ Dice che GeoControl è uno dei pochi software con cui “non ti viene voglia di 
 
 |  Scenario 21.3 |                                                                            |
 | :------------: | :------------------------------------------------------------------------: |
+|  Precondition  | Logged in User request to retrieve Measurements of a specific Sensors, but inputs wrong data in Networ Code/MAC adress of Gateway/Sensor |
+| Post condition | System doesn't found the Sensor, system shows an error |
+|     Step#      |                                Description                                 |
+|       1        | Systems asks for a Network Code, a MAC address for Gateway and Sensor, optionally also a start date, and a end date of the Measurements |
+|       2        | Logged in User inserts wrong data for Network Code or for MAC address of Gateway/Sensor |
+|       3        | System checks if User is logged in and Network Code, MAC address of Gateway and Sensor exists |
+|       4        | Network Code/MAC adress of Gateway/Sensor doesn't exist, system shows error|
+
+### Use case 22, UC22 View Outliers of a Sensor
+
+| Actors Involved  |                                    User               |
+| :--------------: | :------------------------------------------------------------------: |
+|   Precondition   | Logged in User request to retrieve only Outliers of a specific Sensor  |
+|  Post condition  |  System shows all the Outliers requested |
+| Nominal Scenario |         Scenario 22.1        |
+|     Variants     |                   Scenario 22.2                   |
+|    Exceptions    |                        Scenario 22.3                 |
+
+#### Scenario 22.1
+
+|  Scenario 22.1  |                                                                            |
+| :------------: | :------------------------------------------------------------------------: |
+|  Precondition  | Logged in User request to retrieve Outliers of a specific Sensor  |
+| Post condition | System shows all the Outliers requested |
+|     Step#      |                                Description                                 |
+|       1        | Systems asks for a Network Code, a MAC address for Gateway and Sensor, optionally also a start date, and a end date of the Measurements |
+|       2        | Logged in User inserts a Network Code and a MAC address for Gateway and Sensor |
+|       3        | System checks if User is logged in and Network Code, MAC address of Gateway and Sensor exists |
+|       4        | Network Code exists, system shows a list of Outliers of the selected Sensor |
+
+#### Scenario 22.2
+
+|  Scenario 22.2  |                                                                            |
+| :------------: | :------------------------------------------------------------------------: |
+|  Precondition  | Logged in User request to retrieve Outliers of a specific Sensors  |
+| Post condition | System shows all the Outliers requested |
+|     Step#      |                                Description                                 |
+|       1        | Systems asks for a Network Code, a MAC address for Gateway and Sensor, optionally also a start date, and a end date of the Measurements |
+|       2        | Logged in User inserts a Network Code and a MAC address for Gateway and Sensor and at least one between start and end date |
+|       3        | System checks if User is logged in and Network Code, MAC address of Gateway and Sensor exists |
+|       4        | Network Code exists, system shows a list of Measurements of the selected Sensor filtered on the optional property |
+
+#### Scenario 22.3
+
+|  Scenario 22.3 |                                                                            |
+| :------------: | :------------------------------------------------------------------------: |
 |  Precondition  | Logged in User request to retrieve Outliers of a specific Sensors, but inputs wrong data in Networ Code/MAC adress of Gateway/Sensor |
 | Post condition | System doesn't found the Sensor, system shows an error |
 |     Step#      |                                Description                                 |
@@ -735,19 +1316,19 @@ Dice che GeoControl è uno dei pochi software con cui “non ti viene voglia di 
 |       3        | System checks if User is logged in and Network Code, MAC address of Gateway and Sensor exists |
 |       4        | Network Code/MAC adress of Gateway/Sensor doesn't exist, system shows error |
 
-### Use case 22, UC22 View All Stats of a Sensor
+### Use case 23, UC23 View All Stats of a Sensor
 
 | Actors Involved  |                                    User               |
 | :--------------: | :------------------------------------------------------------------: |
 |   Precondition   | Logged in User request to retrieve Statistics of a specific Sensor  |
 |  Post condition  |  System shows Statistics requested |
-| Nominal Scenario |         Scenario 22.1        |
-|     Variants     |                    Scenario 22.2                   |
-|    Exceptions    |                        Scenario 22.3                 |
+| Nominal Scenario |         Scenario 23.1        |
+|     Variants     |                    Scenario 23.2                   |
+|    Exceptions    |                        Scenario 23.3                 |
 
-#### Scenario 22.1
+#### Scenario 23.1
 
-|  Scenario 22.1  |                                                                            |
+|  Scenario 23.1  |                                                                            |
 | :------------: | :------------------------------------------------------------------------: |
 |  Precondition  | Logged in User request to retrieve Statistics of a specific Sensor  |
 | Post condition | System shows Statistics requested |
@@ -757,9 +1338,9 @@ Dice che GeoControl è uno dei pochi software con cui “non ti viene voglia di 
 |       3        | System checks if User is logged in and Network Code, MAC address of Gateway and Sensor exists |
 |       4        | Network Code exists, system shows a list of Statistics of the selected Sensor |
 
-#### Scenario 22.2
+#### Scenario 23.2
 
-|  Scenario 22.2  |                                                                            |
+|  Scenario 23.2  |                                                                            |
 | :------------: | :------------------------------------------------------------------------: |
 |  Precondition  | Logged in User request to retrieve Statistics of a specific Sensors  |
 | Post condition | System shows Statistics requested |
@@ -769,9 +1350,9 @@ Dice che GeoControl è uno dei pochi software con cui “non ti viene voglia di 
 |       3        | System checks if User is logged in and Network Code, MAC address of Gateway and Sensor exists |
 |       4        | Network Code exists, system shows a list of Statistics of the selected Sensor filtered on the optional property |
 
-#### Scenario 22.3
+#### Scenario 23.3
 
-|  Scenario 22.3 |                                                                            |
+|  Scenario 23.3 |                                                                            |
 | :------------: | :------------------------------------------------------------------------: |
 |  Precondition  | Logged in User request to retrieve Statistics of a specific Sensors, but inputs wrong data in Networ Code/MAC adress of Gateway/Sensor |
 | Post condition | System doesn't found the Sensor, system shows an error |
@@ -781,19 +1362,19 @@ Dice che GeoControl è uno dei pochi software con cui “non ti viene voglia di 
 |       3        | System checks if User is logged in and Network Code, MAC address of Gateway and Sensor exists |
 |       4        | Network Code/MAC adress of Gateway/Sensor doesn't exist, system shows error|
 
-### Use case 23, UC23 View Measurements of a Network
+### Use case 24, UC24 View Measurements of a Network
 
 | Actors Involved  |                                    User               |
 | :--------------: | :------------------------------------------------------------------: |
 |   Precondition   | Logged in User request to retrieve Measurements for a set of Sensors of a specific Network |
 |  Post condition  |  System shows all the Measurements requested |
-| Nominal Scenario |         Scenario 23.1        |
-|     Variants     |                     Scenario 23.2                   |
-|    Exceptions    |                        Scenario 23.3                |
+| Nominal Scenario |         Scenario 24.1        |
+|     Variants     |                     Scenario 24.2                   |
+|    Exceptions    |                        Scenario 24.3                |
 
-#### Scenario 23.1
+#### Scenario 24.1
 
-|  Scenario 23.1  |                                                                            |
+|  Scenario 24.1  |                                                                            |
 | :------------: | :------------------------------------------------------------------------: |
 |  Precondition  | Logged in User request to retrieve Measurements of a specific Network  |
 | Post condition | System shows all the Measurements requested |
@@ -803,9 +1384,9 @@ Dice che GeoControl è uno dei pochi software con cui “non ti viene voglia di 
 |       3        | System checks if User is logged in and Network Code exists |
 |       4        | Network Code exists, system shows a list of Measurements of the Network |
 
-#### Scenario 23.2
+#### Scenario 24.2
 
-|  Scenario 23.2  |                                                                            |
+|  Scenario 24.2  |                                                                            |
 | :------------: | :------------------------------------------------------------------------: |
 |  Precondition  | Logged in User request to retrieve Measurements for a set of Sensors of a specific Network  |
 | Post condition | System shows all the Measurements requested |
@@ -815,9 +1396,9 @@ Dice che GeoControl è uno dei pochi software con cui “non ti viene voglia di 
 |       3        | System checks if User is logged in and Network Code exists |
 |       4        | Network Code exists, system shows a list of Measurements of the Network filtered on the optional property |
 
-#### Scenario 23.3
+#### Scenario 24.3
 
-|  Scenario 23.3 |                                                                            |
+|  Scenario 24.3 |                                                                            |
 | :------------: | :------------------------------------------------------------------------: |
 |  Precondition  | Logged in User request to retrieve Measurements for a set of Sensors but with a wrong Network Code  |
 | Post condition | Network Code doesn't exist, system shows an error |
@@ -827,19 +1408,19 @@ Dice che GeoControl è uno dei pochi software con cui “non ti viene voglia di 
 |       3        | System checks if User is logged in and Network Code exists |
 |       4        | Network Code doesn't exist, system shows error |
 
-### Use case 24, UC24 View all Stats of a Network
+### Use case 25, UC25 View all Stats of a Network
 
 | Actors Involved  |                                    User               |
 | :--------------: | :------------------------------------------------------------------: |
 |   Precondition   | Logged in User request to retrieve the Statistics for a set of Sensors of a specific Network |
 |  Post condition  |  System shows all the Statistics requested |
-| Nominal Scenario |         Scenario 24.1        |
-|     Variants     |                    Scenario 24.2                   |
-|    Exceptions    |                        Scenario 24.3                  |
+| Nominal Scenario |         Scenario 25.1        |
+|     Variants     |                    Scenario 25.2                   |
+|    Exceptions    |                        Scenario 25.3                  |
 
-#### Scenario 24.1
+#### Scenario 25.1
 
-|  Scenario 24.1  |                                                                            |
+|  Scenario 25.1  |                                                                            |
 | :------------: | :------------------------------------------------------------------------: |
 |  Precondition  | Logged in User request to retrieve the Statistics of a specific Network  |
 | Post condition | System shows all the Statistics requested |
@@ -849,9 +1430,9 @@ Dice che GeoControl è uno dei pochi software con cui “non ti viene voglia di 
 |       3        | System checks if User is logged in and Network Code exists |
 |       4        | Network Code exists, system shows a list of the Statistics of the Network |
 
-#### Scenario 24.2
+#### Scenario 25.2
 
-|  Scenario 24.2  |                                                                            |
+|  Scenario 25.2  |                                                                            |
 | :------------: | :------------------------------------------------------------------------: |
 |  Precondition  | Logged in User request to retrieve the Statistics for a set of Sensors of a specific Network  |
 | Post condition | System shows all the Statistics requested |
@@ -861,9 +1442,9 @@ Dice che GeoControl è uno dei pochi software con cui “non ti viene voglia di 
 |       3        | System checks if User is logged in and Network Code exists |
 |       4        | Network Code exists, system shows a list of the Statistics of the Network filtered on the optional property |
 
-#### Scenario 24.3
+#### Scenario 25.3
 
-|  Scenario 24.3 |                                                                            |
+|  Scenario 25.3 |                                                                            |
 | :------------: | :------------------------------------------------------------------------: |
 |  Precondition  | Logged in User request to retrieve the Statistics for a set of Sensors but with a wrong Network Code  |
 | Post condition | Network Code doesn't exist, system shows an error |
@@ -873,19 +1454,19 @@ Dice che GeoControl è uno dei pochi software con cui “non ti viene voglia di 
 |       3        | System checks if User is logged in and Network Code exists |
 |       4        | Network Code doesn't exist, system shows error|
 
-### Use case 25, UC25 View Outliers of a Network
+### Use case 26, UC26 View Outliers of a Network
 
 | Actors Involved  |                                    User               |
 | :--------------: | :------------------------------------------------------------------: |
 |   Precondition   | Logged in User request to retrieve only the Outliers for a set of Sensors of a specific Network |
 |  Post condition  |  System shows all the Outliers requested |
-| Nominal Scenario |         Scenario 25.1        |
-|     Variants     |                     Scenario 25.2                   |
-|    Exceptions    |                        Scenario 25.3                |
+| Nominal Scenario |         Scenario 26.1        |
+|     Variants     |                     Scenario 26.2                   |
+|    Exceptions    |                        Scenario 26.3                |
 
-#### Scenario 25.1
+#### Scenario 26.1
 
-|  Scenario 25.1  |                                                                            |
+|  Scenario 26.1  |                                                                            |
 | :------------: | :------------------------------------------------------------------------: |
 |  Precondition  | Logged in User request to retrieve only the Outliers of a specific Network  |
 | Post condition | System shows all the Outliers requested |
@@ -895,9 +1476,9 @@ Dice che GeoControl è uno dei pochi software con cui “non ti viene voglia di 
 |       3        | System checks if User is logged in and Network Code exists |
 |       4        | Network Code exists, system shows a list of the Outliers of the Network |
 
-#### Scenario 25.2
+#### Scenario 26.2
 
-|  Scenario 25.2  |                                                                            |
+|  Scenario 26.2  |                                                                            |
 | :------------: | :------------------------------------------------------------------------: |
 |  Precondition  | Logged in User request to retrieve only the Outliers for a set of Sensors of a specific Network  |
 | Post condition | System shows all the Outliers requested |
@@ -907,9 +1488,9 @@ Dice che GeoControl è uno dei pochi software con cui “non ti viene voglia di 
 |       3        | System checks if User is logged in and Network Code exists |
 |       4        | Network Code exists, system shows a list of the Outliers of the Network filtered on the optional property |
 
-#### Scenario 25.3
+#### Scenario 26.3
 
-|  Scenario 25.3 |                                                                            |
+|  Scenario 26.3 |                                                                            |
 | :------------: | :------------------------------------------------------------------------: |
 |  Precondition  | Logged in User request to retrieve only the Outliers for a set of Sensors but with a wrong Network Code  |
 | Post condition | Network Code doesn't exist, system shows an error |
@@ -919,19 +1500,19 @@ Dice che GeoControl è uno dei pochi software con cui “non ti viene voglia di 
 |       3        | System checks if User is logged in and Network Code exists |
 |       4        | Network Code doesn't exist, system shows error |
 
-### Use case 26, UC26 Store Measurement of a Sensor
+### Use case 27, UC27 Store Measurement of a Sensor
 
 | Actors Involved  |                                   Admin/Operators             |
 | :--------------: | :------------------------------------------------------------------: |
 |   Precondition   | Logged in Admin/Operator request to store a Measurement for a Sensor  |
 |  Post condition  |  System stores the Measurement |
-| Nominal Scenario |         Scenario 26.1        |
+| Nominal Scenario |         Scenario 27.1        |
 |     Variants     |                     NONE                   |
-|    Exceptions    |                        Scenarios 26.2, 26.3, 26.4                |
+|    Exceptions    |                        Scenarios 27.2, 27.3, 27.4                |
 
-#### Scenario 26.1
+#### Scenario 27.1
 
-|  Scenario 26.1  |                                                                            |
+|  Scenario 27.1  |                                                                            |
 | :------------: | :------------------------------------------------------------------------: |
 |  Precondition  | Logged in Admin/Operator request to store a Measurement for a Sensor  |
 | Post condition | System stores the Measurement |
@@ -941,9 +1522,9 @@ Dice che GeoControl è uno dei pochi software con cui “non ti viene voglia di 
 |       3        | System checks if User is logged in, is Admin or Operator and Network Code, MAC address of Gateway and Sensor exists, and Measurement data is in the right format |
 |       4        | All conditions are met, system stores the Measurement in the database |
 
-#### Scenario 26.2
+#### Scenario 27.2
 
-|  Scenario 26.2  |                                                                            |
+|  Scenario 27.2  |                                                                            |
 | :------------: | :------------------------------------------------------------------------: |
 |  Precondition  | Logged in Admin/Operator request to store a Measurement for a Sensor, but with wrong data |
 | Post condition | Wrong data format, system shows an error |
@@ -953,9 +1534,9 @@ Dice che GeoControl è uno dei pochi software con cui “non ti viene voglia di 
 |       3        | System checks if User is logged in, is Admin or Operator and Network Code, MAC address of Gateway and Sensor exists, and Measurement data is in the right format |
 |       4        | Wrong Data form, system shows error|
 
-#### Scenario 26.3
+#### Scenario 27.3
 
-|  Scenario 26.3  |                                                                            |
+|  Scenario 27.3  |                                                                            |
 | :------------: | :------------------------------------------------------------------------: |
 |  Precondition  | Logged in Viewer request to store a Measurement for a Sensor  |
 | Post condition | Viewer has insufficients rights, system shows an error |
@@ -965,9 +1546,9 @@ Dice che GeoControl è uno dei pochi software con cui “non ti viene voglia di 
 |       3        | System checks if User is logged in, is Admin or Operator and Network Code, MAC address of Gateway and Sensor exists, and Measurement data is in the right format |
 |       4        | Viewer is not Admin/Operator, system shows error|
 
-#### Scenario 26.4
+#### Scenario 27.4
 
-|  Scenario 26.4  |                                                                            |
+|  Scenario 27.4  |                                                                            |
 | :------------: | :------------------------------------------------------------------------: |
 |  Precondition  | Logged in Admin/Operator request to store a Measurement for a Sensor, but with wrong data |
 | Post condition | Sensor is not found, system shows an error |
