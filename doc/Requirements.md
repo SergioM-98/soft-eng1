@@ -17,6 +17,7 @@ Version: V1 - description of Geocontrol as described in the swagger
 | 1.5 | Added Glossary, System and Deploymeny Diagrams |
 | 1.5.1 | Added Glossary Terms, Review Document and fixes use cases  |
 | 1.6 | Added use case diagram |
+| 1.6.1 | Fixed grammatical errors |
 
 # Contents
 
@@ -202,7 +203,7 @@ rectangle System {
 :Admin: ---- (GEOCONTROL)
 :Operator: ---- (GEOCONTROL)
 :Viewer: ---- (GEOCONTROL)
-(GEOCONTROL) ---- :Enviroment:
+(GEOCONTROL) ---- :Environment:
 
 @enduml
 
@@ -212,10 +213,10 @@ rectangle System {
 
 |   Actor   | Logical Interface | Physical Interface |
 | :-------: | :---------------: | :----------------: |
-| Admin | GUI | Internet Connection, Web Browser, Dekstop App |
+| Admin | GUI | Internet Connection, Web Browser, Desktop App |
 | Operator  | GUI | Internet Connection (via API), PC |
 | Viewer | GUI | Internet Connection, Web browser, PC |
-| Enviroment | Indirect interaction through sensor detection | Sensors | 
+| Environment | Indirect interaction through sensor detection | Sensors | 
 
 # Stories and personas
 
@@ -259,8 +260,8 @@ He doesn’t have access to everything, but it’s enough for him to see graphs 
 | FR3.1| Create a new gateway for a network |
 | FR3.2| Update a gateway |
 | FR3.3| Retrieve a specific gateway |
-| FR3.3| Retrieve all gateways of a network |
-| FR3.4| Delete a gateway |
+| FR3.4| Retrieve all gateways of a network |
+| FR3.5| Delete a gateway |
 |  __FR4__ | __Networks Management__ |
 | FR4.1| Create a new network |
 | FR4.2| Update a network |
@@ -453,7 +454,7 @@ He doesn’t have access to everything, but it’s enough for him to see graphs 
 
 #### Scenario 3.2
 
-| Scenario 3.3 | |
+| Scenario 3.2 | |
 | --- | --- |
 | Precondition | Operator/Viewer is logged in the system |
 | Post Condition | Operator/Viewer does not see the list of users |
@@ -471,7 +472,7 @@ He doesn’t have access to everything, but it’s enough for him to see graphs 
 | Post Condition | Admin sees the details of a specific user |
 | Nominal Scenario | Scenario 4.1 |
 | Variants | NONE  |
-| Exceptions | Scenario 4.2, Scenario 4.34 |
+| Exceptions | Scenario 4.2, Scenario 4.3 |
 
 #### Scenario 4.1
 
@@ -612,8 +613,8 @@ He doesn’t have access to everything, but it’s enough for him to see graphs 
 | 1 | User requests to view a specific network by networkCode |
 | 2 | System authenticates the User's token |
 | 3 | System searches for the requested network|
-| 3 | System cannot find the network |
-| 4 | System returns an error (404 Not Found) |
+| 4 | System cannot find the network |
+| 5 | System returns an error (404 Not Found) |
 
 ### Use case 8, UC8 Create a Network
 
@@ -837,8 +838,8 @@ He doesn’t have access to everything, but it’s enough for him to see graphs 
 | 1 | User requests to view all gateways of a specific network by networkCode |
 | 2 | System authenticates the User's token |
 | 3 | System searches for requested network |
-| 3 | System cannot find the network |
-| 4 | System returns an error |
+| 4 | System cannot find the network |
+| 5 | System returns an error |
 
 ### Use case 12, UC12 View a Gateway of a Network
 
@@ -999,7 +1000,7 @@ He doesn’t have access to everything, but it’s enough for him to see graphs 
 |  Precondition  | Logged in Admin/Operator request creation of a new Gateway |
 | Post condition |  A new Gateway is created in the specified Network |
 |     Step#      |                                Description                                 |
-|       1        | System asks for the Code of the Network, and the following propriety of the Gateway: the MAC address, the name, and a description |
+|       1        | System asks for the Code of the Network, and the following property of the Gateway: the MAC address, the name, and a description |
 |       2        | Admin/Operator inserts the Network Code, the MAC address, the name and a description of the Gateway                               |
 |       3        | System checks if User is logged in, is Admin or Operator, Network Code exists and MAC Address is not used|
 |       4        | All the conditions are met, the Gateway is created in the selected Network |
@@ -1011,7 +1012,7 @@ He doesn’t have access to everything, but it’s enough for him to see graphs 
 |  Precondition  | Logged in Admin/Operator request creation of a new Gateway, with wrong data for the Gateway |
 | Post condition |  Gateway is not created, system shows an error |
 |     Step#      |                                Description                                 |
-|       1        | System asks for the Code of the Network, and the following propriety of the Gateway: the MAC address, the name, and a description |
+|       1        | System asks for the Code of the Network, and the following property of the Gateway: the MAC address, the name, and a description |
 |       2        | Admin/Operator inserts the Network Code, but wrong data or for the MAC address or for the name or for the description of the Gateway  |
 |       3        | System checks if User is logged in, is Admin or Operator, Network Code exists and MAC Address is not used |
 |       4        | There is an error in the new data, system shows error |
@@ -1023,7 +1024,7 @@ He doesn’t have access to everything, but it’s enough for him to see graphs 
 |  Precondition  | Logged Viewer request creation of a new Gateway |
 | Post condition |  Gateway is not created, system shows an error |
 |     Step#      |                                Description                                 |
-|       1        | System asks for the Code of the Network, and the following propriety of the Gateway: the MAC address, the name, and a description |
+|       1        | System asks for the Code of the Network, and the following property of the Gateway: the MAC address, the name, and a description |
 |       2        | Viewer inserts the Network Code, the MAC address, the name and a description of the Gateway                               |
 |       3        | System checks if User is logged in, is Admin or Operator, Network Code exists and MAC Address is not used|
 |       4        | User is not Admin or Operator, system shows error |
@@ -1035,7 +1036,7 @@ He doesn’t have access to everything, but it’s enough for him to see graphs 
 |  Precondition  | Logged in Admin/Operator request creation of a new Gateway with nonexistent Network Code |
 | Post condition |   Gateway is not created, system shows an error |
 |     Step#      |                                Description                                 |
-|       1        | System asks for the Code of the Network, and the following propriety of the Gateway: the MAC address, the name, and a description |
+|       1        | System asks for the Code of the Network, and the following property of the Gateway: the MAC address, the name, and a description |
 |       2        | Admin/Operator inserts the MAC address, the name and a description of the Gateway but a wrong Network Code            |
 |       3        | System checks if User is logged in, is Admin or Operator, Network Code exists and MAC Address is not used |
 |       4        | Network Code is not found, system shows error|
@@ -1047,10 +1048,10 @@ He doesn’t have access to everything, but it’s enough for him to see graphs 
 |  Precondition  | Logged in Admin/Operator request creation of a new Gateway with MAC address already in use |
 | Post condition |   Gateway is not created, system shows an error |
 |     Step#      |                                Description                                 |
-|       1        | System asks for the Code of the Network, and the following propriety of the Gateway: the MAC address, the name, and a description |
+|       1        | System asks for the Code of the Network, and the following property of the Gateway: the MAC address, the name, and a description |
 |       2        | Admin/Operator inserts the Network Code, the MAC address, the name and a description of the Gateway, but MAC address of Gateway is already in use |
 |       3        | System checks if User is logged in, is Admin or Operator, Network Code exists and MAC Address is not used |
-|       4        | MAC adress already in use, system shows error |
+|       4        | MAC address already in use, system shows error |
 
 ### Use case 16, UC16 View all Sensor of a Gateway
 
@@ -1071,7 +1072,7 @@ He doesn’t have access to everything, but it’s enough for him to see graphs 
 |     Step#      |                                Description                                 |
 |       1        | System asks for the Code of the Network, and the MAC address of the Gateway |
 |       2        | User inserts the Code of the Network, and the MAC address of the Gateway                             |
-|       3        | System checks if User is logged in and if Newtork Code and MAC Address of Gateway exists |
+|       3        | System checks if User is logged in and if Network Code and MAC Address of Gateway exists |
 |       4        | All the conditions are met, so the system returns the list of Sensors of the selected Gateway |
 
 #### Scenario 16.2
@@ -1083,7 +1084,7 @@ He doesn’t have access to everything, but it’s enough for him to see graphs 
 |     Step#      |                                Description                                 |
 |       1        | System asks for the Code of the Network, and the MAC address of the Gateway |
 |       2        | Users inserts a wrong Code of the Network or a wrong MAC address of the Gateway                             |
-|       3        | System checks if User is logged in and if Newtork Code and MAC Address of Gateway exists |
+|       3        | System checks if User is logged in and if Network Code and MAC Address of Gateway exists |
 |       4        |  Network Code/MAC address not found, system shows error |
 
 ### Use case 17, UC17 View a Specific Sensor of a Gateway
@@ -1105,7 +1106,7 @@ He doesn’t have access to everything, but it’s enough for him to see graphs 
 |     Step#      |                                Description                                 |
 |       1        | System asks for the Code of the Network, the MAC address of the Gateway and the MAC address of the Sensor |
 |       2        | User inserts the Code of the Network, the MAC address of the Gateway and the MAC address of the Sensor                         |
-|       3        | System checks if User is logged in, and if Newtork Code, MAC Address of Gateway and the MAC address of the Sensor exists  |
+|       3        | System checks if User is logged in, and if Network Code, MAC Address of Gateway and the MAC address of the Sensor exists  |
 |       4        | All the conditions are met, so the system shows the requested Sensor data |
 
 #### Scenario 17.2
@@ -1117,7 +1118,7 @@ He doesn’t have access to everything, but it’s enough for him to see graphs 
 |     Step#      |                                Description                                 |
 |       1        |  System asks for the Code of the Network, the MAC address of the Gateway and the MAC address of the Sensor |
 |       2        | User inserts wrong data for the Code of the Network or the MAC address of the Gateway or the MAC address of the Sensor                              |
-|       3        | System checks if User is logged in, and if Newtork Code, MAC Address of Gateway and the MAC address of the Sensor exists |
+|       3        | System checks if User is logged in, and if Network Code, MAC Address of Gateway and the MAC address of the Sensor exists |
 |       4        |  Network Code/MAC address of Gateway/Sensor not found, system shows error |
 
 ### Use case 18, UC18 Delete a Sensor
@@ -1158,7 +1159,7 @@ He doesn’t have access to everything, but it’s enough for him to see graphs 
 
 |  Scenario 18.3 |                                                                            |
 | :------------: | :------------------------------------------------------------------------: |
-|  Precondition  | Logged in Admin/Operator request to Delete a Sensor with nonexistent Network Code/MAC addres of Gateway/Sensor |
+|  Precondition  | Logged in Admin/Operator request to Delete a Sensor with nonexistent Network Code/MAC address of Gateway/Sensor |
 | Post condition |  Sensor is not deleted from the system, system shows an error |
 |     Step#      |                                Description                                 |
 |       1        |  System asks for the Code of the Network, the MAC address of the Gateway and the MAC address of the Sensor |
@@ -1216,7 +1217,7 @@ He doesn’t have access to everything, but it’s enough for him to see graphs 
 
 |  Scenario 19.4 |                                                                            |
 | :------------: | :------------------------------------------------------------------------: |
-|  Precondition  | Logged in Admin/Operator request to updata data of a Sensor with nonexistent Network Code/MAC addres of Gateway/Sensor |
+|  Precondition  | Logged in Admin/Operator request to update data of a Sensor with nonexistent Network Code/MAC address of Gateway/Sensor |
 | Post condition |  Sensor is not updated to the new data, system shows an error |
 |     Step#      |                                Description                                 |
 |       1        |  System asks for the Code of the Network, the MAC address of the Gateway, the MAC address of the Sensor, the new MAC address of the Sensor, the new Name, and a new Description |
@@ -1228,7 +1229,7 @@ He doesn’t have access to everything, but it’s enough for him to see graphs 
 
 |  Scenario 19.5 |                                                                            |
 | :------------: | :------------------------------------------------------------------------: |
-|  Precondition  | Logged in Admin/Operator request to updata data of a Sensor with MAC addres of Sensor already in use |
+|  Precondition  | Logged in Admin/Operator request to update data of a Sensor with MAC address of Sensor already in use |
 | Post condition |  Sensor is not updated to the new data, system shows an error |
 |     Step#      |                                Description                                 |
 |       1        |  System asks for the Code of the Network, the MAC address of the Gateway, the MAC address of the Sensor, the new MAC address of the Sensor, the new Name, and a new Description |
@@ -1253,7 +1254,7 @@ He doesn’t have access to everything, but it’s enough for him to see graphs 
 |  Precondition  | Logged in Admin/Operator request creation of a new Sensor  |
 | Post condition |  A new Sensor is created in the selected Gateway|
 |     Step#      |                                Description                                 |
-|       1        | System asks for the Code of the Network, the MAC address of the Gateway and the following propriety of the Sensor: the MAC address, the name, a description, the variable that the Sensor measures, and the unit of the measure |
+|       1        | System asks for the Code of the Network, the MAC address of the Gateway and the following property of the Sensor: the MAC address, the name, a description, the variable that the Sensor measures, and the unit of the measure |
 |       2        | Admin/Operator inserts the Network Code, the MAC address of the Gateway, the MAC address, the name, the description, the variable and the unit of the measure of the Sensor   |
 |       3        | System checks if User is logged in, is Admin or Operator, Network Code and MAC address of Gateway exist, MAC address of Sensor is not used, and the rest of data is in the right format  |
 |       4        | All the conditions are met the Sensor is created in the selected Gateway|
@@ -1265,7 +1266,7 @@ He doesn’t have access to everything, but it’s enough for him to see graphs 
 |  Precondition  | Logged in Admin/Operator request creation of a new Sensor with wrong data for the Sensor |
 | Post condition |  Sensor is not created, system shows an error |
 |     Step#      |                                Description                                 |
-|       1        | System asks for the Code of the Network, the MAC address of the Gateway and the following propriety of the Sensor: the MAC address, the name, a description, the variable that the Sensor measures, and the unit of the measure |
+|       1        | System asks for the Code of the Network, the MAC address of the Gateway and the following property of the Sensor: the MAC address, the name, a description, the variable that the Sensor measures, and the unit of the measure |
 |       2        | Admin/Operator inserts the Network Code, the MAC address of the Gateway, but inputs wrong data in the MAC address or the name or the description or the variable or the unit of the measure of the Sensor   |
 |       3        | System checks if User is logged in, is Admin or Operator, Network Code and MAC address of Gateway exist, MAC address of Sensor is not used, and the rest of data is in the right format  |
 |       4        | There is an error in the new data, system shows error |
@@ -1277,7 +1278,7 @@ He doesn’t have access to everything, but it’s enough for him to see graphs 
 |  Precondition  | Logged Viewer request creation of a new Sensor  |
 | Post condition |   Sensor is not created, system shows an error |
 |     Step#      |                                Description                                 |
-|       1        | System asks for the Code of the Network, the MAC address of the Gateway and the following propriety of the Sensor: the MAC address, the name, a description, the variable that the Sensor measures, and the unit of the measure |
+|       1        | System asks for the Code of the Network, the MAC address of the Gateway and the following property of the Sensor: the MAC address, the name, a description, the variable that the Sensor measures, and the unit of the measure |
 |       2        | Viewer inserts the Network Code, the MAC address of the Gateway, the MAC address, the name, the description, the variable and the unit of the measure of the Sensor   |
 |       3        | System checks if User is logged in, is Admin or Operator, Network Code and MAC address of Gateway exist, MAC address of Sensor is not used, and the rest of data is in the right format  |
 |       4        | User is not Admin or Operator, system shows error|
@@ -1289,7 +1290,7 @@ He doesn’t have access to everything, but it’s enough for him to see graphs 
 |  Precondition  | Logged in Admin/Operator request creation of a new Sensor, with nonexistent Network Code or MAC address Gateway  |
 | Post condition |   Sensor is not created, system shows an error |
 |     Step#      |                                Description                                 |
-|       1        | System asks for the Code of the Network, the MAC address of the Gateway and the following propriety of the Sensor: the MAC address, the name, a description, the variable that the Sensor measures, and the unit of the measure |
+|       1        | System asks for the Code of the Network, the MAC address of the Gateway and the following property of the Sensor: the MAC address, the name, a description, the variable that the Sensor measures, and the unit of the measure |
 |       2        | Admin/Operator inserts the nonexistent Network Code or MAC address of the Gateway and the MAC address, the name, the description, the variable and the unit of the measure of the Sensor   |
 |       3        | System checks if User is logged in, is Admin or Operator, Network Code and MAC address of Gateway exist, MAC address of Sensor is not used, and the rest of data is in the right format  |
 |       4        | Network Code or MAC address Gateway is not found, system shows error|
@@ -1301,10 +1302,10 @@ He doesn’t have access to everything, but it’s enough for him to see graphs 
 |  Precondition  | Logged in Admin/Operator request creation of a new Sensor, with MAC address of Sensor already in use  |
 | Post condition |  Sensor is not created, system shows an error |
 |     Step#      |                                Description                                 |
-|       1        | System asks for the Code of the Network, the MAC address of the Gateway and the following propriety of the Sensor: the MAC address, the name, a description, the variable that the Sensor measures, and the unit of the measure |
+|       1        | System asks for the Code of the Network, the MAC address of the Gateway and the following property of the Sensor: the MAC address, the name, a description, the variable that the Sensor measures, and the unit of the measure |
 |       2        | Admin/Operator inserts the Network Code, the MAC address of the Gateway, the MAC address, the name, the description, the variable and the unit of the measure of the Sensor, but MAC address of Sensor is already in use |
 |       3        | System checks if User is logged in, is Admin or Operator, Network Code and MAC address of Gateway exist, MAC address of Sensor is not used, and the rest of data is in the right format  |
-|       4        | MAC adress of Sensor is already in use, system shows error|
+|       4        | MAC address of Sensor is already in use, system shows error|
 
 ### Use case 21, UC21 View Measurements of a Sensor
 
@@ -1344,13 +1345,13 @@ He doesn’t have access to everything, but it’s enough for him to see graphs 
 
 |  Scenario 21.3 |                                                                            |
 | :------------: | :------------------------------------------------------------------------: |
-|  Precondition  | Logged in User request to retrieve Measurements of a specific Sensors, but inputs wrong data in Networ Code/MAC adress of Gateway/Sensor |
-| Post condition | System doesn't found the Sensor, system shows an error |
+|  Precondition  | Logged in User request to retrieve Measurements of a specific Sensors, but inputs wrong data in Networ Code/MAC address of Gateway/Sensor |
+| Post condition | System doesn't find the Sensor, system shows an error |
 |     Step#      |                                Description                                 |
 |       1        | Systems asks for a Network Code, a MAC address for Gateway and Sensor, optionally also a start date, and a end date of the Measurements |
 |       2        | Logged in User inserts wrong data for Network Code or for MAC address of Gateway/Sensor |
 |       3        | System checks if User is logged in and Network Code, MAC address of Gateway and Sensor exists |
-|       4        | Network Code/MAC adress of Gateway/Sensor doesn't exist, system shows error|
+|       4        | Network Code/MAC address of Gateway/Sensor doesn't exist, system shows error|
 
 ### Use case 22, UC22 View Outliers of a Sensor
 
@@ -1390,13 +1391,13 @@ He doesn’t have access to everything, but it’s enough for him to see graphs 
 
 |  Scenario 22.3 |                                                                            |
 | :------------: | :------------------------------------------------------------------------: |
-|  Precondition  | Logged in User request to retrieve Outliers of a specific Sensors, but inputs wrong data in Networ Code/MAC adress of Gateway/Sensor |
-| Post condition | System doesn't found the Sensor, system shows an error |
+|  Precondition  | Logged in User request to retrieve Outliers of a specific Sensors, but inputs wrong data in Networ Code/MAC address of Gateway/Sensor |
+| Post condition | System doesn't find the Sensor, system shows an error |
 |     Step#      |                                Description                                 |
 |       1        | Systems asks for a Network Code, a MAC address for Gateway and Sensor, optionally also a start date, and a end date of the Measurements |
 |       2        | Logged in User inserts wrong data for Network Code or for MAC address of Gateway/Sensor |
 |       3        | System checks if User is logged in and Network Code, MAC address of Gateway and Sensor exists |
-|       4        | Network Code/MAC adress of Gateway/Sensor doesn't exist, system shows error |
+|       4        | Network Code/MAC address of Gateway/Sensor doesn't exist, system shows error |
 
 ### Use case 23, UC23 View All Stats of a Sensor
 
@@ -1436,13 +1437,13 @@ He doesn’t have access to everything, but it’s enough for him to see graphs 
 
 |  Scenario 23.3 |                                                                            |
 | :------------: | :------------------------------------------------------------------------: |
-|  Precondition  | Logged in User request to retrieve Statistics of a specific Sensors, but inputs wrong data in Networ Code/MAC adress of Gateway/Sensor |
-| Post condition | System doesn't found the Sensor, system shows an error |
+|  Precondition  | Logged in User request to retrieve Statistics of a specific Sensors, but inputs wrong data in Networ Code/MAC address of Gateway/Sensor |
+| Post condition | System doesn't find the Sensor, system shows an error |
 |     Step#      |                                Description                                 |
 |       1        | Systems asks for a Network Code, a MAC address for Gateway and Sensor, optionally also a start date, and a end date of the Measurements |
 |       2        | Logged in User inserts wrong data for Network Code or for MAC address of Gateway/Sensor |
 |       3        | System checks if User is logged in and Network Code, MAC address of Gateway and Sensor exists |
-|       4        | Network Code/MAC adress of Gateway/Sensor doesn't exist, system shows error|
+|       4        | Network Code/MAC address of Gateway/Sensor doesn't exist, system shows error|
 
 ### Use case 24, UC24 View Measurements of a Network
 
@@ -1474,7 +1475,7 @@ He doesn’t have access to everything, but it’s enough for him to see graphs 
 | Post condition | System shows all the Measurements requested |
 |     Step#      |                                Description                                 |
 |       1        | Systems asks for a Network Code, and optionally a list of MAC address of the Sensors to filter the Measurements, a start date, and a end date of the Measurements |
-|       2        | Logged in User inserts a Network Code and at least one of the optional proprerty |
+|       2        | Logged in User inserts a Network Code and at least one of the optional property |
 |       3        | System checks if User is logged in and Network Code exists |
 |       4        | Network Code exists, system shows a list of Measurements of the Network filtered on the optional property |
 
@@ -1520,7 +1521,7 @@ He doesn’t have access to everything, but it’s enough for him to see graphs 
 | Post condition | System shows all the Statistics requested |
 |     Step#      |                                Description                                 |
 |       1        | Systems asks for a Network Code, and optionally a list of MAC address of the Sensors to filter the Statistics, a start date, and a end date of the Statistics |
-|       2        | Logged in User inserts a Network Code and at least one of the optional proprerty |
+|       2        | Logged in User inserts a Network Code and at least one of the optional property |
 |       3        | System checks if User is logged in and Network Code exists |
 |       4        | Network Code exists, system shows a list of the Statistics of the Network filtered on the optional property |
 
@@ -1566,7 +1567,7 @@ He doesn’t have access to everything, but it’s enough for him to see graphs 
 | Post condition | System shows all the Outliers requested |
 |     Step#      |                                Description                                 |
 |       1        | Systems asks for a Network Code, and optionally a list of MAC address of the Sensors to filter the Outliers, a start date, and a end date of the Outliers |
-|       2        | Logged in User inserts a Network Code and at least one of the optional proprerty |
+|       2        | Logged in User inserts a Network Code and at least one of the optional property |
 |       3        | System checks if User is logged in and Network Code exists |
 |       4        | Network Code exists, system shows a list of the Outliers of the Network filtered on the optional property |
 
@@ -1621,7 +1622,7 @@ He doesn’t have access to everything, but it’s enough for him to see graphs 
 |  Scenario 27.3  |                                                                            |
 | :------------: | :------------------------------------------------------------------------: |
 |  Precondition  | Logged in Viewer request to store a Measurement for a Sensor  |
-| Post condition | Viewer has insufficients rights, system shows an error |
+| Post condition | Viewer has insufficient rights, system shows an error |
 |     Step#      |                                Description                                 |
 |       1        | Systems asks for a Network Code, a MAC address for Gateway and Sensor, the date of the Measurement and his value|
 |       2        | Logged in Viewer inserts a Network Code, a MAC address for Gateway and Sensor, the date of the Measurement and his value |
@@ -1666,7 +1667,7 @@ Role that has full access to all resources, including user and network managemen
 
 ### Network
 
-Is a logical grouping that acts as a container of multiple gateways, does not corrispond to a physical device, but is used to organize and manage different groups of devices.
+Is a logical grouping that acts as a container of multiple gateways, does not correspond to a physical device, but is used to organize and manage different groups of devices.
 
 - identified by a unique code.
 - a name chosen in its creation.
@@ -1674,7 +1675,7 @@ Is a logical grouping that acts as a container of multiple gateways, does not co
 
 ### Gateway
 
-Is a physical device connected with one or more Sensors usign a serial inteface, throguh which receives measured values and timestamps, and also performs the digital conversion of the data from the sensors and trasmits them over the Network.
+Is a physical device connected with one or more Sensors usign a serial interface, through which receives measured values and timestamps, and also performs the digital conversion of the data from the sensors and transmits them over the Network.
 
 - identified by an unique MAC address.
 - has a name chosen in its creation.
@@ -1685,14 +1686,14 @@ Is a physical device connected with one or more Sensors usign a serial inteface,
 Is a physical device that actually measures a physical quantity.
 
 - identified by an unique MAC address.
-- has a name chosin in its creation.
-- a brief descriptio nof the Sensor.
+- has a name chosen in its creation.
+- a brief description of the Sensor.
 - the type of variable associated with the Sensor (for example Temperature)
 - the unit of the measurements taken by the Sensor (for example Celsius)
 
 ### Measurement
 
-Rapresents the measurement taken by a Sensor, or stored by Admin/Operator
+Reresents the measurement taken by a Sensor, or stored by Admin/Operator
 
 - has a Timestamp of when it is taken.
 - value of the measurement taken.
@@ -1700,7 +1701,7 @@ Rapresents the measurement taken by a Sensor, or stored by Admin/Operator
 
 ### Statistics
 
-Rapresents the statistics calculated from a group of Measurements by the system.
+Represents the statistics calculated from a group of Measurements by the system.
 
 - a date from when the system started to select measurements.
 - a date from when the system stopped to select measurements.
