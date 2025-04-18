@@ -60,7 +60,7 @@ Consider the GeoControl project as described in the swagger, assume that you are
 | Implementation controller for sensors management   | 10 |
 | Implementation controller for gateways management   | 10 |
 | Implementation controller for networks management   | 10 |
-| Implementation controller for mesaurements and statistics management | 13ph |
+| Implementation controller for mesaurements and statistics management | 13 |
 | Units test| 28 |
 | Authentication api test| 10 |
 | Users api test| 12 |
@@ -87,13 +87,9 @@ Consider the GeoControl project as described in the swagger, assume that you are
 
 ###
 
-Insert here Gantt chart with above activities
-
 ![Diagramma Gantt](./images/gantt.jpeg "Diagramma Gantt")
 
 # Summary
-
-Report here the results of the three estimation approaches. The estimates may differ. Discuss here the possible reasons for the difference
 
 |                                    | __Estimated effort__ | __Estimated duration__ |
 | ---------------------------------- | ---------------- | ------------------ |
