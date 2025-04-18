@@ -15,6 +15,7 @@ Version: V1 - description of Geocontrol as described in the swagger
 | 1.4.2 | Added Descriptions and Scenarios of Use Cases from 14 to 26 |
 | 1.4.3 | Added Descriptions and Scenarios of Use Cases from 1 to 13 |
 | 1.5 | Added Glossary, System and Deploymeny Diagrams |
+| 1.5.1 | Added Glossary Terms, Review Document and fixes use cases  |
 
 # Contents
 
@@ -146,6 +147,19 @@ Version: V1 - description of Geocontrol as described in the swagger
       - [Scenario 27.3](#scenario-273)
       - [Scenario 27.4](#scenario-274)
 - [Glossary](#glossary)
+  - [Terms](#terms)
+    - [User](#user)
+    - [Viewer](#viewer)
+    - [Operator](#operator)
+    - [Admin](#admin)
+    - [Network](#network)
+    - [Gateway](#gateway)
+    - [Sensor](#sensor)
+    - [Measurement](#measurement)
+    - [Statistics](#statistics)
+    - [ComputingUnit](#computingunit)
+    - [Token](#token)
+  - [Class Diagram](#class-diagram)
 - [System Design](#system-design)
 - [Deployment Diagram](#deployment-diagram)
 
@@ -154,6 +168,7 @@ Version: V1 - description of Geocontrol as described in the swagger
 GeoControl is a software system designed for monitoring physical and environmental variables in various contexts: from hydrogeological analyses of mountain areas to the surveillance of historical buildings, and even the control of internal parameters (such as temperature or lighting) in residential or working environments.
 
 # Business Model 
+
 Funded by Union of Mountain Communities of the Piedmont region, sold as a license to public or private entities. 
 The license is sold separatly between public and private, with a free trial of a week for private.
 In This Requirement document we focus only on development of the application, the License management is only mentioned.
@@ -182,16 +197,12 @@ rectangle System {
   (GEOCONTROL)
 }
 
-' Sistema esterno rappresentato come rettangolo
-rectangle "Payment System"
-
 ' Attori
 :Admin: ---- (GEOCONTROL)
 :Operator: ---- (GEOCONTROL)
 :Viewer: ---- (GEOCONTROL)
 (GEOCONTROL) ---- :Enviroment:
 
-(GEOCONTROL) ---- "Payment System"
 @enduml
 
 ```
@@ -204,40 +215,27 @@ rectangle "Payment System"
 | Operator  | GUI | Internet Connection (via API), PC |
 | Viewer | GUI | Internet Connection, Web browser, PC |
 | Enviroment | Indirect interaction through sensor detection | Sensors | 
-| Payment System| Paypal, VISA | Internet Connection (API) |
 
 # Stories and personas
-Stories and personas
-Persona 1 – Davide, tecnico della protezione ambientale locale (Operator)
-Davide lavora per una piccola Unione Montana del Piemonte, ed è sempre in giro tra boschi, vallate e sentieri pericolosi.
-Usa GeoControl principalmente dal suo laptop mentre è in ufficio, ma gli capita spesso di connettersi dal tablet mentre è sul campo, per controllare in tempo reale cosa stanno rilevando i sensori sulle frane.
-Un giorno, grazie a un alert ricevuto mentre stava tornando a casa, ha potuto anticipare l’intervento su una zona che stava cedendo, evitando danni a una strada comunale.
 
-Persona 2 – Serena, ingegnera freelance per il restauro di edifici antichi (Admin)
-Serena è una libera professionista molto apprezzata che lavora tra Torino e il Monferrato.
-Sta seguendo il monitoraggio di un campanile del ‘700, dove ha installato alcuni sensori di vibrazione e inclinazione.
-Utilizza GeoControl per gestire la rete, visualizzare le anomalie, e far partire le analisi automatiche.
-Ha scelto la licenza base perché è sufficiente per il numero limitato di sensori, ma ha già avuto un’occasione in cui avrebbe voluto avere più flessibilità: “Mi sa che passo all’enterprise”, ci ha detto durante un workshop.
+__Persona 1 -__
+Davide, 30 year old, is a environmental protection technician.
+He works for the Union of Mountain Communities in Piedmont
 
-Persona 3 – Nico, residente curioso con voglia di capire cosa succede sotto casa (Viewer)
-Nico ha 24 anni e abita in una casa in collina dove da anni si parla di “frane potenziali”.
-Quando ha scoperto che il Comune ha iniziato a usare GeoControl, si è registrato con un profilo Viewer per tenere d’occhio la situazione.
-Non ha accesso a tutto, ma gli basta per vedere i grafici dell’umidità del terreno e l’inclinazione rilevata dai sensori vicino casa sua.
-Dice che controllare quei dati lo fa sentire “un po’ come se avessi una centrale operativa in tasca”.
+Story: Geocontrol allows him to monitor the sensors in real time. Also, thanks to the measurements the system provides, Davide can take preventive action in areas showing early signs of instability—potentially avoiding damage to municipal roads.
 
-Persona 4 – Valentina, imprenditrice agricola che vuole innovare (Admin - Free Trial)
-Valentina gestisce una serra hi-tech nelle Langhe dove coltiva erbe officinali.
-Ha attivato la licenza di prova di GeoControl per capire se può davvero aiutarla a migliorare i cicli di crescita e risparmiare sull’irrigazione.
-Nel giro di 3 giorni ha già collegato 2 gateway con sensori di temperatura e umidità, e ha iniziato a farsi mandare dei report automatici via email.
-Dice che il sistema le dà una sensazione di controllo totale, e le piace che “non è una di quelle robe dove devi chiamare l’assistenza ogni 10 minuti”.
-Se tutto va bene, intende attivare una licenza annuale prima della fine della settimana.
 
-Persona 5 – Edoardi, sviluppatore hardware di una startup tech di Torino (Third-party service)
-Edo ha 29 anni, barba lunga e passione per le cose che “parlano tra loro”.
-La sua startup ha creato una nuova linea di sensori ambientali e sta testando l’integrazione con GeoControl tramite le API pubbliche.
-Lavora a stretto contatto con Serena (la freelance) e altri tecnici sul territorio per verificare che tutto funzioni perfettamente.
-Ha creato uno script che simula i dati dei sensori per testare il comportamento del sistema in condizioni estreme.
-Dice che GeoControl è uno dei pochi software con cui “non ti viene voglia di riscrivere tutto da zero”.
+__Persona 2__ – Serena, 45 years old, engineer specializing in the restoration of historical buildings
+She works between Turin and Monferrato.
+
+Story: Serena is in charge of monitoring an 18th-century bell tower, where several vibration and tilt sensors have been installed.
+She uses GeoControl to manage the network and visualize anomalies in real-time. 
+
+
+__Persona 3__ – Nico, 24 years old, lives in the hills and is concerned about potential landslides affecting his area
+
+Story: When he discovered that the municipality started using GeoControl, he registered to stay informed about the situation.
+He doesn’t have access to everything, but it’s enough for him to see graphs of soil humidity and the tilt detected by sensors near his home. He says it makes him feel safe.
 
 # Functional and non functional requirements
 
@@ -307,7 +305,7 @@ Dice che GeoControl è uno dei pochi software con cui “non ti viene voglia di 
 |  | User has already been registered into the system |
 | Post Condition | User is logged in |
 | Nominal Scenario | Scenario 1.1 |
-| Variants | None |
+| Variants | NONE |
 | Exceptions | Scenario 1.2, Scenario 1.3, Scenario 1.4 |
 
 #### Scenario 1.1
@@ -370,7 +368,7 @@ Dice che GeoControl è uno dei pochi software con cui “non ti viene voglia di 
 | Precondition | Admin is logged in the system |
 | Post Condition | A new user is created in the system |
 | Nominal Scenario | Scenario 2.1 |
-| Variants | |
+| Variants | NONE  |
 | Exceptions | Scenario 2.2, Scenario 2.3, Scenario 2.4 |
 
 #### Scenario 2.1
@@ -435,7 +433,7 @@ Dice che GeoControl è uno dei pochi software con cui “non ti viene voglia di 
 | Precondition | Admin is logged in the system |
 | Post Condition | Admin sees the list of all users |
 | Nominal Scenario | Scenario 3.1 |
-| Variants | |
+| Variants | NONE  |
 | Exceptions | Scenario 3.2 |
 
 #### Scenario 3.1
@@ -469,7 +467,7 @@ Dice che GeoControl è uno dei pochi software con cui “non ti viene voglia di 
 | Precondition | Admin is logged in the system |
 | Post Condition | Admin sees the details of a specific user |
 | Nominal Scenario | Scenario 4.1 |
-| Variants | |
+| Variants | NONE  |
 | Exceptions | Scenario 4.2, Scenario 4.34 |
 
 #### Scenario 4.1
@@ -515,7 +513,7 @@ Dice che GeoControl è uno dei pochi software con cui “non ti viene voglia di 
 | Precondition | Admin is logged in the system |
 | Post Condition | A user is deleted from the system |
 | Nominal Scenario | Scenario 5.1 |
-| Variants | |
+| Variants | NONE  |
 | Exceptions | Scenario 5.2, Scenario 5.3 |
 
 #### Scenario 5.1
@@ -563,7 +561,7 @@ Dice che GeoControl è uno dei pochi software con cui “non ti viene voglia di 
 | Precondition | User is logged in the system |
 | Post Condition | User sees the list of all networks |
 | Nominal Scenario | Scenario 6.1 |
-| Variants | |
+| Variants |  NONE |
 | Exceptions | |
 
 #### Scenario 6.1
@@ -585,7 +583,7 @@ Dice che GeoControl è uno dei pochi software con cui “non ti viene voglia di 
 | Precondition | User is logged in the system |
 | Post Condition | User sees the details of a specific network |
 | Nominal Scenario | Scenario 7.1 |
-| Variants | |
+| Variants | NONE  |
 | Exceptions | Scenario 7.2 |
 
 #### Scenario 7.1
@@ -621,7 +619,7 @@ Dice che GeoControl è uno dei pochi software con cui “non ti viene voglia di 
 | Precondition | Admin/Operator is logged in the system |
 | Post Condition | A new network is created in the system |
 | Nominal Scenario | Scenario 8.1 |
-| Variants | |
+| Variants | NONE |
 | Exceptions | Scenario 8.2, Scenario 8.3, Scenario 8.4 |
 
 #### Scenario 8.1
@@ -660,8 +658,8 @@ Dice che GeoControl è uno dei pochi software con cui “non ti viene voglia di 
 | Post Condition | No new network is created |
 | Step# | Description |
 | 1 | Admin/Operator request to create a new network |
-| 2 | System asks for network code, name, and description|
-| 3 | Admin/Operator provides invalid or incomplete newtwork data |
+| 2 | System asks for network code, name, and description |
+| 3 | Admin/Operator provides invalid or incomplete network data |
 | 4 | System validates the input data |
 | 5 | System detects invalid input data |
 | 6 | System returns an error |
@@ -685,7 +683,7 @@ Dice che GeoControl è uno dei pochi software con cui “non ti viene voglia di 
 | Precondition | Admin/Operator is logged in the system |
 | Post Condition | A network is updated in the system |
 | Nominal Scenario | Scenario 9.1 |
-| Variants | |
+| Variants | NONE  |
 | Exceptions | Scenario 9.2, Scenario 9.3, Scenario 9.4, Scenario 9.5|
 
 #### Scenario 9.1
@@ -762,7 +760,7 @@ Dice che GeoControl è uno dei pochi software con cui “non ti viene voglia di 
 | Precondition | Admin/Operator is logged in the system |
 | Post Condition | A network is deleted from the system |
 | Nominal Scenario | Scenario 10.1 |
-| Variants | |
+| Variants | NONE  |
 | Exceptions | Scenario 10.2, Scenario 10.3, Scenario 10.4 |
 
 #### Scenario 10.1
@@ -811,7 +809,7 @@ Dice che GeoControl è uno dei pochi software con cui “non ti viene voglia di 
 | Precondition | User is logged in the system |
 | Post Condition | User sees the list of all gateways in a specific network |
 | Nominal Scenario | Scenario 11.1 |
-| Variants | |
+| Variants | NONE  |
 | Exceptions | Scenario 11.2 |
 
 #### Scenario 11.1
@@ -846,7 +844,7 @@ Dice che GeoControl è uno dei pochi software con cui “non ti viene voglia di 
 | Precondition | User is logged in the system |
 | Post Condition | User sees the details of a specific gateway |
 | Nominal Scenario | Scenario 12.1 |
-| Variants | |
+| Variants | NONE  |
 | Exceptions | Scenario 12.2 |
 
 #### Scenario 12.1
@@ -880,7 +878,7 @@ Dice che GeoControl è uno dei pochi software con cui “non ti viene voglia di 
 | Precondition | Admin/Operator is logged in the system |
 | Post Condition | A gateway is deleted from the system |
 | Nominal Scenario | Scenario 13.1 |
-| Variants | |
+| Variants | NONE |
 | Exceptions | Scenario 13.2, Scenario 13.3 |
 
 #### Scenario 13.1
@@ -926,7 +924,7 @@ Dice che GeoControl è uno dei pochi software con cui “non ti viene voglia di 
 | Precondition | Admin/Operator is logged in the system |
 | Post Condition | A gateway is updated in the system |
 | Nominal Scenario | Scenario 14.1 |
-| Variants | |
+| Variants | NONE  |
 | Exceptions | Scenario 14.2, Scenario 14.3, Scenario 14.4 |
 
 #### Scenario 14.1
@@ -989,7 +987,7 @@ Dice che GeoControl è uno dei pochi software con cui “non ti viene voglia di 
 |  Post condition  |  A new Gateway is created in a specified Network |
 | Nominal Scenario |         Scenario 15.1         |
 |     Variants     |               NONE                            |
-|    Exceptions    |                        Scenarios 15.2, 15.3, 15.4, 15.5    |
+|    Exceptions    |                        Scenario 15.2, Scenario 15.3, Scenario 15.4, Scenario 15.5    |
 
 #### Scenario 15.1
 
@@ -1053,7 +1051,7 @@ Dice che GeoControl è uno dei pochi software con cui “non ti viene voglia di 
 
 ### Use case 16, UC16 View all Sensor of a Gateway
 
-| Actors Involved  |                                    User               |
+| Actors Involved  |                                   User (Admin, Operator, or Viewer)              |
 | :--------------: | :------------------------------------------------------------------: |
 |   Precondition   | Logged in User request to retrieve all the Sensors of a Gateway |
 |  Post condition  |  System shows all the Sensors of the requested Gateway |
@@ -1087,7 +1085,7 @@ Dice che GeoControl è uno dei pochi software con cui “non ti viene voglia di 
 
 ### Use case 17, UC17 View a Specific Sensor of a Gateway
 
-| Actors Involved  |                                    User               |
+| Actors Involved  |                                   User (Admin, Operator, or Viewer)              |
 | :--------------: | :------------------------------------------------------------------: |
 |   Precondition   | Logged in User request to retrieve a specified Sensor of a Gateway |
 |  Post condition  |  System shows the Sensor of the requested Gateway |
@@ -1127,7 +1125,7 @@ Dice che GeoControl è uno dei pochi software con cui “non ti viene voglia di 
 |  Post condition  |  Sensor is deleted from the system |
 | Nominal Scenario |         Scenario 18.1         |
 |     Variants     |               NONE                            |
-|    Exceptions    |                        Scenarios 18.2, 18.3, 18.4                 |
+|    Exceptions    |                        Scenario 18.2, Scenario 18.3, Scenario 18.4                 |
 
 #### Scenario 18.1
 
@@ -1173,7 +1171,7 @@ Dice che GeoControl è uno dei pochi software con cui “non ti viene voglia di 
 |  Post condition  |  Sensor is updated to the new data |
 | Nominal Scenario |         Scenario 19.1         |
 |     Variants     |               NONE                            |
-|    Exceptions    |                        Scenarios 19.2, 19.3, 19.4, 19.5                  |
+|    Exceptions    |                        Scenario 19.2, Scenario 19.3, Scenario 19.4, Scenario 19.5                  |
 
 #### Scenario 19.1
 
@@ -1243,7 +1241,7 @@ Dice che GeoControl è uno dei pochi software con cui “non ti viene voglia di 
 |  Post condition  |  A new Sensor is created in the selected Gateway of a Network |
 | Nominal Scenario |         Scenario 20.1         |
 |     Variants     |               NONE                            |
-|    Exceptions    |                        Scenarios 20.2, 20.3, 20.4, 20.5               |
+|    Exceptions    |                        Scenario 20.2, Scenario 20.3, Scenario 20.4, Scenario 20.5               |
 
 #### Scenario 20.1
 
@@ -1307,7 +1305,7 @@ Dice che GeoControl è uno dei pochi software con cui “non ti viene voglia di 
 
 ### Use case 21, UC21 View Measurements of a Sensor
 
-| Actors Involved  |                                    User               |
+| Actors Involved  |                                    User (Admin, Operator, or Viewer)             |
 | :--------------: | :------------------------------------------------------------------: |
 |   Precondition   | Logged in User request to retrieve Measurements of a specific Sensor  |
 |  Post condition  |  System shows all the Measurements requested |
@@ -1353,7 +1351,7 @@ Dice che GeoControl è uno dei pochi software con cui “non ti viene voglia di 
 
 ### Use case 22, UC22 View Outliers of a Sensor
 
-| Actors Involved  |                                    User               |
+| Actors Involved  |                                    User (Admin, Operator, or Viewer)              |
 | :--------------: | :------------------------------------------------------------------: |
 |   Precondition   | Logged in User request to retrieve only Outliers of a specific Sensor  |
 |  Post condition  |  System shows all the Outliers requested |
@@ -1399,7 +1397,7 @@ Dice che GeoControl è uno dei pochi software con cui “non ti viene voglia di 
 
 ### Use case 23, UC23 View All Stats of a Sensor
 
-| Actors Involved  |                                    User               |
+| Actors Involved  |                                   User (Admin, Operator, or Viewer)               |
 | :--------------: | :------------------------------------------------------------------: |
 |   Precondition   | Logged in User request to retrieve Statistics of a specific Sensor  |
 |  Post condition  |  System shows Statistics requested |
@@ -1445,7 +1443,7 @@ Dice che GeoControl è uno dei pochi software con cui “non ti viene voglia di 
 
 ### Use case 24, UC24 View Measurements of a Network
 
-| Actors Involved  |                                    User               |
+| Actors Involved  |                                User (Admin, Operator, or Viewer)               |
 | :--------------: | :------------------------------------------------------------------: |
 |   Precondition   | Logged in User request to retrieve Measurements for a set of Sensors of a specific Network |
 |  Post condition  |  System shows all the Measurements requested |
@@ -1491,7 +1489,7 @@ Dice che GeoControl è uno dei pochi software con cui “non ti viene voglia di 
 
 ### Use case 25, UC25 View all Stats of a Network
 
-| Actors Involved  |                                    User               |
+| Actors Involved  |                                   User (Admin, Operator, or Viewer)             |
 | :--------------: | :------------------------------------------------------------------: |
 |   Precondition   | Logged in User request to retrieve the Statistics for a set of Sensors of a specific Network |
 |  Post condition  |  System shows all the Statistics requested |
@@ -1537,7 +1535,7 @@ Dice che GeoControl è uno dei pochi software con cui “non ti viene voglia di 
 
 ### Use case 26, UC26 View Outliers of a Network
 
-| Actors Involved  |                                    User               |
+| Actors Involved  |                                   User (Admin, Operator, or Viewer)             |
 | :--------------: | :------------------------------------------------------------------: |
 |   Precondition   | Logged in User request to retrieve only the Outliers for a set of Sensors of a specific Network |
 |  Post condition  |  System shows all the Outliers requested |
@@ -1589,7 +1587,7 @@ Dice che GeoControl è uno dei pochi software con cui “non ti viene voglia di 
 |  Post condition  |  System stores the Measurement |
 | Nominal Scenario |         Scenario 27.1        |
 |     Variants     |                     NONE                   |
-|    Exceptions    |                        Scenarios 27.2, 27.3, 27.4                |
+|    Exceptions    |                        Scenario 27.2, Scenario 27.3, Scenario 27.4                |
 
 #### Scenario 27.1
 
@@ -1641,6 +1639,85 @@ Dice che GeoControl è uno dei pochi software con cui “non ti viene voglia di 
 
 # Glossary
 
+## Terms
+
+### User
+
+It's the generic User of the GeoControl App:
+
+- Has a name, chosen at the creation of the User.
+- Has a password chosen by the User.
+- Has one of 3 roles, that must be assigned at the creation of the User, can be: Viewer, Operator or Admin.
+  
+### Viewer
+
+Role that has the right to only consult the information about the data about the system, but doesn't have acces to user information.
+
+### Operator
+
+Role that can manage Networks, Gateways and insert Measurments, but does not have acces to user-related functionalities.
+
+### Admin
+
+Role that has full access to all resources, including user and network management.
+
+### Network
+
+Is a logical grouping that acts as a container of multiple gateways, does not corrispond to a physical device, but is used to organize and manage different groups of devices.
+
+- identified by a unique code.
+- a name chosen in its creation.
+- a brief description of the Network.
+
+### Gateway
+
+Is a physical device connected with one or more Sensors usign a serial inteface, throguh which receives measured values and timestamps, and also performs the digital conversion of the data from the sensors and trasmits them over the Network.
+
+- identified by an unique MAC address.
+- has a name chosen in its creation.
+- a brief description of the Gateway.
+
+### Sensor
+
+Is a physical device that actually measures a physical quantity.
+
+- identified by an unique MAC address.
+- has a name chosin in its creation.
+- a brief descriptio nof the Sensor.
+- the type of variable associated with the Sensor (for example Temperature)
+- the unit of the measurements taken by the Sensor (for example Celsius)
+
+### Measurement
+
+Rapresents the measurement taken by a Sensor, or stored by Admin/Operator
+
+- has a Timestamp of when it is taken.
+- value of the measurement taken.
+- the indication if it as an outlier.
+
+### Statistics
+
+Rapresents the statistics calculated from a group of Measurements by the system.
+
+- a date from when the system started to select measurements.
+- a date from when the system stopped to select measurements.
+- the calculated value of the mean of the measurements.
+- the calculated value of the variance of the measurements.
+- the calculated value of the upper threshold for outliers measurements.
+- the calculated value of the lower threshold for outliers measurements
+
+### ComputingUnit
+
+System component that computes the Statistics and generates the Tokens.
+
+### Token
+
+used to authenticate and give access to the system to the Users.
+
+- the alphanumeric value of the token.
+
+## Class Diagram
+
 ```plantuml
 @startuml
 
@@ -1659,8 +1736,7 @@ class User {
 }
 
 class Token {
-  - value
-  - expiration
+  - string
 }
 
 class ComputingUnit {
@@ -1668,10 +1744,13 @@ class ComputingUnit {
 
 class Measurement {
   - value
-  - timestamp
+  - createdAt
+  - isOutlier
 }
 
 class Statistics {
+  - startDate
+  - endDate
   - mean
   - variance
   - upperThreshold
@@ -1694,6 +1773,8 @@ class Sensor {
   - macAddress
   - name
   - description
+  - variable
+  - unit
 }
 
 ' RUOLI SPECIFICI
@@ -1735,6 +1816,7 @@ Admin  "1" --  "*" Measurement :stores >
 ```
 
 # System Design
+
 ```plantuml
 @startuml
 
