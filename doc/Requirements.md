@@ -1,6 +1,6 @@
 # Requirements Document - GeoControl
 
-Date:
+Date: 18/04/2025
 
 Version: V1 - description of Geocontrol as described in the swagger
 
@@ -16,6 +16,7 @@ Version: V1 - description of Geocontrol as described in the swagger
 | 1.4.3 | Added Descriptions and Scenarios of Use Cases from 1 to 13 |
 | 1.5 | Added Glossary, System and Deploymeny Diagrams |
 | 1.5.1 | Added Glossary Terms, Review Document and fixes use cases  |
+| 1.6 | Added use case diagram |
 
 # Contents
 
@@ -296,6 +297,8 @@ He doesn’t have access to everything, but it’s enough for him to see graphs 
 # Use case diagram and use cases
 
 ## Use case diagram
+
+![Use Case Diagram](./images/use_case_diagram.png "Use Case Diagram")
 
 ### Use case 1, UC1 Login
 
