@@ -1,4 +1,3 @@
-import AppError from "@models/errors/AppError";
 import { Router } from "express";
 import { authenticateUser } from "@middlewares/authMiddleware";
 import { UserType } from "@models/UserType";
@@ -8,7 +7,6 @@ import { getAllSensors,
   updateSensor, 
   deleteSensor } from "@controllers/sensorController";
 import { SensorFromJSON } from "@dto/Sensor";
-import { debug } from "console";
 const router = Router({ mergeParams: true });
 
 // Get all sensors (Any authenticated user)

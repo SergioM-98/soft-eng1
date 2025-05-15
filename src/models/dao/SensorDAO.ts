@@ -1,6 +1,4 @@
-import { Gateway } from "@models/dto/Gateway";
-import { table } from "console";
-import { Entity, PrimaryColumn, Column, TableForeignKey, ManyToOne } from "typeorm";
+import { Entity, PrimaryColumn, Column} from "typeorm";
 
 @Entity("sensors")
 export class SensorDAO {
@@ -19,6 +17,6 @@ export class SensorDAO {
   @Column({ nullable: false })
   unit: string;
 
-  //@ManyToOne(type => GatewayDAO, gateway => gateway.sensors) gateway: GatewayDAO;
+  //TO DO: GATEWAY CONNECTION
 
 }
