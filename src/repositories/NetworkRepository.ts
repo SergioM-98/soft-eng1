@@ -64,9 +64,16 @@ export class NetworkRepository {
     currentCode: string
   ): Promise<void> {
 
+    // Check if any required fields is missing
+    throwBadRequestIfMissingFields(
+      {code, name, description},
+      (item) => item !== null && item !== undefined,
+      ["code", "name", "description"],
+    );
+
     // Check if current networkCode exists
     await this.getNetworkByCode(currentCode)
-
+    
     // Check if new code already exists
     if (currentCode !== code) {
       throwConflictIfFound(
@@ -76,6 +83,7 @@ export class NetworkRepository {
       );
     }
 
+    // Update network
     await this.repo.update({ code: currentCode}, {
       code: code,
       name: name,
