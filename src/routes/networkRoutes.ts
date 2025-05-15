@@ -7,7 +7,7 @@ import { NetworkFromJSON } from "@models/dto/Network";
 const router = Router();
 
 // Get all networks (Any authenticated user)
-router.get("", async (req, res, next) => {
+router.get("", authenticateUser(), async (req, res, next) => {
   try {
     res.status(200).json(await getAllNetworks());
   } catch (error) {
@@ -26,7 +26,7 @@ router.post("", authenticateUser([UserType.Admin, UserType.Operator]), async (re
 });
 
 // Get a specific network (Any authenticated user)
-router.get("/:networkCode", async (req, res, next) => {
+router.get("/:networkCode", authenticateUser(), async (req, res, next) => {
   try {
     const net = await getNetworkByCode(req.params.networkCode);
     res.status(200).json(net);
