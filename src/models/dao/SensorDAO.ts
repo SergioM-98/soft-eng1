@@ -17,6 +17,9 @@ export class SensorDAO {
   @Column({ nullable: false })
   unit: string;
 
-  //TO DO: GATEWAY CONNECTION
+  //TO DO Measurements
+  //TO DO Gateways
 
 }
+
+

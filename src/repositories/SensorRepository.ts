@@ -69,9 +69,9 @@ async updateSensor(
     
     // Check if any required fields is missing
     throwBadRequestIfMissingFields(
-        { macAddress, newMacAddress, name, description, variable, unit }, // Checks if any of the fields are missing
+        {newMacAddress, name, description, variable, unit }, // Checks if any of the fields are missing
         (item) => item !== null && item !== undefined, // Validation function: checks if the item is not null or undefined
-        ["macAddress", "newMacAddress", "name", "description", "variable", "unit"], // List of required fields
+        ["newMacAddress", "name", "description", "variable", "unit"], // List of required fields
     );
 
     // Check if the sensor with the current MAC address exists
@@ -114,13 +114,6 @@ async updateSensor(
 // Deletes a sensor by its MAC address. Throws an error if not found.
 async deleteSensor(macAddress: string): Promise<void> {
 
-    // Check if any required fields is missing
-    throwBadRequestIfMissingFields(
-        { macAddress }, // Checks if the MAC address is provided   
-        (item) => item !== null && item !== undefined, // Validation function: checks if the item is not null or undefined
-        ["macAddress"], // List of required fields
-    );
-    
     await this.repo.remove(await this.getSensorByMacAddress(macAddress));
 }
 
