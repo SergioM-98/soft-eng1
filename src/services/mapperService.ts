@@ -5,6 +5,7 @@ import { NetworkDAO } from "@models/dao/NetworkDAO";
 import { UserDAO } from "@models/dao/UserDAO";
 import { ErrorDTO } from "@models/dto/ErrorDTO";
 import { UserType } from "@models/UserType";
+import { Measurement as MeasurementDTO } from "@dto/Measurement";
 
 export function createErrorDTO(
   code: number,
@@ -54,6 +55,61 @@ export function createNetworkDTO(
 
 export function mapNetworkDAOToDTO(networkDAO: NetworkDAO): NetworkDTO {
   return createNetworkDTO(networkDAO.code, networkDAO.name, networkDAO.description);
+}
+
+
+
+//Measurement DTO
+export function createMeasurementDTO(
+  createdAt: string,
+  value: number,
+  isOutlier: boolean
+): MeasurementDTO {
+  return removeNullAttributes({
+    createdAt,
+    value,
+    isOutlier
+  }) as unknown as MeasurementDTO;
+}
+export function mapMeasurementDAOToDTO(measurementDAO: MeasurementDTO): MeasurementDTO {
+  return createMeasurementDTO(
+    typeof measurementDAO.createdAt === "string"
+      ? measurementDAO.createdAt
+      : (measurementDAO.createdAt as unknown as Date).toISOString(),
+    measurementDAO.value,
+    measurementDAO.isOutlier
+  );
+}
+
+//Measurements DTO
+export function createMeasurementsDTO(
+  startDate: string,
+  endDate: string,
+  mean: number,
+  variance: number,
+  upperThreshold: number,
+  lowerThreshold: number
+): MeasurementDTO {
+  return removeNullAttributes({
+    startDate,
+    endDate,
+    mean,
+    variance,
+    upperThreshold,
+    lowerThreshold
+  }) as MeasurementDTO;
+}
+
+// Update the parameter type to any or a suitable interface/type that includes the required properties
+export function mapMeasurementsDAOToDTO(measurementsDAO: any): MeasurementDTO {
+  return createMeasurementsDTO(
+    measurementsDAO.startDate,
+    measurementsDAO.endDate,
+    measurementsDAO.mean,
+    measurementsDAO.variance,
+    measurementsDAO.upperThreshold,
+    measurementsDAO.lowerThreshold
+  );
 }
 
 function removeNullAttributes<T>(dto: T): Partial<T> {
