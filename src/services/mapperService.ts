@@ -5,7 +5,6 @@ import { NetworkDAO } from "@models/dao/NetworkDAO";
 import { Gateway as GatewayDTO} from "@models/dto/Gateway";
 import { UserDAO } from "@models/dao/UserDAO";
 import { ErrorDTO } from "@models/dto/ErrorDTO";
-import { Sensor as SensorDTO } from "@dto/Sensor";
 import { UserType } from "@models/UserType";
 import { create } from "domain";
 
