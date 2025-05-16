@@ -1,47 +1,32 @@
-import { Request, Response, RequestHandler } from "express";
-import { AppDataSource } from "../database/connection";
-import { Measurement } from "../models/dao/Measurement";
-import { computeStats, filterOutliers } from "../utils";
+import { Request, Response, NextFunction } from "express";
+import { MeasurementsRepository } from "@repositories/MeasurementsRepository";
+import { computeStats, filterOutliers } from "@utils";
+import { mapMeasurementDAOToDTO } from "@services/mapperService";
 import { BadRequest } from "../models/errors/BadRequestError";
-import { Between } from "typeorm";
 
-// POST /networks/:networkCode/gateways/:gatewayMac/sensors/:sensorMac/measurements
-export const storeMeasurements: RequestHandler = async (req, res) => {
+export async function storeMeasurements(req: Request, res: Response, next: NextFunction) {
   const { networkCode, gatewayMac, sensorMac } = req.params;
   const body = req.body;
+  const repo = new MeasurementsRepository();
 
   if (!Array.isArray(body) || body.length === 0) {
-    res.status(400).json({
+    return res.status(400).json({
       code: 400,
       name: "BadRequest",
       message: "Request body must be a non-empty array",
     });
-    return;
   }
 
   try {
-    const repo = AppDataSource.getRepository(Measurement);
-    const measurements = body.map((entry) => ({
-      networkCode,
-      gatewayMac,
-      sensorMacAddress: sensorMac,
-      createdAt: entry.createdAt,
-      value: entry.value,
-      isOutlier: false,
-    }));
-    await repo.save(measurements);
+    await repo.saveMeasurements(networkCode, gatewayMac, sensorMac, body);
     res.status(201).json({ message: "Measurements saved" });
   } catch (err) {
-    res.status(500).json({
-      code: 500,
-      name: "InternalServerError",
-      message: "Internal server error",
-    });
+    next(err);
   }
-};
+}
 
-// GET /networks/:networkCode/gateways/:gatewayMac/sensors/:sensorMac/measurements
-export const getMeasurementsBySensor: RequestHandler = async (req, res, next) => {
+export async function getMeasurementsBySensor(req: Request, res: Response, next: NextFunction) {
+  const repo = new MeasurementsRepository();
   try {
     const { networkCode, gatewayMac, sensorMac } = req.params;
     const { startDate, endDate } = req.query;
@@ -50,29 +35,28 @@ export const getMeasurementsBySensor: RequestHandler = async (req, res, next) =>
       throw new BadRequest("request/query/startDate and endDate must be string in ISO 8601 format");
     }
 
-    const repo = AppDataSource.getRepository(Measurement);
-    const where: any = { networkCode, gatewayMac, sensorMacAddress: sensorMac };
-
-    if (startDate && endDate) {
-      where.createdAt = Between(startDate, endDate);
-    }
-
-    const measurements = await repo.find({ where });
+    const measurements = await repo.findMeasurementsBySensor(
+      networkCode,
+      gatewayMac,
+      sensorMac,
+      startDate as string,
+      endDate as string
+    );
     const values = measurements.map(m => m.value);
     const stats = computeStats(values, startDate as string, endDate as string);
 
     res.json({
       sensorMacAddress: sensorMac,
       stats,
-      measurements,
+      measurements: measurements.map(mapMeasurementDAOToDTO),
     });
   } catch (err) {
     next(err);
   }
-};
+}
 
-// GET /networks/:networkCode/gateways/:gatewayMac/sensors/:sensorMac/stats
-export const getStatsBySensor: RequestHandler = async (req, res, next) => {
+export async function getStatsBySensor(req: Request, res: Response, next: NextFunction) {
+  const repo = new MeasurementsRepository();
   try {
     const { networkCode, gatewayMac, sensorMac } = req.params;
     const { startDate, endDate } = req.query;
@@ -81,14 +65,13 @@ export const getStatsBySensor: RequestHandler = async (req, res, next) => {
       throw new BadRequest("request/query/startDate and endDate must be string in ISO 8601 format");
     }
 
-    const repo = AppDataSource.getRepository(Measurement);
-    const where: any = { networkCode, gatewayMac, sensorMacAddress: sensorMac };
-
-    if (startDate && endDate) {
-      where.createdAt = Between(startDate, endDate);
-    }
-
-    const measurements = await repo.find({ where });
+    const measurements = await repo.findMeasurementsBySensor(
+      networkCode,
+      gatewayMac,
+      sensorMac,
+      startDate as string,
+      endDate as string
+    );
     const values = measurements.map(m => m.value);
     const stats = computeStats(values, startDate as string, endDate as string);
 
@@ -96,10 +79,10 @@ export const getStatsBySensor: RequestHandler = async (req, res, next) => {
   } catch (err) {
     next(err);
   }
-};
+}
 
-// GET /networks/:networkCode/gateways/:gatewayMac/sensors/:sensorMac/outliers
-export const getOutliersBySensor: RequestHandler = async (req, res, next) => {
+export async function getOutliersBySensor(req: Request, res: Response, next: NextFunction) {
+  const repo = new MeasurementsRepository();
   try {
     const { networkCode, gatewayMac, sensorMac } = req.params;
     const { startDate, endDate } = req.query;
@@ -108,14 +91,13 @@ export const getOutliersBySensor: RequestHandler = async (req, res, next) => {
       throw new BadRequest("request/query/startDate and endDate must be string in ISO 8601 format");
     }
 
-    const repo = AppDataSource.getRepository(Measurement);
-    const where: any = { networkCode, gatewayMac, sensorMacAddress: sensorMac };
-
-    if (startDate && endDate) {
-      where.createdAt = Between(startDate, endDate);
-    }
-
-    const measurements = await repo.find({ where });
+    const measurements = await repo.findMeasurementsBySensor(
+      networkCode,
+      gatewayMac,
+      sensorMac,
+      startDate as string,
+      endDate as string
+    );
     const values = measurements.map(m => m.value);
     const stats = computeStats(values, startDate as string, endDate as string);
     const outliers = filterOutliers(measurements, stats);
@@ -123,116 +105,85 @@ export const getOutliersBySensor: RequestHandler = async (req, res, next) => {
     res.json({
       sensorMacAddress: sensorMac,
       stats,
-      measurements: outliers,
+      measurements: outliers.map(mapMeasurementDAOToDTO),
     });
   } catch (err) {
     next(err);
   }
-};
+}
 
-// GET /networks/:networkCode/measurements
-export const getMeasurementsByNetwork = async (
-  req: Request,
-  res: Response
-): Promise<void> => {
+export async function getMeasurementsByNetwork(req: Request, res: Response, next: NextFunction) {
+  const repo = new MeasurementsRepository();
   const { networkCode } = req.params;
   const { sensorMacs, startDate, endDate } = req.query;
 
   if (!startDate || !endDate || typeof startDate !== "string" || typeof endDate !== "string") {
-    res.status(400).json({
+    return res.status(400).json({
       code: "400",
       name: "BadRequest",
       message: "Valid startDate and endDate are required",
     });
-    return;
   }
 
   try {
-    const repo = AppDataSource.getRepository(Measurement);
+    const results = await repo.findMeasurementsByNetwork(
+      networkCode,
+      sensorMacs as string,
+      startDate as string,
+      endDate as string
+    );
 
-    let query = repo
-      .createQueryBuilder("m")
-      .where("m.networkCode = :networkCode", { networkCode })
-      .andWhere("m.createdAt BETWEEN :start AND :end", { start: startDate, end: endDate });
-
-    if (sensorMacs) {
-      const macList = (sensorMacs as string).split(",");
-      query = query.andWhere("m.sensorMacAddress IN (:...macList)", { macList });
-    }
-
-    const results = await query.getMany();
-
-    const grouped: { [mac: string]: Measurement[] } = {};
+    const grouped: { [mac: string]: any[] } = {};
     results.forEach((m) => {
       if (!grouped[m.sensorMacAddress]) grouped[m.sensorMacAddress] = [];
       grouped[m.sensorMacAddress].push(m);
     });
 
     const response = Object.entries(grouped).map(([sensorMacAddress, measures]) => {
-      const values = measures.map((m) => m.value);
+      const values = measures.map((m: any) => m.value);
       const stats = computeStats(values, startDate as string, endDate as string);
       return {
         sensorMacAddress,
         stats,
-        measurements: measures.map((m) => ({
-          createdAt: m.createdAt,
-          value: m.value,
-          isOutlier: m.isOutlier,
-        })),
+        measurements: measures.map(mapMeasurementDAOToDTO),
       };
     });
 
     res.status(200).json(response);
   } catch (err) {
-    console.error(err);
-    res.status(500).json({
-      code: "500",
-      name: "InternalServerError",
-      message: "Internal server error",
-    });
+    next(err);
   }
-};
+}
 
-// GET /networks/:networkCode/stats
-export const getStatsByNetwork = async (
-  req: Request,
-  res: Response
-): Promise<void> => {
+export async function getStatsByNetwork(req: Request, res: Response, next: NextFunction) {
+  const repo = new MeasurementsRepository();
   const { networkCode } = req.params;
   const { sensorMacs, startDate, endDate } = req.query;
 
   if (!startDate || !endDate || typeof startDate !== "string" || typeof endDate !== "string") {
-    res.status(400).json({
+    return res.status(400).json({
       code: "400",
       name: "BadRequest",
       message: "Valid startDate and endDate are required",
     });
-    return;
   }
 
   try {
-    const repo = AppDataSource.getRepository(Measurement);
+    const results = await repo.findMeasurementsByNetwork(
+      networkCode,
+      sensorMacs as string,
+      startDate as string,
+      endDate as string
+    );
 
-    let query = repo
-      .createQueryBuilder("m")
-      .where("m.networkCode = :networkCode", { networkCode })
-      .andWhere("m.createdAt BETWEEN :start AND :end", { start: startDate, end: endDate });
-
-    if (sensorMacs) {
-      const macList = (sensorMacs as string).split(",");
-      query = query.andWhere("m.sensorMacAddress IN (:...macList)", { macList });
-    }
-
-    const results = await query.getMany();
-
-    const grouped: { [mac: string]: Measurement[] } = {};
+    const grouped: { [mac: string]: any[] } = {};
     results.forEach((m) => {
       if (!grouped[m.sensorMacAddress]) grouped[m.sensorMacAddress] = [];
       grouped[m.sensorMacAddress].push(m);
     });
 
     const response = Object.entries(grouped).map(([sensorMacAddress, measures]) => {
-      const values = measures.map((m) => m.value);
+      const values = measures.map((m: any) => m.value);
       const stats = computeStats(values, startDate as string, endDate as string);
       return {
         sensorMacAddress,
@@ -242,77 +193,50 @@ export const getStatsByNetwork = async (
 
     res.status(200).json(response);
   } catch (err) {
-    console.error(err);
-    res.status(500).json({
-      code: "500",
-      name: "InternalServerError",
-      message: "Internal server error",
-    });
+    next(err);
   }
-};
+}
 
-// GET /networks/:networkCode/outliers
-export const getOutliersByNetwork = async (
-  req: Request,
-  res: Response
-): Promise<void> => {
+export async function getOutliersByNetwork(req: Request, res: Response, next: NextFunction) {
+  const repo = new MeasurementsRepository();
   const { networkCode } = req.params;
   const { sensorMacs, startDate, endDate } = req.query;
 
   if (!startDate || !endDate || typeof startDate !== "string" || typeof endDate !== "string") {
-    res.status(400).json({
+    return res.status(400).json({
       code: "400",
       name: "BadRequest",
       message: "Valid startDate and endDate are required",
     });
-    return;
   }
 
   try {
-    const repo = AppDataSource.getRepository(Measurement);
+    const results = await repo.findMeasurementsByNetwork(
+      networkCode,
+      sensorMacs as string,
+      startDate as string,
+      endDate as string
+    );
 
-    let query = repo
-      .createQueryBuilder("m")
-      .where("m.networkCode = :networkCode", { networkCode })
-      .andWhere("m.createdAt BETWEEN :start AND :end", { start: startDate, end: endDate });
-
-    if (sensorMacs) {
-      const macList = (sensorMacs as string).split(",");
-      query = query.andWhere("m.sensorMacAddress IN (:...macList)", { macList });
-    }
-
-    const results = await query.getMany();
-
-    const grouped: { [mac: string]: Measurement[] } = {};
+    const grouped: { [mac: string]: any[] } = {};
     results.forEach((m) => {
       if (!grouped[m.sensorMacAddress]) grouped[m.sensorMacAddress] = [];
       grouped[m.sensorMacAddress].push(m);
     });
 
     const response = Object.entries(grouped).map(([sensorMacAddress, measures]) => {
-      const values = measures.map((m) => m.value);
+      const values = measures.map((m: any) => m.value);
       const stats = computeStats(values, startDate as string, endDate as string);
-
       const outliers = filterOutliers(measures, stats);
-
       return {
         sensorMacAddress,
         stats,
-        measurements: outliers.map((m) => ({
-          createdAt: m.createdAt,
-          value: m.value,
-          isOutlier: true,
-        })),
+        measurements: outliers.map(mapMeasurementDAOToDTO),
       };
     });
 
     res.status(200).json(response);
   } catch (err) {
-    console.error(err);
-    res.status(500).json({
-      code: "500",
-      name: "InternalServerError",
-      message: "Internal server error",
-    });
+    next(err);
   }
-};
+}
