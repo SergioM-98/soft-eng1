@@ -1,5 +1,7 @@
 import { Token as TokenDTO } from "@dto/Token";
 import { User as UserDTO } from "@dto/User";
+import { Network as NetworkDTO } from "@dto/Network";
+import { NetworkDAO } from "@models/dao/NetworkDAO";
 import { UserDAO } from "@models/dao/UserDAO";
 import { ErrorDTO } from "@models/dto/ErrorDTO";
 import { UserType } from "@models/UserType";
@@ -36,6 +38,22 @@ export function createUserDTO(
 
 export function mapUserDAOToDTO(userDAO: UserDAO): UserDTO {
   return createUserDTO(userDAO.username, userDAO.type);
+}
+
+export function createNetworkDTO(
+  code: string,
+  name: string,
+  description: string
+): NetworkDTO {
+  return removeNullAttributes({
+    code,
+    name,
+    description
+  }) as NetworkDTO;
+}
+
+export function mapNetworkDAOToDTO(networkDAO: NetworkDAO): NetworkDTO {
+  return createNetworkDTO(networkDAO.code, networkDAO.name, networkDAO.description);
 }
 
 function removeNullAttributes<T>(dto: T): Partial<T> {

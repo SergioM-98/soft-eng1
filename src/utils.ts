@@ -1,5 +1,6 @@
 import { ConflictError } from "@models/errors/ConflictError";
 import { NotFoundError } from "@models/errors/NotFoundError";
+import { BadRequest } from "@models/errors/BadRequestError";
 import { isValid, parseISO } from "date-fns";
 
 export function findOrThrowNotFound<T>(
@@ -26,6 +27,27 @@ export function throwConflictIfFound<T>(
 
 // Funzione utils... data ( controlla se è una data valida ) e la converte in UTC
 //  e chiamo errore in models error.
+
+export function throwBadRequestIfMissingFields<T>(
+  object: T,
+  predicate: (item: T) => boolean,
+  requiredFields: string[],
+): void {
+
+  // Check if any required fields is missing
+  const missingFields = requiredFields
+    .filter((field) => predicate(object[field]) === false);
+
+  // If any required fields is missing, throw a BadRequest error
+  // with a message indicating which fields are missing
+  if (missingFields.length > 0) {
+    throw new BadRequest(
+      missingFields
+      .map((field) => `'/body/${field}' must have required property '${field}'`)
+      .join(", ")
+    );
+  }
+}
 
 export function parseISODateParamToUTC(param: unknown): Date | undefined {
   if (typeof param !== "string") return undefined;
