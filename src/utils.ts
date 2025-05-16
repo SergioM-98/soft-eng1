@@ -2,6 +2,7 @@ import { ConflictError } from "@models/errors/ConflictError";
 import { NotFoundError } from "@models/errors/NotFoundError";
 import { BadRequest } from "@models/errors/BadRequestError";
 import { isValid, parseISO } from "date-fns";
+import { Measurement } from "./models/dao/Measurement";
 
 export function findOrThrowNotFound<T>(
   array: T[],
@@ -26,7 +27,21 @@ export function throwConflictIfFound<T>(
 }
 
 // Funzione utils... data ( controlla se è una data valida ) e la converte in UTC
-//  e chiamo errore in models error.
+//  e chiamo errore 400 che sta in utils.ts // se mi da undefined e se le date sono inserite in modo sequenziale
+export function  throwBadRequestIfInvalidDate<T>(
+  start: string,
+  end: string,
+): void {
+  // Arriva in formato string, non date:
+  const startDate = parseISO(decodeURIComponent(start));
+  const endDate = parseISO(decodeURIComponent(end));
+  if (startDate === undefined) {
+    throw new BadRequest("request/query/startDate must match format 'date-time'");
+  }
+  if (endDate === undefined) {
+    throw new BadRequest("request/query/endDate must match format 'date-time'");
+  }
+}
 
 export function throwBadRequestIfMissingFields<T>(
   object: T,
@@ -76,18 +91,50 @@ export function parseStringArrayParam(param?: unknown): string[] | undefined {
   return undefined;
 }
 
-export function computeStats(values: number[], start: Date, end: Date) {
+/**
+ * Calcola media, varianza, soglie e restituisce oggetto stats.
+ * startDate e endDate devono essere già stringhe ISO valide.
+ */
+export function computeStats(
+  values: number[],
+  startDate: string,
+  endDate: string
+) {
+  if (!values.length) {
+    return {
+      startDate,
+      endDate,
+      mean: 0,
+      variance: 0,
+      upperThreshold: 0,
+      lowerThreshold: 0,
+    };
+  }
   const mean = values.reduce((a, b) => a + b, 0) / values.length;
-  const variance = values.reduce((acc, val) => acc + (val - mean) ** 2, 0) / values.length;
+  const variance =
+    values.reduce((acc, val) => acc + Math.pow(val - mean, 2), 0) /
+    values.length;
   const stdDev = Math.sqrt(variance);
 
   return {
-    startDate: start.toISOString(),
-    endDate: end.toISOString(),
+    startDate,
+    endDate,
     mean: parseFloat(mean.toFixed(2)),
     variance: parseFloat(variance.toFixed(2)),
     upperThreshold: parseFloat((mean + 2 * stdDev).toFixed(2)),
     lowerThreshold: parseFloat((mean - 2 * stdDev).toFixed(2)),
   };
+}
+
+/**
+ * Restituisce solo le misurazioni outlier rispetto alle soglie.
+ */
+export function filterOutliers(
+  measurements: Measurement[],
+  stats: { upperThreshold: number; lowerThreshold: number }
+) {
+  return measurements.filter(
+    (m) => m.value > stats.upperThreshold || m.value < stats.lowerThreshold
+  );
 }
 
