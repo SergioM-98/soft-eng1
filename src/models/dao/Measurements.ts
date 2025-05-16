@@ -6,10 +6,8 @@ export class Measurements {
   id: number; */
 
   @Column()
-  sensorMacAddress: string;
-
-  @Column()
   startDate: string;
+  //TODOOOOOOOOOOOOOOOOOOOO
 
   @Column()
   endDate: string;
