@@ -6,7 +6,7 @@ import { Gateway as GatewayDTO} from "@models/dto/Gateway";
 import { UserDAO } from "@models/dao/UserDAO";
 import { ErrorDTO } from "@models/dto/ErrorDTO";
 import { UserType } from "@models/UserType";
-import { create } from "domain";
+import { Sensor as SensorDTO } from "@models/dto/Sensor";
 
 export function createErrorDTO(
   code: number,
