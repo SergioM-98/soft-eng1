@@ -48,7 +48,7 @@ router.patch("/:gatewayMac", authenticateUser([UserType.Admin, UserType.Operator
 });
 
 // Delete a gateway (Admin & Operator)
-router.delete("/:gatewayMac", authenticateUser([]), async(req, res, next) => {
+router.delete("/:gatewayMac", authenticateUser([UserType.Admin, UserType.Operator]), async(req, res, next) => {
   try {
     await deleteGateway(req.params.gatewayMac);
     res.status(204).send();
