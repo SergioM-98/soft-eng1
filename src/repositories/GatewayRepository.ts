@@ -13,7 +13,7 @@ export class GatewayRepository {
     getAllGateways(): Promise<GatewayDAO[]> {
         return this.repo.find();
     }
-
+    
     async getGatewayByMacAddress(macAddress: string): Promise<GatewayDAO> {
         return findOrThrowNotFound(
             await this.repo.find({ where: { macAddress } }),

@@ -1,4 +1,5 @@
-import { Entity, PrimaryColumn, Column} from "typeorm";
+import { Entity, PrimaryColumn, Column, ManyToOne} from "typeorm";
+import { GatewayDAO } from "./GatewayDAO";
 
 @Entity("sensors")
 export class SensorDAO {
@@ -19,6 +20,8 @@ export class SensorDAO {
 
   //TO DO Measurements
   //TO DO Gateways
+  @ManyToOne(() => GatewayDAO, (gateway) => gateway.sensors)
+  gateway: GatewayDAO;
 
 }
 
