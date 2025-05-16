@@ -8,44 +8,43 @@ import {
   getStatsByNetwork,
   getOutliersByNetwork,
 } from "../controllers/measurementController";
-import { CONFIG } from "../config/config";
 
 const router = Router();
 
-// SENSOR ROUTES
+// SENSOR LEVEL
 router.post(
-  CONFIG.ROUTES.V1_SENSORS + "/:sensorMac/measurements",
+  "/networks/:networkCode/gateways/:gatewayMac/sensors/:sensorMac/measurements",
   storeMeasurements
 );
 
 router.get(
-  CONFIG.ROUTES.V1_SENSORS + "/:sensorMac/measurements",
+  "/networks/:networkCode/gateways/:gatewayMac/sensors/:sensorMac/measurements",
   getMeasurementsBySensor
 );
 
 router.get(
-  CONFIG.ROUTES.V1_SENSORS + "/:sensorMac/stats",
+  "/networks/:networkCode/gateways/:gatewayMac/sensors/:sensorMac/stats",
   getStatsBySensor
 );
 
 router.get(
-  CONFIG.ROUTES.V1_SENSORS + "/:sensorMac/outliers",
+  "/networks/:networkCode/gateways/:gatewayMac/sensors/:sensorMac/outliers",
   getOutliersBySensor
 );
 
-// NETWORK ROUTES
+// NETWORK LEVEL
 router.get(
-  CONFIG.ROUTES.V1_NETWORKS + "/:networkCode/measurements",
+  "/networks/:networkCode/measurements",
   getMeasurementsByNetwork
 );
 
 router.get(
-  CONFIG.ROUTES.V1_NETWORKS + "/:networkCode/stats",
+  "/networks/:networkCode/stats",
   getStatsByNetwork
 );
 
 router.get(
-  CONFIG.ROUTES.V1_NETWORKS + "/:networkCode/outliers",
+  "/networks/:networkCode/outliers",
   getOutliersByNetwork
 );
 
