@@ -1,60 +1,52 @@
-import { CONFIG } from "@config";
-import AppError from "@models/errors/AppError";
 import { Router } from "express";
+import {
+  storeMeasurements,
+  getMeasurementsBySensor,
+  getStatsBySensor,
+  getOutliersBySensor,
+  getMeasurementsByNetwork,
+  getStatsByNetwork,
+  getOutliersByNetwork,
+} from "../controllers/measurementController";
+import { CONFIG } from "../config/config";
 
 const router = Router();
 
-// Store a measurement for a sensor (Admin & Operator)
+// SENSOR ROUTES
 router.post(
   CONFIG.ROUTES.V1_SENSORS + "/:sensorMac/measurements",
-  (req, res, next) => {
-    throw new AppError("Method not implemented", 500);
-  }
+  storeMeasurements
 );
 
-// Retrieve measurements for a specific sensor
 router.get(
   CONFIG.ROUTES.V1_SENSORS + "/:sensorMac/measurements",
-  (req, res, next) => {
-    throw new AppError("Method not implemented", 500);
-  }
+  getMeasurementsBySensor
 );
 
-// Retrieve statistics for a specific sensor
-router.get(CONFIG.ROUTES.V1_SENSORS + "/:sensorMac/stats", (req, res, next) => {
-  throw new AppError("Method not implemented", 500);
-});
+router.get(
+  CONFIG.ROUTES.V1_SENSORS + "/:sensorMac/stats",
+  getStatsBySensor
+);
 
-// Retrieve only outliers for a specific sensor
 router.get(
   CONFIG.ROUTES.V1_SENSORS + "/:sensorMac/outliers",
-  (req, res, next) => {
-    throw new AppError("Method not implemented", 500);
-  }
+  getOutliersBySensor
 );
 
-// Retrieve measurements for a set of sensors of a specific network
+// NETWORK ROUTES
 router.get(
   CONFIG.ROUTES.V1_NETWORKS + "/:networkCode/measurements",
-  (req, res, next) => {
-    throw new AppError("Method not implemented", 500);
-  }
+  getMeasurementsByNetwork
 );
 
-// Retrieve statistics for a set of sensors of a specific network
 router.get(
   CONFIG.ROUTES.V1_NETWORKS + "/:networkCode/stats",
-  (req, res, next) => {
-    throw new AppError("Method not implemented", 500);
-  }
+  getStatsByNetwork
 );
 
-// Retrieve only outliers for a set of sensors of a specific network
 router.get(
   CONFIG.ROUTES.V1_NETWORKS + "/:networkCode/outliers",
-  (req, res, next) => {
-    throw new AppError("Method not implemented", 500);
-  }
+  getOutliersByNetwork
 );
 
 export default router;
