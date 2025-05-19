@@ -1,51 +1,65 @@
+import AppError from "@models/errors/AppError";
 import { Router } from "express";
-import {
-  storeMeasurements,
-  getMeasurementsBySensor,
-  getStatsBySensor,
-  getOutliersBySensor,
-  getMeasurementsByNetwork,
-  getStatsByNetwork,
-  getOutliersByNetwork,
-} from "../controllers/measurementController";
+import { authenticateUser } from "@middlewares/authMiddleware";
 
 const router = Router();
 
 // SENSOR LEVEL
 router.post(
   "/networks/:networkCode/gateways/:gatewayMac/sensors/:sensorMac/measurements",
-  storeMeasurements
+  authenticateUser(),
+  (req, res, next) => {
+    throw new AppError("Method not implemented", 500);
+  }
 );
 
 router.get(
   "/networks/:networkCode/gateways/:gatewayMac/sensors/:sensorMac/measurements",
-  getMeasurementsBySensor
+  authenticateUser(),
+  (req, res, next) => {
+    throw new AppError("Method not implemented", 500);
+  }
 );
 
 router.get(
   "/networks/:networkCode/gateways/:gatewayMac/sensors/:sensorMac/stats",
-  getStatsBySensor
+  authenticateUser(),
+  (req, res, next) => {
+    throw new AppError("Method not implemented", 500);
+  }
 );
 
 router.get(
   "/networks/:networkCode/gateways/:gatewayMac/sensors/:sensorMac/outliers",
-  getOutliersBySensor
+  authenticateUser(),
+  (req, res, next) => {
+    throw new AppError("Method not implemented", 500);
+  }
 );
 
 // NETWORK LEVEL
 router.get(
   "/networks/:networkCode/measurements",
-  getMeasurementsByNetwork
+  authenticateUser(),
+  (req, res, next) => {
+    throw new AppError("Method not implemented", 500);
+  }
 );
 
 router.get(
   "/networks/:networkCode/stats",
-  getStatsByNetwork
+  authenticateUser(),
+  (req, res, next) => {
+    throw new AppError("Method not implemented", 500);
+  }
 );
 
 router.get(
   "/networks/:networkCode/outliers",
-  getOutliersByNetwork
+  authenticateUser(),
+  (req, res, next) => {
+    throw new AppError("Method not implemented", 500);
+  }
 );
 
 export default router;

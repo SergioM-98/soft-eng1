@@ -6,6 +6,7 @@ import { UserDAO } from "@models/dao/UserDAO";
 import { ErrorDTO } from "@models/dto/ErrorDTO";
 import { UserType } from "@models/UserType";
 import { Measurement as MeasurementDTO } from "@dto/Measurement";
+import { Measurement as MeasurementDAO } from "@models/dao/Measurement"; // MeasurementDAO
 
 export function createErrorDTO(
   code: number,
@@ -71,11 +72,11 @@ export function createMeasurementDTO(
     isOutlier
   }) as unknown as MeasurementDTO;
 }
-export function mapMeasurementDAOToDTO(measurementDAO: MeasurementDTO): MeasurementDTO {
+export function mapMeasurementDAOToDTO(measurementDAO: MeasurementDAO): MeasurementDTO {
   return createMeasurementDTO(
-    typeof measurementDAO.createdAt === "string"
-      ? measurementDAO.createdAt
-      : (measurementDAO.createdAt as unknown as Date).toISOString(),
+    (measurementDAO.createdAt as any) instanceof Date
+      ? ((measurementDAO.createdAt as unknown) as Date).toISOString()
+      : String(measurementDAO.createdAt),
     measurementDAO.value,
     measurementDAO.isOutlier
   );
