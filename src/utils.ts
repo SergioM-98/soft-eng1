@@ -138,3 +138,11 @@ export function filterOutliers(
   );
 }
 
+export function validateMeasurementsBody(body: any) {
+  if (!Array.isArray(body) || body.length === 0) {
+    const error: any = new Error("Request body must be a non-empty array");
+    error.status = 400;
+    throw error;
+  }
+}
+
