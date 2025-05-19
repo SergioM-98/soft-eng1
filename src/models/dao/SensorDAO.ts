@@ -1,5 +1,6 @@
-import { Entity, PrimaryColumn, Column, ManyToOne} from "typeorm";
+import { Entity, PrimaryColumn, Column, ManyToOne, OneToMany } from "typeorm";
 import { GatewayDAO } from "./GatewayDAO";
+import { Measurement } from "./Measurement";
 
 @Entity("sensors")
 export class SensorDAO {
@@ -12,7 +13,7 @@ export class SensorDAO {
   @Column({ nullable: false })
   description: string;
 
-  @Column({ nullable: false})
+  @Column({ nullable: false })
   variable: string;
 
   @Column({ nullable: false })
@@ -23,6 +24,8 @@ export class SensorDAO {
   @ManyToOne(() => GatewayDAO, (gateway) => gateway.sensors)
   gateway: GatewayDAO;
 
+  @OneToMany(() => Measurement, (measurement) => measurement.sensor)
+  measurements: Measurement[];
 }
 
 
