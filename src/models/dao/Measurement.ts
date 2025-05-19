@@ -1,10 +1,10 @@
-import { Entity, PrimaryColumn, Column, PrimaryGeneratedColumn } from "typeorm";
+import { Entity, PrimaryGeneratedColumn, Column, ManyToOne } from "typeorm";
+import { SensorDAO } from "./SensorDAO";
 
-@Entity()
+@Entity("measurements")
 export class Measurement {
-
   @PrimaryGeneratedColumn()
-  id: number; // Primary key
+  id: number;
 
   @Column()
   createdAt: string;
@@ -14,5 +14,8 @@ export class Measurement {
 
   @Column()
   isOutlier: boolean;
+
+  @ManyToOne(() => SensorDAO, (sensor) => sensor.measurements)
+  sensor: SensorDAO;
 }
 
