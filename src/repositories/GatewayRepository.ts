@@ -15,25 +15,13 @@ export class GatewayRepository {
 
     async getAllGateways(networkCode: string): Promise<GatewayDAO[]> {
 
-        const network = findOrThrowNotFound(
-            await this.networkRepo.find({ where: { code: networkCode } }),
-            () => true,
-            `Network with code '${networkCode}' not found`
-        );
-
-        return this.repo.find({where: {network: network}});
+        return this.repo.find({where: {network: {code: networkCode}}, relations:{sensors: true}});
     }
     
     async getGatewayByMacAddress(networkCode: string, macAddress: string): Promise<GatewayDAO> {
-        
-        const network = findOrThrowNotFound(
-            await this.networkRepo.find({ where: { code: networkCode } }),
-            () => true,
-            `Network with code '${networkCode}' not found`
-        );
-
+    
         return findOrThrowNotFound(
-            await this.repo.find({ where: { macAddress: macAddress, network: network } }),
+            await this.repo.find({ where: {macAddress: macAddress, network: {code: networkCode}}, relations:{sensors: true}}), 
             () => true,
             `Gateway with MAC address '${macAddress}' not found`
         );
@@ -53,17 +41,11 @@ export class GatewayRepository {
             `Gateway with MAC address '${macAddress}' already exists`
         );
 
-        const network = findOrThrowNotFound(
-            await this.networkRepo.find({ where: { code: networkCode } }),
-            () => true,
-            `Network with code '${networkCode}' not found`
-        );
-
         return this.repo.save({
             macAddress: macAddress,
             name: name,
             description: description,
-            network: network
+            network: {code: networkCode}
         });
     }
 
@@ -73,12 +55,6 @@ export class GatewayRepository {
                 {macAddressBody, name, description}, // Checks if any of the fields are missing
                 (item) => item !== null && item !== undefined, // Checks if the item is not null or undefined
                 ["macAddressBody", "name", "description"] // Required fields
-            );
-            
-            const network = findOrThrowNotFound(
-                    await this.networkRepo.find({ where: { code: networkCode } }),
-                    () => true,
-                    `Network with code '${networkCode}' not found`
             );
 
             // Add network param
