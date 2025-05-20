@@ -1,4 +1,4 @@
-import {Entity, PrimaryColumn, Column, OneToMany, ManyToOne} from "typeorm";
+import {Entity, PrimaryColumn, Column, OneToMany, ManyToOne, JoinColumn} from "typeorm";
 import {SensorDAO} from "./SensorDAO";
 import {NetworkDAO} from "./NetworkDAO";
 
@@ -16,6 +16,9 @@ export class GatewayDAO {
   @OneToMany(() => SensorDAO, (sensor) => sensor.gateway)
   sensors: Array<SensorDAO>;
 
-  @ManyToOne(() => NetworkDAO, (network) => network.gateways)
+  @ManyToOne(() => NetworkDAO, (network) => network.gateways, {
+    onDelete: "CASCADE" 
+  })
+  @JoinColumn({ name: "networkCode" }) // Foreign key column name
   network: NetworkDAO;
 }
