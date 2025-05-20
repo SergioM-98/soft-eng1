@@ -1,13 +1,13 @@
-import { Measurement } from "@models/dao/Measurement";
+import { MeasurementDAO } from "@models/dao/MeasurementDAO";
 import { AppDataSource } from "@database";
 import { Repository, Between } from "typeorm";
 import { throwBadRequestIfMissingFields } from "@utils";
 
 export class MeasurementsRepository {
-  private repo: Repository<Measurement>;
+  private repo: Repository<MeasurementDAO>;
 
   constructor() {
-    this.repo = AppDataSource.getRepository(Measurement);
+    this.repo = AppDataSource.getRepository(MeasurementDAO);
   }
 
   async saveMeasurements(
@@ -15,7 +15,7 @@ export class MeasurementsRepository {
     gatewayMac: string,
     sensorMac: string,
     measurements: any[]
-  ): Promise<Measurement[]> {
+  ): Promise<MeasurementDAO[]> {
     measurements.forEach(entry => {
       throwBadRequestIfMissingFields(
         entry,
@@ -42,7 +42,7 @@ export class MeasurementsRepository {
     sensorMac: string,
     startDate?: string,
     endDate?: string
-  ): Promise<Measurement[]> {
+  ): Promise<MeasurementDAO[]> {
     const where: any = { networkCode, gatewayMac, sensorMacAddress: sensorMac };
     if (startDate && endDate) {
       where.createdAt = Between(startDate, endDate);
@@ -56,7 +56,7 @@ export class MeasurementsRepository {
     sensorMac: string,
     startDate?: string,
     endDate?: string
-  ): Promise<Measurement[]> {
+  ): Promise<MeasurementDAO[]> {
     return this.findMeasurementsBySensor(networkCode, gatewayMac, sensorMac, startDate, endDate);
   }
 
@@ -65,7 +65,7 @@ export class MeasurementsRepository {
     sensorMacs?: string,
     startDate?: string,
     endDate?: string
-  ): Promise<Measurement[]> {
+  ): Promise<MeasurementDAO[]> {
     let query = this.repo
       .createQueryBuilder("m")
       .where("m.networkCode = :networkCode", { networkCode });
@@ -137,7 +137,7 @@ export class MeasurementsRepository {
     sensorMacs?: string,
     startDate?: string,
     endDate?: string
-  ): Promise<Measurement[]> {
+  ): Promise<MeasurementDAO[]> {
     const where: any = { networkCode };
     if (sensorMacs) where.sensorMacAddress = sensorMacs;
     if (startDate && endDate) where.createdAt = Between(startDate, endDate);

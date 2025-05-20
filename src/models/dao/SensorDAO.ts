@@ -1,6 +1,6 @@
 import { Entity, PrimaryColumn, Column, ManyToOne, OneToMany, JoinColumn } from "typeorm";
 import { GatewayDAO } from "./GatewayDAO";
-import { Measurement } from "./Measurement";
+import { MeasurementsDAO } from "./MeasurementsDAO";
 
 @Entity("sensors")
 export class SensorDAO {
@@ -27,8 +27,8 @@ export class SensorDAO {
   @JoinColumn({ name: "gatewayMacAddress" }) 
   gateway: GatewayDAO;
 
-  @OneToMany(() => Measurement, (measurement) => measurement.sensor)
-  measurements: Measurement[];
+  @OneToMany(() => MeasurementsDAO, (measurements) => measurements.sensor)
+  measurements: MeasurementsDAO[];
 }
 
 

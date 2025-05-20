@@ -8,7 +8,7 @@ import { ErrorDTO } from "@models/dto/ErrorDTO";
 import { UserType } from "@models/UserType";
 import { Sensor as SensorDTO } from "@models/dto/Sensor";
 import { Measurement as MeasurementDTO } from "@dto/Measurement";
-import { Measurement as MeasurementDAO } from "@models/dao/Measurement"; // MeasurementDAO
+import { MeasurementDAO as MeasurementDAO } from "@models/dao/MeasurementDAO"; // MeasurementDAO
 
 export function createErrorDTO(
   code: number,
