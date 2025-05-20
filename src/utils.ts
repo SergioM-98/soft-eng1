@@ -2,7 +2,7 @@ import { ConflictError } from "@models/errors/ConflictError";
 import { NotFoundError } from "@models/errors/NotFoundError";
 import { BadRequest } from "@models/errors/BadRequestError";
 import { isValid, parseISO } from "date-fns";
-import { Measurement } from "./models/dao/Measurement";
+import { MeasurementDAO } from "./models/dao/MeasurementDAO";
 
 export function findOrThrowNotFound<T>(
   array: T[],
@@ -130,7 +130,7 @@ export function computeStats(
  * Restituisce solo le misurazioni outlier rispetto alle soglie.
  */
 export function filterOutliers(
-  measurements: Measurement[],
+  measurements: MeasurementDAO[],
   stats: { upperThreshold: number; lowerThreshold: number }
 ) {
   return measurements.filter(
