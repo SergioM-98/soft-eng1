@@ -7,6 +7,7 @@ import { UserDAO } from "@models/dao/UserDAO";
 import { ErrorDTO } from "@models/dto/ErrorDTO";
 import { UserType } from "@models/UserType";
 import { Sensor as SensorDTO } from "@models/dto/Sensor";
+import { SensorDAO } from "@models/dao/SensorDAO";
 
 export function createErrorDTO(
   code: number,
@@ -67,14 +68,14 @@ export function createSensorDTO(
 export function createGatewayDTO(
   macAddress: string,
   name: string, 
-  description: string
-  // sensors: 
+  description: string,
+  sensors?: SensorDAO[]
 ): GatewayDTO {
   return removeNullAttributes({
     macAddress,
     name,
-    description
-    // sensors
+    description,
+    sensors: sensors ? sensors.map((sensor) => mapSensorDAOToDTO(sensor)) : undefined
   }) as GatewayDTO;
 }
 
@@ -104,7 +105,7 @@ export function mapSensorDAOToDTO(sensorDAO: SensorDTO): SensorDTO {
 
 
 export function mapGatewayDAOToDTO(gatewayDAO: any): any {
-  return createGatewayDTO(gatewayDAO.macAddress, gatewayDAO.name, gatewayDAO.description);
+  return createGatewayDTO(gatewayDAO.macAddress, gatewayDAO.name, gatewayDAO.description, gatewayDAO.sensors);
 }
 
 function removeNullAttributes<T>(dto: T): Partial<T> {
