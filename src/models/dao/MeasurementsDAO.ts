@@ -2,28 +2,10 @@ import { Entity, PrimaryGeneratedColumn, Column, ManyToOne, JoinColumn, OneToMan
 import { SensorDAO } from "./SensorDAO";
 import { MeasurementDAO } from "./MeasurementDAO";
 
-@Entity()
+@Entity("measurements")
 export class MeasurementsDAO {
   @PrimaryGeneratedColumn()
-  id: number; 
-
-  @Column({ nullable: true })
-  startDate: string;
-
-  @Column({ nullable: true })
-  endDate: string;
-
-  @Column("float", { nullable: false })
-  mean: number;
-
-  @Column("float", { nullable: false })
-  variance: number;
-
-  @Column("float", { nullable: false })
-  upperThreshold: number;
-
-  @Column("float", { nullable: false })
-  lowerThreshold: number;
+  measurementsId: number; 
 
   @ManyToOne(() => SensorDAO, (sensor) => sensor.measurements, {
       onDelete: "CASCADE",

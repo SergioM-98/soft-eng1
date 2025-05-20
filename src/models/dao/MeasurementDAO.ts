@@ -2,10 +2,10 @@ import { Entity, PrimaryGeneratedColumn, Column, ManyToOne, JoinColumn} from "ty
 import { MeasurementsDAO } from "./MeasurementsDAO";
 
 
-@Entity("measurements")
+@Entity("single_measurements")
 export class MeasurementDAO {
   @PrimaryGeneratedColumn()
-  id: number;
+  measurementId: number;
 
   @Column()
   createdAt: string;
@@ -13,14 +13,11 @@ export class MeasurementDAO {
   @Column("float")
   value: number;
 
-  @Column()
-  isOutlier: boolean;
-
   @ManyToOne(() => MeasurementsDAO, (measurments) => measurments.measurement, {
     onDelete: "CASCADE",
     onUpdate: "CASCADE"
   })
-  @JoinColumn({ name: "sensorMacAddress" }) // Specify the foreign key column name
+  @JoinColumn({ name: "measurementsId" }) // Specify the foreign key column name
   measurements: MeasurementsDAO;
 }
 
