@@ -8,6 +8,7 @@ import { ErrorDTO } from "@models/dto/ErrorDTO";
 import { UserType } from "@models/UserType";
 import { Sensor as SensorDTO } from "@models/dto/Sensor";
 import { SensorDAO } from "@models/dao/SensorDAO";
+import { GatewayDAO } from "@models/dao/GatewayDAO";
 
 export function createErrorDTO(
   code: number,
@@ -86,17 +87,19 @@ export function mapUserDAOToDTO(userDAO: UserDAO): UserDTO {
 export function createNetworkDTO(
   code: string,
   name: string,
-  description: string
+  description: string,
+  gateways?: GatewayDAO[]
 ): NetworkDTO {
   return removeNullAttributes({
     code,
     name,
-    description
+    description,
+    gateways: gateways ? gateways.map((gateway) => mapGatewayDAOToDTO(gateway)) : undefined
   }) as NetworkDTO;
 }
 
 export function mapNetworkDAOToDTO(networkDAO: NetworkDAO): NetworkDTO {
-  return createNetworkDTO(networkDAO.code, networkDAO.name, networkDAO.description);
+  return createNetworkDTO(networkDAO.code, networkDAO.name, networkDAO.description, networkDAO.gateways);
 }
 
 export function mapSensorDAOToDTO(sensorDAO: SensorDTO): SensorDTO {

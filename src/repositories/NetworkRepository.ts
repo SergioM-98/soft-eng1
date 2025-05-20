@@ -12,7 +12,7 @@ export class NetworkRepository {
   }
 
   getAllNetworks(): Promise<NetworkDAO[]> {
-      return this.repo.find();
+      return this.repo.find({ relations: ["gateways", "gateways.sensors"] });
   }
 
   async createNetwork(
@@ -46,7 +46,7 @@ export class NetworkRepository {
 
     // Check if networkCode already exists
     return findOrThrowNotFound(
-      await this.repo.find({ where: { code } }),
+      await this.repo.find({ where: { code }, relations: ["gateways", "gateways.sensors"] }),
       () => true,
       `Entity not found`
     ); 
@@ -73,7 +73,7 @@ export class NetworkRepository {
 
     // Check if current networkCode exists
     await this.getNetworkByCode(currentCode)
-    
+
     // Check if new code already exists
     if (currentCode !== code) {
       throwConflictIfFound(
