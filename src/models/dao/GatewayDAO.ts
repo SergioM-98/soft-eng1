@@ -17,7 +17,9 @@ export class GatewayDAO {
   @OneToMany(() => SensorDAO, (sensor) => sensor.gateway)
   sensors: Array<SensorDAO>;
 
-  @ManyToOne(() => NetworkDAO, (network) => network.gateways)
-  @JoinColumn()
+  @ManyToOne(() => NetworkDAO, (network) => network.gateways, {
+    onDelete: "CASCADE" 
+  })
+  @JoinColumn({ name: "networkCode" }) // Foreign key column name
   network: NetworkDAO;
 }

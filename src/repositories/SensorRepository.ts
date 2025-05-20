@@ -14,7 +14,7 @@ export class SensorRepository {
     // Retrieves all sensors associated with a specific gateway and network.
     async getAllSensors(networkCode: string, gatewayMac: string): Promise<SensorDAO[]> {
 
-        return await this.repo.find({ where: { gateway: { macAddress: gatewayMac, network:{code: networkCode} } } })
+        return await this.repo.find({ where: { gateway: { macAddress: gatewayMac, network:{code: networkCode}}} })
     }
 
     async createSensor(name:string, 

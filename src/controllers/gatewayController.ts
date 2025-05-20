@@ -1,29 +1,40 @@
 import {Gateway as GatewayDTO} from "@models/dto/Gateway";
 import {GatewayRepository} from "@repositories/GatewayRepository";
 import {mapGatewayDAOToDTO} from "@services/mapperService";
+import {checkNetworkExistence} from "@services/validationService";
 
-export async function getAllGateways(): Promise<GatewayDTO[]> {
+export async function getAllGateways(networkCode: string): Promise<GatewayDTO[]> {
+    
+    await checkNetworkExistence(networkCode);
     const gatewayRepo = new GatewayRepository();
-    return(await gatewayRepo.getAllGateways()).map(mapGatewayDAOToDTO);
+    return(await gatewayRepo.getAllGateways(networkCode)).map(mapGatewayDAOToDTO);
 }
 
-export async function createGateway(gatewayDto: GatewayDTO): Promise<void> {
+export async function createGateway(networkCode: string, gatewayDto: GatewayDTO): Promise<void> {
+    
+    await checkNetworkExistence(networkCode);
     const gatewayRepo = new GatewayRepository();
-    await gatewayRepo.createGateway(gatewayDto.macAddress, gatewayDto.name, gatewayDto.description);
+    await gatewayRepo.createGateway(networkCode, gatewayDto.macAddress, gatewayDto.name, gatewayDto.description);
 }
 
-export async function getGatewayByMacAddress(macAddress: string): Promise<GatewayDTO> {
+export async function getGatewayByMacAddress(networkCode: string, macAddress: string): Promise<GatewayDTO> {
+    
+    await checkNetworkExistence(networkCode);
     const gatewayRepository = new GatewayRepository();
-    return mapGatewayDAOToDTO(await gatewayRepository.getGatewayByMacAddress(macAddress));
+    return mapGatewayDAOToDTO(await gatewayRepository.getGatewayByMacAddress(networkCode, macAddress));
 }
 
-export async function updateGateway(macAddressParams,gatewayDto: GatewayDTO): Promise<void> {
+export async function updateGateway(networkCode: string,macAddressParams: string,gatewayDto: GatewayDTO): Promise<void> {
+    
+    await checkNetworkExistence(networkCode);
     const gatewayRepo = new GatewayRepository();
-    await gatewayRepo.updateGateway(macAddressParams,gatewayDto.macAddress, gatewayDto.name, gatewayDto.description);
+    await gatewayRepo.updateGateway(networkCode,macAddressParams,gatewayDto.macAddress, gatewayDto.name, gatewayDto.description);
 }
 
-export async function deleteGateway(macAddress: string): Promise<void> {
+export async function deleteGateway(networkCode: string,macAddress: string): Promise<void> {
+    
+    await checkNetworkExistence(networkCode);
     const gatewayRepo = new GatewayRepository();
-    await gatewayRepo.deleteGateway(macAddress);
+    await gatewayRepo.deleteGateway(networkCode, macAddress);
 }
 

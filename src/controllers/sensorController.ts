@@ -5,20 +5,20 @@ import {checkGatewayExistence, checkNetworkExistence} from "@services/validation
 
 export async function getAllSensors(networkCode: string, gatewayMac: string): Promise<SensorDTO[]> {
   
-  await checkGatewayExistence(gatewayMac);
+  await checkGatewayExistence(networkCode, gatewayMac);
   await checkNetworkExistence(networkCode);
   const sensorRepo = new SensorRepository();
   return (await sensorRepo.getAllSensors(networkCode, gatewayMac)).map(mapSensorDAOToDTO);
 }
 
 export async function getSensor(macAddress: string, gatewayMac: string, networkCode: string): Promise<SensorDTO> {
-  await checkGatewayExistence(gatewayMac);
+  await checkGatewayExistence(networkCode, gatewayMac);
   await checkNetworkExistence(networkCode);
   const sensorRepo = new SensorRepository();
   return mapSensorDAOToDTO(await sensorRepo.getSensorByMacAddress(macAddress,gatewayMac));
 }
 export async function createSensor(sensorDto: SensorDTO, gatewayMac: string, networkCode: string): Promise<void> {
-  await checkGatewayExistence(gatewayMac);
+  await checkGatewayExistence(networkCode, gatewayMac);
   await checkNetworkExistence(networkCode);  
   const sensorRepo = new SensorRepository();
   await sensorRepo.createSensor(
@@ -31,7 +31,7 @@ export async function createSensor(sensorDto: SensorDTO, gatewayMac: string, net
   );
 }
 export async function updateSensor(macAddress: string, sensorDto:SensorDTO, gatewayMac: string, networkCode: string): Promise<void> {
-  await checkGatewayExistence(gatewayMac);
+  await checkGatewayExistence(networkCode, gatewayMac);
   await checkNetworkExistence(networkCode);
   const sensorRepo = new SensorRepository();
   await sensorRepo.updateSensor(
@@ -45,7 +45,7 @@ export async function updateSensor(macAddress: string, sensorDto:SensorDTO, gate
   );
 }
 export async function deleteSensor(macAddress: string, gatewayMac: string, networkCode: string): Promise<void> {
-  await checkGatewayExistence(gatewayMac);
+  await checkGatewayExistence(networkCode, gatewayMac);
   await checkNetworkExistence(networkCode);
   const sensorRepo = new SensorRepository();
   await sensorRepo.deleteSensor(macAddress, gatewayMac);

@@ -8,9 +8,9 @@ export async function checkSensorExistence(sensorMacAddress: string, gatewayMac:
   await sensorRepo.getSensorByMacAddress(sensorMacAddress, gatewayMac);
 }
 
-export async function checkGatewayExistence(gatewayMacAddress: string): Promise<void> {
+export async function checkGatewayExistence(networkCode: string, gatewayMacAddress: string): Promise<void> {
   const gatewayRepo = new GatewayRepository();
-  await gatewayRepo.getGatewayByMacAddress(gatewayMacAddress);
+  await gatewayRepo.getGatewayByMacAddress(networkCode, gatewayMacAddress);
 }
 export async function checkNetworkExistence(networkCode: string): Promise<void> {
   const networkRepo = new NetworkRepository();
