@@ -11,16 +11,18 @@ export class SensorRepository {
     constructor() {
     this.repo = AppDataSource.getRepository(SensorDAO);
     }
+    // Retrieves all sensors associated with a specific gateway and network.
+    async getAllSensors(networkCode: string, gatewayMac: string): Promise<SensorDAO[]> {
 
-    async getAllSensors(): Promise<SensorDAO[]> {
-        return this.repo.find();
+        return await this.repo.find({ where: { gateway: { macAddress: gatewayMac, network:{code: networkCode} } } })
     }
 
     async createSensor(name:string, 
-      macAddress:string, 
-      description:string, 
-      variable:string, 
-      unit:string)
+        macAddress:string, 
+        description:string, 
+        variable:string, 
+        unit:string,
+        gatewayMac: string)
       : Promise<SensorDAO> {
         // Check if any required fields is missing
         throwBadRequestIfMissingFields(
@@ -42,15 +44,16 @@ export class SensorRepository {
             description: description,
             variable: variable,
             unit: unit,
+            gateway: { macAddress: gatewayMac } // Sets the gateway for the sensor
         });
         
     }
   
    // Retrieves a sensor by its MAC address. Throws an error if not found.
-async getSensorByMacAddress(macAddress: string): Promise<SensorDAO> {
+async getSensorByMacAddress(macAddress: string, gatewayMac: string): Promise<SensorDAO> {
     
     return findOrThrowNotFound(
-        await this.repo.find({ where: { macAddress } }), // Searches for sensors with the given MAC address
+        await this.repo.find({ where: { macAddress, gateway:{ macAddress: gatewayMac } } }), // Searches for sensors with the given MAC address
         () => true, // Always true: returns the first found result
         `Sensor with macAddress '${macAddress}' not found` // Error message if not found
     );
@@ -64,7 +67,8 @@ async updateSensor(
     name: string,
     description: string,
     variable: string,
-    unit: string
+    unit: string,
+    gatewayMac: string
 ): Promise<SensorDAO> {
     
     // Check if any required fields is missing
@@ -75,7 +79,7 @@ async updateSensor(
     );
 
     // Check if the sensor with the current MAC address exists
-    var existingSensor = await this.getSensorByMacAddress(macAddress); // Retrieve the existing sensor
+    var existingSensor = await this.getSensorByMacAddress(macAddress, gatewayMac); // Retrieve the existing sensor
     throwConflictIfFound(
         await this.repo.find({ where: { macAddress: newMacAddress } }), // Checks if a sensor with the new MAC address already exists
         () => true, // Always true: returns the first found result
@@ -107,14 +111,14 @@ async updateSensor(
         unit: unit,
     });
     // Retrieve and return the updated sensor using the new MAC address
-    existingSensor = await this.getSensorByMacAddress(newMacAddress);
+    existingSensor = await this.getSensorByMacAddress(newMacAddress, gatewayMac);
     return existingSensor;
 }
 
 // Deletes a sensor by its MAC address. Throws an error if not found.
-async deleteSensor(macAddress: string): Promise<void> {
+async deleteSensor(macAddress: string, gatewayMac: string): Promise<void> {
 
-    await this.repo.remove(await this.getSensorByMacAddress(macAddress));
+    await this.repo.remove(await this.getSensorByMacAddress(macAddress, gatewayMac));
 }
 
 }

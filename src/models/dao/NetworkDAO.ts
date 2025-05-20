@@ -1,4 +1,4 @@
-import { Entity, PrimaryColumn, Column, OneToMany } from "typeorm";
+import { Entity, PrimaryColumn, Column, OneToMany, JoinColumn } from "typeorm";
 import { GatewayDAO } from "./GatewayDAO";
 
 @Entity("networks")
@@ -14,5 +14,6 @@ export class NetworkDAO {
 
   // TODO: Add Gateways
   @OneToMany(() => GatewayDAO, (gateway) => gateway.network)
+  
   gateways: Array<GatewayDAO>;
 }
