@@ -1,4 +1,4 @@
-import { Entity, PrimaryColumn, Column, ManyToOne, OneToMany } from "typeorm";
+import { Entity, PrimaryColumn, Column, ManyToOne, OneToMany, JoinColumn } from "typeorm";
 import { GatewayDAO } from "./GatewayDAO";
 import { Measurement } from "./Measurement";
 
@@ -19,9 +19,12 @@ export class SensorDAO {
   @Column({ nullable: false })
   unit: string;
 
-  //TO DO Measurements
-  //TO DO Gateways
-  @ManyToOne(() => GatewayDAO, (gateway) => gateway.sensors)
+
+  @ManyToOne(() => GatewayDAO, (gateway) => gateway.sensors, {
+    onDelete: "CASCADE", 
+    onUpdate: "CASCADE" 
+  })
+  @JoinColumn({ name: "gatewayMacAddress" }) 
   gateway: GatewayDAO;
 
   @OneToMany(() => Measurement, (measurement) => measurement.sensor)

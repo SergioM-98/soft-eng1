@@ -1,6 +1,7 @@
-import {Entity, PrimaryColumn, Column, OneToMany, ManyToOne} from "typeorm";
+import {Entity, PrimaryColumn, Column, OneToMany, ManyToOne, JoinColumn} from "typeorm";
 import {SensorDAO} from "./SensorDAO";
 import {NetworkDAO} from "./NetworkDAO";
+import { join } from "path";
 
 @Entity("gateways")
 export class GatewayDAO {
@@ -17,5 +18,6 @@ export class GatewayDAO {
   sensors: Array<SensorDAO>;
 
   @ManyToOne(() => NetworkDAO, (network) => network.gateways)
+  @JoinColumn()
   network: NetworkDAO;
 }
