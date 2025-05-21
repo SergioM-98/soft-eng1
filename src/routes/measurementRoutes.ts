@@ -1,59 +1,147 @@
 import { CONFIG } from "@config";
 import AppError from "@models/errors/AppError";
 import { Router } from "express";
+import { authenticateUser } from "@middlewares/authMiddleware";
+import { UserType } from "@models/UserType";
+import {
+  storeMeasurements,
+  getMeasurementsBySensor,
+  getStatsBySensor,
+  getOutliersBySensor,
+  getMeasurementsByNetwork,
+  getStatsByNetwork,
+  getOutliersByNetwork
+} from "@controllers/measurementsController";
 
 const router = Router();
-
-// Store a measurement for a sensor (Admin & Operator)
-router.post(
-  CONFIG.ROUTES.V1_SENSORS + "/:sensorMac/measurements",
-  (req, res, next) => {
-    throw new AppError("Method not implemented", 500);
-  }
-);
 
 // Retrieve measurements for a specific sensor
 router.get(
   CONFIG.ROUTES.V1_SENSORS + "/:sensorMac/measurements",
-  (req, res, next) => {
-    throw new AppError("Method not implemented", 500);
+  authenticateUser(),
+  async (req, res, next) => {
+    try {
+      res.status(200).json(await getMeasurementsBySensor(
+        req.params.networkCode,
+        req.params.gatewayMac,
+        req.params.sensorMac,
+        req.query.startDate as string,
+        req.query.endDate as string
+      ));
+    } catch (error) {
+      next(error);
+    }
   }
 );
 
-// Retrieve statistics for a specific sensor
-router.get(CONFIG.ROUTES.V1_SENSORS + "/:sensorMac/stats", (req, res, next) => {
-  throw new AppError("Method not implemented", 500);
-});
+// Store measurements for a sensor (Admin & Operator)
+router.post(
+  CONFIG.ROUTES.V1_SENSORS + "/:sensorMac/measurements",
+  authenticateUser([UserType.Admin, UserType.Operator]),
+  async (req, res, next) => {
+    try {
+      await storeMeasurements(
+        req.params.networkCode,
+        req.params.gatewayMac,
+        req.params.sensorMac,
+        req.body
+      );
+      res.status(201).send();
+    } catch (error) {
+      next(error);
+    }
+  }
+);
 
-// Retrieve only outliers for a specific sensor
+// Get statistics for a sensor
+router.get(CONFIG.ROUTES.V1_SENSORS + "/:sensorMac/stats",
+  authenticateUser(),
+  async (req, res, next) => {
+    try {
+      res.status(200).json(await getStatsBySensor(
+        req.params.networkCode,
+        req.params.gatewayMac,
+        req.params.sensorMac,
+        req.query.startDate as string,
+        req.query.endDate as string
+      ));
+    } catch (error) {
+      next(error);
+    }
+  }
+);
+
+// Get outliers for a sensor
 router.get(
   CONFIG.ROUTES.V1_SENSORS + "/:sensorMac/outliers",
-  (req, res, next) => {
-    throw new AppError("Method not implemented", 500);
+  authenticateUser(),
+  async (req, res, next) => {
+    try {
+      const data = await getOutliersBySensor(
+        req.params.networkCode,
+        req.params.gatewayMac,
+        req.params.sensorMac,
+        req.query.startDate as string,
+        req.query.endDate as string
+      );
+      res.status(200).json(data);
+    } catch (error) {
+      next(error);
+    }
   }
 );
 
-// Retrieve measurements for a set of sensors of a specific network
+// Get all measurements for a network
 router.get(
   CONFIG.ROUTES.V1_NETWORKS + "/:networkCode/measurements",
-  (req, res, next) => {
-    throw new AppError("Method not implemented", 500);
+  authenticateUser(),
+  async (req, res, next) => {
+    try {
+      const data = await getMeasurementsByNetwork(
+        req.params.networkCode,
+        req.query.startDate as string,
+        req.query.endDate as string
+      );
+      res.status(200).json(data);
+    } catch (error) {
+      next(error);
+    }
   }
 );
 
-// Retrieve statistics for a set of sensors of a specific network
+// Get statistics for a network
 router.get(
   CONFIG.ROUTES.V1_NETWORKS + "/:networkCode/stats",
-  (req, res, next) => {
-    throw new AppError("Method not implemented", 500);
+  authenticateUser(),
+  async (req, res, next) => {
+    try {
+      const data = await getStatsByNetwork(
+        req.params.networkCode,
+        req.query.startDate as string,
+        req.query.endDate as string
+      );
+      res.status(200).json(data);
+    } catch (error) {
+      next(error);
+    }
   }
 );
 
-// Retrieve only outliers for a set of sensors of a specific network
+// Get outliers for a network
 router.get(
   CONFIG.ROUTES.V1_NETWORKS + "/:networkCode/outliers",
-  (req, res, next) => {
-    throw new AppError("Method not implemented", 500);
+  authenticateUser(),
+  async (req, res, next) => {
+    try {
+      const data = await getOutliersByNetwork(
+        req.params.networkCode,
+        req.query.startDate as string,
+        req.query.endDate as string
+      );
+      res.status(200).json(data);
+    } catch (error) {
+      next(error);
+    }
   }
 );
 

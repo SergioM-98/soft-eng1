@@ -8,6 +8,11 @@ import { ErrorDTO } from "@models/dto/ErrorDTO";
 import { UserType } from "@models/UserType";
 import { Sensor as SensorDTO } from "@models/dto/Sensor";
 import { SensorDAO } from "@models/dao/SensorDAO";
+import { Measurement as MeasurementDTO } from "@dto/Measurement";
+import { Measurements as MeasurementsDTO } from "@dto/Measurements";
+import { MeasurementDAO as MeasurementDAO } from "@models/dao/MeasurementDAO"; // MeasurementDAO
+import {Stats as StatsDTO} from "@models/dto/Stats";
+import { isOutlier } from "@utils";
 import { GatewayDAO } from "@models/dao/GatewayDAO";
 
 export function createErrorDTO(
@@ -108,7 +113,60 @@ export function mapSensorDAOToDTO(sensorDAO: SensorDTO): SensorDTO {
 
 
 export function mapGatewayDAOToDTO(gatewayDAO: any): any {
-  return createGatewayDTO(gatewayDAO.macAddress, gatewayDAO.name, gatewayDAO.description, gatewayDAO.sensors);
+  return createGatewayDTO(gatewayDAO.macAddress, gatewayDAO.name, gatewayDAO.description);
+}
+
+
+
+//Measurement DTO
+export function createMeasurementDTO(
+  createdAt: string,
+  value: number,
+  isOutlier: boolean
+): MeasurementDTO {
+  return removeNullAttributes({
+    createdAt,
+    value,
+    isOutlier
+  }) as unknown as MeasurementDTO;
+}
+export function mapMeasurementDAOToDTO(measurementDAO: MeasurementDAO, stats : any): MeasurementDTO {
+  return createMeasurementDTO(
+    (measurementDAO.createdAt as any) instanceof Date
+      ? ((measurementDAO.createdAt as unknown) as Date).toISOString()
+      : String(measurementDAO.createdAt),
+    measurementDAO.value,
+    isOutlier(measurementDAO, stats)
+  );
+}
+
+//Measurements DTO
+export function createMeasurementsDTO(
+  sensorMac: string,
+  stats: StatsDTO,
+  measurements: MeasurementDAO[]
+): MeasurementsDTO {
+  return removeNullAttributes({
+    sensorMac,
+    stats: {
+      startDate: stats.startDate,
+      endDate: stats.endDate,
+      mean: stats.mean,
+      variance: stats.variance,
+      upperThreshold: stats.upperThreshold,
+      lowerThreshold: stats.lowerThreshold
+    },
+    measurements: measurements.map((measurement) => mapMeasurementDAOToDTO(measurement, stats))
+  }) as MeasurementsDTO;
+}
+
+// Update the parameter type to any or a suitable interface/type that includes the required properties
+export function mapMeasurementsDAOToDTO(measurements: any): MeasurementsDTO {
+  return createMeasurementsDTO(
+    measurements.sensorMac,
+    measurements.stats,
+    measurements.measurements
+  );
 }
 
 function removeNullAttributes<T>(dto: T): Partial<T> {
