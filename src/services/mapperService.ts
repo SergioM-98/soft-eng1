@@ -13,7 +13,7 @@ import { Measurements as MeasurementsDTO } from "@dto/Measurements";
 import { MeasurementDAO as MeasurementDAO } from "@models/dao/MeasurementDAO"; // MeasurementDAO
 import {Stats as StatsDTO} from "@models/dto/Stats";
 import { isOutlier } from "@utils";
-
+import { GatewayDAO } from "@models/dao/GatewayDAO";
 
 export function createErrorDTO(
   code: number,
@@ -92,17 +92,19 @@ export function mapUserDAOToDTO(userDAO: UserDAO): UserDTO {
 export function createNetworkDTO(
   code: string,
   name: string,
-  description: string
+  description: string,
+  gateways?: GatewayDAO[]
 ): NetworkDTO {
   return removeNullAttributes({
     code,
     name,
-    description
+    description,
+    gateways: gateways ? gateways.map((gateway) => mapGatewayDAOToDTO(gateway)) : undefined
   }) as NetworkDTO;
 }
 
 export function mapNetworkDAOToDTO(networkDAO: NetworkDAO): NetworkDTO {
-  return createNetworkDTO(networkDAO.code, networkDAO.name, networkDAO.description);
+  return createNetworkDTO(networkDAO.code, networkDAO.name, networkDAO.description, networkDAO.gateways);
 }
 
 export function mapSensorDAOToDTO(sensorDAO: SensorDTO): SensorDTO {
