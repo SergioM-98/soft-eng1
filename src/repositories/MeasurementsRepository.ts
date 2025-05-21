@@ -83,8 +83,7 @@ async getMeasurementsByNetwork(
     );
     const measurementsobj = await this.repo.find({
         where: { sensor: { gateway: { network: { code: networkCode } } } },
-        relations: { sensor: { gateway: { network: true } }, singleMeasurements: true } },
-    );
+        relations: ["sensor", "sensor.gateway.network", "singleMeasurements"]});
     return  measurementsobj;
 }
 }

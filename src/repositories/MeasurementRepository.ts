@@ -40,6 +40,6 @@ export class MeasurementRepository {
     measurementsId: number
   )
   : Promise<MeasurementDAO[]> {
-    return this.repo.find({ where : {measurements:{measurementsId:measurementsId} }, relations: { measurements :{sensor: true} } });
+    return this.repo.find({ where : {measurements:{measurementsId:measurementsId} }, relations: ["measurements", "measurements.sensor"] });
   }
 }

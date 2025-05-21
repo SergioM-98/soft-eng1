@@ -113,7 +113,7 @@ export function mapSensorDAOToDTO(sensorDAO: SensorDTO): SensorDTO {
 
 
 export function mapGatewayDAOToDTO(gatewayDAO: any): any {
-  return createGatewayDTO(gatewayDAO.macAddress, gatewayDAO.name, gatewayDAO.description);
+  return createGatewayDTO(gatewayDAO.macAddress, gatewayDAO.name, gatewayDAO.description, gatewayDAO.sensors);
 }
 
 
