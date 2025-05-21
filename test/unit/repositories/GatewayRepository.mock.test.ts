@@ -294,4 +294,33 @@ describe("GatewayRepository: mocked database", () => {
             repo.deleteGateway("networkCode", "00:11:22:33:44:55")
         ).rejects.toThrow(NotFoundError);
     });
+    it("get all gateways", async () => {
+        const existingGateway1 = new GatewayDAO();
+        existingGateway1.macAddress = "00:11:22:33:44:55";
+        existingGateway1.name = "Gateway 1";
+        existingGateway1.description = "Description 123";
+        existingGateway1.network = { code: "networkCode" } as any;
+
+        const existingGateway2 = new GatewayDAO();
+        existingGateway2.macAddress = "66:77:88:99:AA:BB";
+        existingGateway2.name = "Gateway 2";
+        existingGateway2.description = "Description 456";
+        existingGateway2.network = { code: "networkCode" } as any;
+
+        mockFind.mockResolvedValue([existingGateway1, existingGateway2]);
+
+        const result = await repo.getAllGateways("networkCode");
+
+        expect(result).toHaveLength(2);
+        expect(result[0]).toBe(existingGateway1);
+        expect(result[1]).toBe(existingGateway2);
+    });
+    it("get all gateways: no gateway", async () => {
+        mockFind.mockResolvedValue([]);
+
+        const result = await repo.getAllGateways("networkCode");
+
+        expect(result).toHaveLength(0);
+    });
+
   });
