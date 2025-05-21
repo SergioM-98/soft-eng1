@@ -16,6 +16,6 @@ export class MeasurementsDAO {
     sensor: SensorDAO;
   
     @OneToMany(() => MeasurementDAO, (measurement) => measurement.measurements)
-    measurement: MeasurementDAO[];
+    singleMeasurements: MeasurementDAO[];
 
   }

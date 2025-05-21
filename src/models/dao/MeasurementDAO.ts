@@ -13,7 +13,7 @@ export class MeasurementDAO {
   @Column("float")
   value: number;
 
-  @ManyToOne(() => MeasurementsDAO, (measurments) => measurments.measurement, {
+  @ManyToOne(() => MeasurementsDAO, (measurements) => measurements.singleMeasurements, {
     onDelete: "CASCADE",
     onUpdate: "CASCADE"
   })

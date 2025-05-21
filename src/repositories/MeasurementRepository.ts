@@ -2,7 +2,7 @@ import { MeasurementDAO } from "@models/dao/MeasurementDAO";
 import { AppDataSource } from "@database";
 import { Repository, Between } from "typeorm";
 import { throwBadRequestIfMissingFields } from "@utils";
-import { MeasurementsDAO } from "@models/dao/MeasurementsDAO";
+
 
 
 
@@ -16,8 +16,9 @@ export class MeasurementRepository {
 
   //Salvo in measurement, get/store - non le chiamo cosi ma sono cosi
   async saveMeasurements(
-    measurements: MeasurementDAO[]
-  ): Promise<void> {
+    measurements: MeasurementDAO[],
+    measurementsId: number
+  ): Promise<void[]> {
     measurements.forEach(entry => {
       throwBadRequestIfMissingFields(
         entry,
@@ -26,20 +27,19 @@ export class MeasurementRepository {
       );
     });
 
-    const toSave = measurements.map(entry => ({
+     return Promise.all (measurements.map(entry => {this.repo.save({
       measurementId: entry.measurementId,
       createdAt: entry.createdAt,
       value: entry.value,
-      
-    }));
-
-    await this.repo.save(toSave);
+      measurements: { measurementsId: measurementsId }
+    })}))
+ 
   }
   
-  async findMeasurementsByID(
+  async getMeasurementsByID(
     measurementsId: number
   )
   : Promise<MeasurementDAO[]> {
-    return this.repo.find({ where : {measurements:{measurementsId:measurementsId} } });
+    return this.repo.find({ where : {measurements:{measurementsId:measurementsId} }, relations: { measurements :{sensor: true} } });
   }
 }

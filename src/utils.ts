@@ -137,6 +137,16 @@ export function filterOutliers(
     (m) => m.value > stats.upperThreshold || m.value < stats.lowerThreshold
   );
 }
+/// Restituisce true se la misurazione è un outlier rispetto alle soglie.
+export function isOutlier(
+  measurement: MeasurementDAO,
+  stats: { upperThreshold: number; lowerThreshold: number }
+){
+  return (
+    measurement.value > stats.upperThreshold ||
+    measurement.value < stats.lowerThreshold
+  );
+}
 
 export function validateMeasurementsBody(body: any) {
   if (!Array.isArray(body) || body.length === 0) {

@@ -1,6 +1,8 @@
 import { MeasurementsRepository } from "@repositories/MeasurementsRepository";
-import { mapMeasurementDAOToDTO } from "@services/mapperService";
+import { mapMeasurementDAOToDTO, mapMeasurementsDAOToDTO } from "@services/mapperService";
 import { checkGatewayExistence, checkNetworkExistence, checkSensorExistence } from "@services/validationService";
+import { computeStats } from "@utils";
+
 
 const repo = () => new MeasurementsRepository();
 
@@ -14,7 +16,7 @@ export async function storeMeasurements(
   await checkNetworkExistence(networkCode);
   await checkGatewayExistence(networkCode, gatewayMac);
   await checkSensorExistence(sensorMac, gatewayMac);
-  await repo().saveMeasurements(networkCode, gatewayMac, sensorMac, body);
+  await repo().saveMeasurements(sensorMac, body);
 }
 
 // Ottieni misurazioni per sensore
@@ -27,11 +29,13 @@ export async function getMeasurementsBySensor(
 ): Promise<any> {
   await checkNetworkExistence(networkCode);
   await checkGatewayExistence(networkCode, gatewayMac);
-  await checkSensorExistence(sensorMac, gatewayMac);
-  return await repo().getMeasurementsBySensor(networkCode, gatewayMac, sensorMac, startDate, endDate);
+  const measurements = await repo().getMeasurementsBySensor(sensorMac, startDate, endDate);
+  const value = measurements.map((measurement) => measurement.value);
+  const stats = computeStats(value, startDate, endDate);
+ 
+  return mapMeasurementsDAOToDTO({sensorMac: sensorMac, stats, measurements});
 }
 
-// Statistiche per sensore
 export async function getStatsBySensor(
   networkCode: string,
   gatewayMac: string,
@@ -41,8 +45,10 @@ export async function getStatsBySensor(
 ): Promise<any> {
   await checkNetworkExistence(networkCode);
   await checkGatewayExistence(networkCode, gatewayMac);
-  await checkSensorExistence(sensorMac, gatewayMac);
-  return await repo().getStatsBySensor(networkCode, gatewayMac, sensorMac, startDate, endDate);
+  const measurements = await repo().getMeasurementsBySensor(sensorMac, startDate, endDate);
+  const stats = computeStats(measurements.map((measurement) => measurement.value), startDate, endDate);
+  
+  return mapMeasurementsDAOToDTO({sensorMac, stats, measurements}).stats;
 }
 
 // Outlier per sensore
@@ -55,45 +61,72 @@ export async function getOutliersBySensor(
 ): Promise<any> {
   await checkNetworkExistence(networkCode);
   await checkGatewayExistence(networkCode, gatewayMac);
-  await checkSensorExistence(sensorMac, gatewayMac);
-  return await repo().getOutliersBySensor(networkCode, gatewayMac, sensorMac, startDate, endDate);
-}
+  const measurements = await repo().getMeasurementsBySensor(sensorMac, startDate, endDate);
+  const value = measurements.map((measurement) => measurement.value);
+  const stats = computeStats(value, startDate, endDate);
+  const calculatedMeasurements = mapMeasurementsDAOToDTO({sensorMac, stats, measurements});
+  calculatedMeasurements.measurements = calculatedMeasurements.measurements.filter((measurement) => {
+    if (measurement.isOutlier) {
+      return measurement;
+    }
+  });
+  return calculatedMeasurements;
+
+  }
+  
+
 
 // Misurazioni per network
 export async function getMeasurementsByNetwork(
   networkCode: string,
-  sensorMacs?: string,
   startDate?: string,
   endDate?: string
 ): Promise<any[]> {
   await checkNetworkExistence(networkCode);
-  await checkSensorExistence(sensorMacs, networkCode);
-  await checkGatewayExistence(networkCode, sensorMacs);
-  return await repo().getMeasurementsByNetwork(networkCode, sensorMacs, startDate, endDate);
+  const measurements = await repo().getMeasurementsByNetwork(networkCode, startDate, endDate);
+
+
+  return await Promise.all(
+    measurements.map(async (measurement) => {
+      const sensorMac = measurement.sensor.macAddress;
+      const gatewayMac = measurement.sensor.gateway.macAddress;
+      return await getMeasurementsBySensor(networkCode, gatewayMac, sensorMac, startDate, endDate);
+    }));
 }
 
 // Statistiche per network
 export async function getStatsByNetwork(
   networkCode: string,
-  sensorMacs?: string,
   startDate?: string,
   endDate?: string
 ): Promise<any[]> {
   await checkNetworkExistence(networkCode);
-  await checkSensorExistence(sensorMacs, networkCode);
-  await checkGatewayExistence(networkCode, sensorMacs);
-  return await repo().getStatsByNetwork(networkCode, sensorMacs, startDate, endDate);
+  const measurements = await repo().getMeasurementsByNetwork(networkCode, startDate, endDate);
+
+
+  return await Promise.all(
+    measurements.map(async (measurement) => {
+      const sensorMac = measurement.sensor.macAddress;
+      const gatewayMac = measurement.sensor.gateway.macAddress;
+      const stats = await getStatsBySensor(networkCode, gatewayMac, sensorMac, startDate, endDate);
+      return { sensorMac:sensorMac , stats: stats };
+    }));
 }
 
 // Outlier per network
 export async function getOutliersByNetwork(
   networkCode: string,
-  sensorMacs?: string,
   startDate?: string,
   endDate?: string
 ): Promise<any[]> {
   await checkNetworkExistence(networkCode);
-  await checkSensorExistence(sensorMacs, networkCode);
-  await checkGatewayExistence(networkCode, sensorMacs);
-  return await repo().getOutliersByNetwork(networkCode, sensorMacs, startDate, endDate);
+  const measurements = await repo().getMeasurementsByNetwork(networkCode, startDate, endDate);
+
+
+  return await Promise.all(
+    measurements.map(async (measurement) => {
+      const sensorMac = measurement.sensor.macAddress;
+      const gatewayMac = measurement.sensor.gateway.macAddress;
+      return await getOutliersBySensor(networkCode, gatewayMac, sensorMac, startDate, endDate);
+    }));
 }

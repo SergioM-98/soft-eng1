@@ -11,24 +11,23 @@ import {
   getMeasurementsByNetwork,
   getStatsByNetwork,
   getOutliersByNetwork
-} from "@controllers/measurementController";
+} from "@controllers/measurementsController";
 
 const router = Router();
 
-// Get all measurements for a sensor (Any authenticated user)
+// Retrieve measurements for a specific sensor
 router.get(
-  "/:networkCode/:gatewayMac/:sensorMac/measurements",
+  CONFIG.ROUTES.V1_SENSORS + "/:sensorMac/measurements",
   authenticateUser(),
   async (req, res, next) => {
     try {
-      const data = await getMeasurementsBySensor(
+      res.status(200).json(await getMeasurementsBySensor(
         req.params.networkCode,
         req.params.gatewayMac,
         req.params.sensorMac,
         req.query.startDate as string,
         req.query.endDate as string
-      );
-      res.status(200).json(data);
+      ));
     } catch (error) {
       next(error);
     }
@@ -37,7 +36,7 @@ router.get(
 
 // Store measurements for a sensor (Admin & Operator)
 router.post(
-  "/:networkCode/:gatewayMac/:sensorMac/measurements",
+  CONFIG.ROUTES.V1_SENSORS + "/:sensorMac/measurements",
   authenticateUser([UserType.Admin, UserType.Operator]),
   async (req, res, next) => {
     try {
@@ -55,19 +54,17 @@ router.post(
 );
 
 // Get statistics for a sensor
-router.get(
-  "/:networkCode/:gatewayMac/:sensorMac/stats",
+router.get(CONFIG.ROUTES.V1_SENSORS + "/:sensorMac/stats",
   authenticateUser(),
   async (req, res, next) => {
     try {
-      const data = await getStatsBySensor(
+      res.status(200).json(await getStatsBySensor(
         req.params.networkCode,
         req.params.gatewayMac,
         req.params.sensorMac,
         req.query.startDate as string,
         req.query.endDate as string
-      );
-      res.status(200).json(data);
+      ));
     } catch (error) {
       next(error);
     }
@@ -76,7 +73,7 @@ router.get(
 
 // Get outliers for a sensor
 router.get(
-  "/:networkCode/:gatewayMac/:sensorMac/outliers",
+  CONFIG.ROUTES.V1_SENSORS + "/:sensorMac/outliers",
   authenticateUser(),
   async (req, res, next) => {
     try {
@@ -96,13 +93,12 @@ router.get(
 
 // Get all measurements for a network
 router.get(
-  "/:networkCode/measurements",
+  CONFIG.ROUTES.V1_NETWORKS + "/:networkCode/measurements",
   authenticateUser(),
   async (req, res, next) => {
     try {
       const data = await getMeasurementsByNetwork(
         req.params.networkCode,
-        req.query.sensorMacs as string,
         req.query.startDate as string,
         req.query.endDate as string
       );
@@ -115,13 +111,12 @@ router.get(
 
 // Get statistics for a network
 router.get(
-  "/:networkCode/stats",
+  CONFIG.ROUTES.V1_NETWORKS + "/:networkCode/stats",
   authenticateUser(),
   async (req, res, next) => {
     try {
       const data = await getStatsByNetwork(
         req.params.networkCode,
-        req.query.sensorMacs as string,
         req.query.startDate as string,
         req.query.endDate as string
       );
@@ -134,13 +129,12 @@ router.get(
 
 // Get outliers for a network
 router.get(
-  "/:networkCode/outliers",
+  CONFIG.ROUTES.V1_NETWORKS + "/:networkCode/outliers",
   authenticateUser(),
   async (req, res, next) => {
     try {
       const data = await getOutliersByNetwork(
         req.params.networkCode,
-        req.query.sensorMacs as string,
         req.query.startDate as string,
         req.query.endDate as string
       );
