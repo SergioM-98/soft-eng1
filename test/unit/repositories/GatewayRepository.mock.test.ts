@@ -3,7 +3,6 @@ import { GatewayDAO } from "@dao/GatewayDAO";
 import { ConflictError } from "@models/errors/ConflictError";
 import { NotFoundError } from "@models/errors/NotFoundError";
 import { BadRequest } from "@models/errors/BadRequestError";
-import { create } from "domain";
 
 const mockFind = jest.fn();
 const mockSave = jest.fn();
@@ -405,7 +404,7 @@ describe("GatewayRepository: mocked database", () => {
             repo.deleteGateway("networkCode", "00:11:22:33:44:55")
         ).rejects.toThrow(NotFoundError);
     });
-    
+
     it("delete gateway: macAddress undefined", async () => {
     mockFind.mockResolvedValue([]);
     await expect(

@@ -10,7 +10,6 @@
 - [Integration approach](#integration-approach)
 - [Tests](#tests)
   - [Gateway tests tables](#gateway-tests-tables)
-    - [Unit tests](#unit-tests)
 - [Coverage](#coverage)
   - [Coverage of FR](#coverage-of-fr)
   - [Coverage white box](#coverage-white-box)
@@ -33,9 +32,9 @@
 
     step1: unit GatewaysRepository,
     
-    step2: integration gatewayController + validationService + mapperService
+    step2: integration gatewayController + validationService + mapperService,
 
-    step3: API testing gatewayRoutes + gatewayController + GatewayRepository
+    step3: API testing gatewayRoutes + gatewayController + GatewayRepository,
 
 # Tests
 
@@ -43,52 +42,60 @@
 
 ## Gateway tests tables
 
-### Unit tests
-
-| Test case name                                   | Object(s) tested   | Test level | Technique used      |
-|--------------------------------------------------|--------------------|------------|---------------------|
-| get all gateways                                 | GatewayRepository  | Unit       | BB/eq partitioning  |
-| get all gateways: no gateway                     | GatewayRepository  | Unit       | BB/eq partitioning  |
-| get all gateways: networkCode undefined          | GatewayRepository  | Unit       | BB/boundary         |
-| get all gateways: networkCode empty              | GatewayRepository  | Unit       | BB/boundary         |
-| get all gateways: networkCode null               | GatewayRepository  | Unit       | BB/boundary         |
-| get gateway by mac address                       | GatewayRepository  | Unit       | BB/eq partitioning  |
-| get gateway by mac address: not found            | GatewayRepository  | Unit       | BB/eq partitioning  |
-| get gateway by mac address: not found (macAddress null)         | GatewayRepository  | Unit       | BB/boundary         |
-| get gateway by mac address: not found (macAddress empty)        | GatewayRepository  | Unit       | BB/boundary         |
-| get gateway by mac address: not found (networkCode undefined)   | GatewayRepository  | Unit       | BB/boundary         |
-| get gateway by mac address: not found (networkCode null)        | GatewayRepository  | Unit       | BB/boundary         |
-| get gateway by mac address: not found (networkCode empty)       | GatewayRepository  | Unit       | BB/boundary         |
-| get gateway by mac address: not found (macAddress undefined)    | GatewayRepository  | Unit       | BB/boundary         |
-| create gateway                                   | GatewayRepository  | Unit       | BB/eq partitioning  |
-| create gateway: conflict                         | GatewayRepository  | Unit       | BB/eq partitioning  |
-| create gateway: bad request if macAddress is undefined | GatewayRepository  | Unit       | BB/boundary         |
-| create gateway: bad request if macAddress is null      | GatewayRepository  | Unit       | BB/boundary         |
-| create gateway: bad request if name is undefined       | GatewayRepository  | Unit       | BB/boundary         |
-| create gateway: bad request if name is null            | GatewayRepository  | Unit       | BB/boundary         |
-| create gateway: bad request if description is undefined| GatewayRepository  | Unit       | BB/boundary         |
-| create gateway: bad request if description is null     | GatewayRepository  | Unit       | BB/boundary         |
-| create gateway: bad request if macAddress is empty     | GatewayRepository  | Unit       | BB/boundary         |
-| update gateway                                   | GatewayRepository  | Unit       | BB/eq partitioning  |
-| update gateway: conflict (duplicate macAddress)  | GatewayRepository  | Unit       | BB/eq partitioning  |
-| update gateway: macAddressBody empty             | GatewayRepository  | Unit       | BB/boundary         |
-| update gateway: name empty                       | GatewayRepository  | Unit       | BB/boundary         |
-| update gateway: description empty                | GatewayRepository  | Unit       | BB/boundary         |
-| update gateway: not found                        | GatewayRepository  | Unit       | BB/boundary         |
-| update gateway: macAddressBody undefined         | GatewayRepository  | Unit       | BB/boundary         |
-| update gateway: name undefined                   | GatewayRepository  | Unit       | BB/boundary         |
-| update gateway: description undefined            | GatewayRepository  | Unit       | BB/boundary         |
-| update gateway: macAddressBody null              | GatewayRepository  | Unit       | BB/boundary         |
-| update gateway: name null                        | GatewayRepository  | Unit       | BB/boundary         |
-| update gateway: description null                 | GatewayRepository  | Unit       | BB/boundary         |
-| delete gateway                                  | GatewayRepository  | Unit       | BB/eq partitioning  |
-| delete gateway: not found                       | GatewayRepository  | Unit       | BB/eq partitioning  |
-| delete gateway: macAddress undefined            | GatewayRepository  | Unit       | BB/boundary         |
-| delete gateway: macAddress null                 | GatewayRepository  | Unit       | BB/boundary         |
-| delete gateway: macAddress empty                | GatewayRepository  | Unit       | BB/boundary         |
-| delete gateway: networkCode undefined           | GatewayRepository  | Unit       | BB/boundary         |
-| delete gateway: networkCode null                | GatewayRepository  | Unit       | BB/boundary         |
-| delete gateway: networkCode empty               | GatewayRepository  | Unit       | BB/boundary         |
+| Test case name                                                        | Object(s) tested                                 | Test level   | Technique used        |
+|-----------------------------------------------------------------------|--------------------------------------------------|--------------|----------------------|
+| get all gateways                                                      | GatewayRepository                                | Unit         | BB/eq partitioning   |
+| get all gateways: no gateway                                          | GatewayRepository                                | Unit         | BB/eq partitioning   |
+| get all gateways: networkCode undefined                               | GatewayRepository                                | Unit         | BB/boundary          |
+| get all gateways: networkCode empty                                   | GatewayRepository                                | Unit         | BB/boundary          |
+| get all gateways: networkCode null                                    | GatewayRepository                                | Unit         | BB/boundary          |
+| get gateway by mac address                                            | GatewayRepository                                | Unit         | BB/eq partitioning   |
+| get gateway by mac address: not found                                 | GatewayRepository                                | Unit         | BB/eq partitioning   |
+| get gateway by mac address: not found (macAddress null)               | GatewayRepository                                | Unit         | BB/boundary          |
+| get gateway by mac address: not found (macAddress empty)              | GatewayRepository                                | Unit         | BB/boundary          |
+| get gateway by mac address: not found (networkCode undefined)         | GatewayRepository                                | Unit         | BB/boundary          |
+| get gateway by mac address: not found (networkCode null)              | GatewayRepository                                | Unit         | BB/boundary          |
+| get gateway by mac address: not found (networkCode empty)             | GatewayRepository                                | Unit         | BB/boundary          |
+| get gateway by mac address: not found (macAddress undefined)          | GatewayRepository                                | Unit         | BB/boundary          |
+| create gateway                                                        | GatewayRepository                                | Unit         | BB/eq partitioning   |
+| create gateway: conflict                                              | GatewayRepository                                | Unit         | BB/eq partitioning   |
+| create gateway: bad request if macAddress is undefined                | GatewayRepository                                | Unit         | BB/boundary          |
+| create gateway: bad request if macAddress is null                     | GatewayRepository                                | Unit         | BB/boundary          |
+| create gateway: bad request if name is undefined                      | GatewayRepository                                | Unit         | BB/boundary          |
+| create gateway: bad request if name is null                           | GatewayRepository                                | Unit         | BB/boundary          |
+| create gateway: bad request if description is undefined               | GatewayRepository                                | Unit         | BB/boundary          |
+| create gateway: bad request if description is null                    | GatewayRepository                                | Unit         | BB/boundary          |
+| create gateway: bad request if macAddress is empty                    | GatewayRepository                                | Unit         | BB/boundary          |
+| update gateway                                                        | GatewayRepository                                | Unit         | BB/eq partitioning   |
+| update gateway: conflict (duplicate macAddress)                       | GatewayRepository                                | Unit         | BB/eq partitioning   |
+| update gateway: macAddressBody empty                                  | GatewayRepository                                | Unit         | BB/boundary          |
+| update gateway: name empty                                            | GatewayRepository                                | Unit         | BB/boundary          |
+| update gateway: description empty                                     | GatewayRepository                                | Unit         | BB/boundary          |
+| update gateway: not found                                             | GatewayRepository                                | Unit         | BB/boundary          |
+| update gateway: macAddressBody undefined                              | GatewayRepository                                | Unit         | BB/boundary          |
+| update gateway: name undefined                                        | GatewayRepository                                | Unit         | BB/boundary          |
+| update gateway: description undefined                                 | GatewayRepository                                | Unit         | BB/boundary          |
+| update gateway: macAddressBody null                                   | GatewayRepository                                | Unit         | BB/boundary          |
+| update gateway: name null                                             | GatewayRepository                                | Unit         | BB/boundary          |
+| update gateway: description null                                      | GatewayRepository                                | Unit         | BB/boundary          |
+| delete gateway                                                        | GatewayRepository                                | Unit         | BB/eq partitioning   |
+| delete gateway: not found                                             | GatewayRepository                                | Unit         | BB/eq partitioning   |
+| delete gateway: macAddress undefined                                  | GatewayRepository                                | Unit         | BB/boundary          |
+| delete gateway: macAddress null                                       | GatewayRepository                                | Unit         | BB/boundary          |
+| delete gateway: macAddress empty                                      | GatewayRepository                                | Unit         | BB/boundary          |
+| delete gateway: networkCode undefined                                 | GatewayRepository                                | Unit         | BB/boundary          |
+| delete gateway: networkCode null                                      | GatewayRepository                                | Unit         | BB/boundary          |
+| delete gateway: networkCode empty                                     | GatewayRepository                                | Unit         | BB/boundary          |
+| get all Gateways integration: validationService, mapperService        | gatewayController, validationService, mapperService | Integration  | Bottom-Up         |
+| get all Gateways throws NotFoundError if Networks doesn't exist       | gatewayController, validationService             | Integration  | Bottom-Up            |
+| create Gateway integration: validationService                         | gatewayController, validationService             | Integration  | Bottom-Up            |
+| create Gateway throws not found error if Network doesn't exist        | gatewayController, validationService             | Integration  | Bottom-Up            |
+| get Gateway by MacAddress, integration: validationService, mapperService | gatewayController, validationService, mapperService | Integration  | Bottom-Up      |
+| getGatewayByMacAddress throws if checkNetworkExistence throws         | gatewayController, validationService             | Integration  | Bottom-Up            |
+| update Gateway calls checkNetworkExistence and repository with correct params | gatewayController, validationService             | Integration  | Bottom-Up    |
+| update Gateway throws if checkNetworkExistence throws                 | gatewayController, validationService             | Integration  | Bottom-Up            |
+| deleteGateway calls checkNetworkExistence and repository with correct params | gatewayController, validationService             | Integration  | Bottom-Up     |
+| deleteGateway throws if checkNetworkExistence throws                  | gatewayController, validationService             | Integration  | Bottom-Up            |
 
 
 # Coverage
