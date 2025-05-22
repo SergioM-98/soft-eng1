@@ -67,15 +67,45 @@ describe("GatewayRepository: mocked database", () => {
         ).rejects.toThrow(ConflictError);
     });
 
-    it("create gateway: bad request", async () => {
+    it("create gateway: bad request if macAddress is undefined", async () => {
         await expect(
-            repo.createGateway("networkCode", undefined, "another", "Description 1")
+            repo.createGateway("networkCode", undefined, "Gateway", "Descrizione")
         ).rejects.toThrow(BadRequest);
     });
 
-    it("create gateway: bad request", async () => {
+    it("create gateway: bad request if macAddress is null", async () => {
         await expect(
-            repo.createGateway("networkCode", "", "another", "description")
+            repo.createGateway("networkCode", null, "Gateway", "Descrizione")
+        ).rejects.toThrow(BadRequest);
+    });
+
+    it("create gateway: bad request if name is undefined", async () => {
+        await expect(
+            repo.createGateway("networkCode", "AA:BB:CC:DD:EE:FF", undefined, "Descrizione")
+        ).rejects.toThrow(BadRequest);
+    });
+
+    it("create gateway: bad request if name is null", async () => {
+        await expect(
+            repo.createGateway("networkCode", "AA:BB:CC:DD:EE:FF", null, "Descrizione")
+        ).rejects.toThrow(BadRequest);
+    });
+
+    it("create gateway: bad request if description is undefined", async () => {
+        await expect(
+            repo.createGateway("networkCode", "AA:BB:CC:DD:EE:FF", "Gateway", undefined)
+        ).rejects.toThrow(BadRequest);
+    });
+
+    it("create gateway: bad request if description is null", async () => {
+        await expect(
+            repo.createGateway("networkCode", "AA:BB:CC:DD:EE:FF", "Gateway", null)
+        ).rejects.toThrow(BadRequest);
+    });
+
+    it("create gateway: bad request if macAddress is empty", async () => {
+        await expect(
+            repo.createGateway("networkCode", "", "Gateway", "Descrizione")
         ).rejects.toThrow(BadRequest);
     });
 
@@ -102,14 +132,13 @@ describe("GatewayRepository: mocked database", () => {
 
     it("get gateway by mac address: not found", async () => {
         mockFind.mockResolvedValue([]);
-
         await expect(
             repo.getGatewayByMacAddress("networkCode", "00:11:22:33:44:55")
         ).rejects.toThrow(NotFoundError);
     });
 
     it("get gateway by mac address: not found (macAddress null)", async () => {
-        mockFind.mockResolvedValue([]);
+        mockFind.mockResolvedValue([]);       
         await expect(
             repo.getGatewayByMacAddress("networkCode", null)
         ).rejects.toThrow(NotFoundError);
@@ -121,6 +150,33 @@ describe("GatewayRepository: mocked database", () => {
             repo.getGatewayByMacAddress("networkCode", "")
         ).rejects.toThrow(NotFoundError);
     });
+    it("get gateway by mac address: not found (networkCode undefined)", async () => {
+    mockFind.mockResolvedValue([]);
+    await expect(
+        repo.getGatewayByMacAddress(undefined, "00:11:22:33:44:55")
+    ).rejects.toThrow(NotFoundError);
+});
+
+    it("get gateway by mac address: not found (networkCode null)", async () => {
+        mockFind.mockResolvedValue([]);
+        await expect(
+            repo.getGatewayByMacAddress(null, "00:11:22:33:44:55")
+        ).rejects.toThrow(NotFoundError);
+    });
+
+    it("get gateway by mac address: not found (networkCode empty)", async () => {
+        mockFind.mockResolvedValue([]);
+        await expect(
+            repo.getGatewayByMacAddress("", "00:11:22:33:44:55")
+        ).rejects.toThrow(NotFoundError);
+    });
+
+    it("get gateway by mac address: not found (macAddress undefined)", async () => {
+        mockFind.mockResolvedValue([]);
+        await expect(
+            repo.getGatewayByMacAddress("networkCode", undefined)
+        ).rejects.toThrow(NotFoundError);
+    });
 
     it("update gateway", async () => {
         const existingGateway = new GatewayDAO();
@@ -129,8 +185,16 @@ describe("GatewayRepository: mocked database", () => {
         existingGateway.description = "Description 123";
         existingGateway.network = { code: "networkCode" } as any;
 
-        mockFind.mockResolvedValue([existingGateway]);
-        mockUpdate.mockResolvedValue({} as any);
+        const updatedGateway = new GatewayDAO();
+        updatedGateway.macAddress = "66:77:88:99:AA:BB";
+        updatedGateway.name = "Updated Gateway";
+        updatedGateway.description = "Updated Description";
+        updatedGateway.network = { code: "networkCode" } as any;
+
+        mockFind.mockReturnValueOnce([existingGateway]);
+        mockFind.mockReturnValueOnce([]);
+        mockUpdate.mockReturnValueOnce([updatedGateway]);
+        
 
         // Chiamata al metodo da testare
         await repo.updateGateway(
@@ -158,8 +222,15 @@ describe("GatewayRepository: mocked database", () => {
         existingGateway.description = "Description 123";
         existingGateway.network = { code: "networkCode" } as any;
 
-        mockFind.mockResolvedValue([existingGateway]);
-        mockUpdate.mockResolvedValue({} as any);
+        const updatedGateway = new GatewayDAO();
+        updatedGateway.macAddress = "00:11:22:33:44:55";
+        updatedGateway.name = "Updated Gateway";
+        updatedGateway.description = "Description 123";
+        updatedGateway.network = { code: "networkCode" } as any;
+
+        mockFind.mockReturnValueOnce([existingGateway]);
+        mockFind.mockReturnValueOnce([]);
+        mockUpdate.mockReturnValueOnce([updatedGateway]);
 
         await repo.updateGateway(
             "networkCode",
@@ -185,8 +256,15 @@ describe("GatewayRepository: mocked database", () => {
         existingGateway.description = "Description 123";
         existingGateway.network = { code: "networkCode" } as any;
 
-        mockFind.mockResolvedValue([existingGateway]);
-        mockUpdate.mockResolvedValue({} as any);
+        const updatedGateway = new GatewayDAO();
+        updatedGateway.macAddress = "66:77:88:99:AA:BB";
+        updatedGateway.name = "Gateway 1"; // nome originale
+        updatedGateway.description = "Updated Description";
+        updatedGateway.network = { code: "networkCode" } as any;
+
+        mockFind.mockReturnValueOnce([existingGateway]);
+        mockFind.mockReturnValueOnce([]);
+        mockUpdate.mockReturnValueOnce([updatedGateway]);
 
         await repo.updateGateway(
             "networkCode",
@@ -212,8 +290,16 @@ describe("GatewayRepository: mocked database", () => {
         existingGateway.description = "Description 123";
         existingGateway.network = { code: "networkCode" } as any;
 
-        mockFind.mockResolvedValue([existingGateway]);
-        mockUpdate.mockResolvedValue({} as any);
+        const updatedGateway = new GatewayDAO();
+        updatedGateway.macAddress = "66:77:88:99:AA:BB";
+        updatedGateway.name = "Updated Gateway";
+        updatedGateway.description = "Description 123"; // descrizione originale
+        updatedGateway.network = { code: "networkCode" } as any;
+
+        mockFind.mockReturnValueOnce([existingGateway]);
+        mockFind.mockReturnValueOnce([]);
+        mockUpdate.mockReturnValueOnce([updatedGateway]);
+
 
         await repo.updateGateway(
             "networkCode",
@@ -240,21 +326,39 @@ describe("GatewayRepository: mocked database", () => {
         ).rejects.toThrow(NotFoundError);
     });
 
-    it("update gateway: bad request", async () => {
+    it("update gateway: macAddressBody undefined", async () => {
         await expect(
-            repo.updateGateway("networkCode", "00:11:22:33:44:55", undefined, "another", "description")
+            repo.updateGateway("networkCode", "00:11:22:33:44:55", undefined, "name", "description")
         ).rejects.toThrow(BadRequest);
     });
 
-    it("update gateway: bad request (name undefined)", async () => {
-    await expect(
-        repo.updateGateway("networkCode", "00:11:22:33:44:55", "another", undefined, "description")
-    ).rejects.toThrow(BadRequest);
-  });
+    it("update gateway: name undefined", async () => {
+        await expect(
+            repo.updateGateway("networkCode", "00:11:22:33:44:55", "another", undefined, "description")
+        ).rejects.toThrow(BadRequest);
+    });
 
-    it("update gateway: bad request (description undefined)", async () => {
+    it("update gateway: description undefined", async () => {
         await expect(
             repo.updateGateway("networkCode", "00:11:22:33:44:55", "another", "name", undefined)
+        ).rejects.toThrow(BadRequest);
+    });
+
+    it("update gateway: macAddressBody null", async () => {
+        await expect(
+            repo.updateGateway("networkCode", "00:11:22:33:44:55", null, "name", "description")
+        ).rejects.toThrow(BadRequest);
+    });
+
+    it("update gateway: name null", async () => {
+        await expect(
+            repo.updateGateway("networkCode", "00:11:22:33:44:55", "another", null, "description")
+        ).rejects.toThrow(BadRequest);
+    });
+
+    it("update gateway: description null", async () => {
+        await expect(
+            repo.updateGateway("networkCode", "00:11:22:33:44:55", "another", "name", null)
         ).rejects.toThrow(BadRequest);
     });
 
@@ -265,7 +369,14 @@ describe("GatewayRepository: mocked database", () => {
         existingGateway.description = "Description 123";
         existingGateway.network = { code: "networkCode" } as any;
 
-        mockFind.mockResolvedValue([existingGateway]);
+        const conflictingGateway = new GatewayDAO();
+        conflictingGateway.macAddress = "66:77:88:99:AA:BB";
+        conflictingGateway.name = "Gateway 2";
+        conflictingGateway.description = "Description 456";
+        conflictingGateway.network = { code: "networkCode" } as any;
+
+        mockFind.mockReturnValueOnce([existingGateway]);
+        mockFind.mockReturnValueOnce([conflictingGateway]);
 
         await expect(
             repo.updateGateway("networkCode", "00:11:22:33:44:55", "00:11:22:33:44:55", "name", "description")
@@ -294,6 +405,49 @@ describe("GatewayRepository: mocked database", () => {
             repo.deleteGateway("networkCode", "00:11:22:33:44:55")
         ).rejects.toThrow(NotFoundError);
     });
+    
+    it("delete gateway: macAddress undefined", async () => {
+    mockFind.mockResolvedValue([]);
+    await expect(
+        repo.deleteGateway("networkCode", undefined)
+    ).rejects.toThrow(NotFoundError);
+    });
+
+    it("delete gateway: macAddress null", async () => {
+        mockFind.mockResolvedValue([]);
+        await expect(
+            repo.deleteGateway("networkCode", null)
+        ).rejects.toThrow(NotFoundError);
+    });
+
+    it("delete gateway: macAddress empty", async () => {
+        mockFind.mockResolvedValue([]);
+        await expect(
+            repo.deleteGateway("networkCode", "")
+        ).rejects.toThrow(NotFoundError);
+    });
+
+    it("delete gateway: networkCode undefined", async () => {
+        mockFind.mockResolvedValue([]);
+        await expect(
+            repo.deleteGateway(undefined, "00:11:22:33:44:55")
+        ).rejects.toThrow(NotFoundError);
+    });
+
+    it("delete gateway: networkCode null", async () => {
+        mockFind.mockResolvedValue([]);
+        await expect(
+            repo.deleteGateway(null, "00:11:22:33:44:55")
+        ).rejects.toThrow(NotFoundError);
+    });
+
+    it("delete gateway: networkCode empty", async () => {
+        mockFind.mockResolvedValue([]);
+        await expect(
+            repo.deleteGateway("", "00:11:22:33:44:55")
+        ).rejects.toThrow(NotFoundError);
+    });
+
     it("get all gateways", async () => {
         const existingGateway1 = new GatewayDAO();
         existingGateway1.macAddress = "00:11:22:33:44:55";
@@ -322,5 +476,21 @@ describe("GatewayRepository: mocked database", () => {
 
         expect(result).toHaveLength(0);
     });
+    it("get all gateways: netowrkCode undefined", async () => {
+        const result = await repo.getAllGateways(undefined);
+        expect(result).toHaveLength(0);
+    });
+    it("get all gateways: networkCode empty", async () => {
+        const result = await repo.getAllGateways("");
+        expect(result).toHaveLength(0);
+
+    });
+    it("get all gateways: networkCode null", async () => {
+        const result = await repo.getAllGateways(null);
+        expect(result).toHaveLength(0);
+    });
+    
+    
+
 
   });

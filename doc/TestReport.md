@@ -9,6 +9,8 @@
 - [Dependency graph](#dependency-graph)
 - [Integration approach](#integration-approach)
 - [Tests](#tests)
+  - [Gateway tests tables](#gateway-tests-tables)
+    - [Unit tests](#unit-tests)
 - [Coverage](#coverage)
   - [Coverage of FR](#coverage-of-fr)
   - [Coverage white box](#coverage-white-box)
@@ -27,13 +29,67 @@
 
     <One step will  correspond to API testing, or testing unit route.js>
 
+    Bottom up integration sequence for Gateways:
+
+    step1: unit GatewaysRepository,
+    
+    step2: integration gatewayController + validationService + mapperService
+
+    step3: API testing gatewayRoutes + gatewayController + GatewayRepository
+
 # Tests
 
 <in the table below list the test cases defined For each test report the object tested, the test level (API, integration, unit) and the technique used to define the test case (BB/ eq partitioning, BB/ boundary, WB/ statement coverage, etc)> <split the table if needed>
 
-| Test case name | Object(s) tested | Test level | Technique used |
-| :------------: | :--------------: | :--------: | :------------: |
-|                |                  |            |                |
+## Gateway tests tables
+
+### Unit tests
+
+| Test case name                                   | Object(s) tested   | Test level | Technique used      |
+|--------------------------------------------------|--------------------|------------|---------------------|
+| get all gateways                                 | GatewayRepository  | Unit       | BB/eq partitioning  |
+| get all gateways: no gateway                     | GatewayRepository  | Unit       | BB/eq partitioning  |
+| get all gateways: networkCode undefined          | GatewayRepository  | Unit       | BB/boundary         |
+| get all gateways: networkCode empty              | GatewayRepository  | Unit       | BB/boundary         |
+| get all gateways: networkCode null               | GatewayRepository  | Unit       | BB/boundary         |
+| get gateway by mac address                       | GatewayRepository  | Unit       | BB/eq partitioning  |
+| get gateway by mac address: not found            | GatewayRepository  | Unit       | BB/eq partitioning  |
+| get gateway by mac address: not found (macAddress null)         | GatewayRepository  | Unit       | BB/boundary         |
+| get gateway by mac address: not found (macAddress empty)        | GatewayRepository  | Unit       | BB/boundary         |
+| get gateway by mac address: not found (networkCode undefined)   | GatewayRepository  | Unit       | BB/boundary         |
+| get gateway by mac address: not found (networkCode null)        | GatewayRepository  | Unit       | BB/boundary         |
+| get gateway by mac address: not found (networkCode empty)       | GatewayRepository  | Unit       | BB/boundary         |
+| get gateway by mac address: not found (macAddress undefined)    | GatewayRepository  | Unit       | BB/boundary         |
+| create gateway                                   | GatewayRepository  | Unit       | BB/eq partitioning  |
+| create gateway: conflict                         | GatewayRepository  | Unit       | BB/eq partitioning  |
+| create gateway: bad request if macAddress is undefined | GatewayRepository  | Unit       | BB/boundary         |
+| create gateway: bad request if macAddress is null      | GatewayRepository  | Unit       | BB/boundary         |
+| create gateway: bad request if name is undefined       | GatewayRepository  | Unit       | BB/boundary         |
+| create gateway: bad request if name is null            | GatewayRepository  | Unit       | BB/boundary         |
+| create gateway: bad request if description is undefined| GatewayRepository  | Unit       | BB/boundary         |
+| create gateway: bad request if description is null     | GatewayRepository  | Unit       | BB/boundary         |
+| create gateway: bad request if macAddress is empty     | GatewayRepository  | Unit       | BB/boundary         |
+| update gateway                                   | GatewayRepository  | Unit       | BB/eq partitioning  |
+| update gateway: conflict (duplicate macAddress)  | GatewayRepository  | Unit       | BB/eq partitioning  |
+| update gateway: macAddressBody empty             | GatewayRepository  | Unit       | BB/boundary         |
+| update gateway: name empty                       | GatewayRepository  | Unit       | BB/boundary         |
+| update gateway: description empty                | GatewayRepository  | Unit       | BB/boundary         |
+| update gateway: not found                        | GatewayRepository  | Unit       | BB/boundary         |
+| update gateway: macAddressBody undefined         | GatewayRepository  | Unit       | BB/boundary         |
+| update gateway: name undefined                   | GatewayRepository  | Unit       | BB/boundary         |
+| update gateway: description undefined            | GatewayRepository  | Unit       | BB/boundary         |
+| update gateway: macAddressBody null              | GatewayRepository  | Unit       | BB/boundary         |
+| update gateway: name null                        | GatewayRepository  | Unit       | BB/boundary         |
+| update gateway: description null                 | GatewayRepository  | Unit       | BB/boundary         |
+| delete gateway                                  | GatewayRepository  | Unit       | BB/eq partitioning  |
+| delete gateway: not found                       | GatewayRepository  | Unit       | BB/eq partitioning  |
+| delete gateway: macAddress undefined            | GatewayRepository  | Unit       | BB/boundary         |
+| delete gateway: macAddress null                 | GatewayRepository  | Unit       | BB/boundary         |
+| delete gateway: macAddress empty                | GatewayRepository  | Unit       | BB/boundary         |
+| delete gateway: networkCode undefined           | GatewayRepository  | Unit       | BB/boundary         |
+| delete gateway: networkCode null                | GatewayRepository  | Unit       | BB/boundary         |
+| delete gateway: networkCode empty               | GatewayRepository  | Unit       | BB/boundary         |
+
 
 # Coverage
 
