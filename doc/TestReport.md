@@ -87,16 +87,36 @@
 | delete gateway: networkCode null                                      | GatewayRepository                                | Unit         | BB/boundary          |
 | delete gateway: networkCode empty                                     | GatewayRepository                                | Unit         | BB/boundary          |
 | get all Gateways integration: validationService, mapperService        | gatewayController, validationService, mapperService | Integration  | Bottom-Up         |
-| get all Gateways throws NotFoundError if Networks doesn't exist       | gatewayController, validationService             | Integration  | Bottom-Up            |
-| create Gateway integration: validationService                         | gatewayController, validationService             | Integration  | Bottom-Up            |
-| create Gateway throws not found error if Network doesn't exist        | gatewayController, validationService             | Integration  | Bottom-Up            |
+| get all Gateways throws NotFoundError if Networks doesn't exist       | gatewayController, validationService                | Integration  | Bottom-Up         |
+| create Gateway integration: validationService                         | gatewayController, validationService                | Integration  | Bottom-Up         |
+| create Gateway throws not found error if Network doesn't exist        | gatewayController, validationService                | Integration  | Bottom-Up         |
 | get Gateway by MacAddress, integration: validationService, mapperService | gatewayController, validationService, mapperService | Integration  | Bottom-Up      |
-| getGatewayByMacAddress throws if checkNetworkExistence throws         | gatewayController, validationService             | Integration  | Bottom-Up            |
-| update Gateway calls checkNetworkExistence and repository with correct params | gatewayController, validationService             | Integration  | Bottom-Up    |
-| update Gateway throws if checkNetworkExistence throws                 | gatewayController, validationService             | Integration  | Bottom-Up            |
-| deleteGateway calls checkNetworkExistence and repository with correct params | gatewayController, validationService             | Integration  | Bottom-Up     |
-| deleteGateway throws if checkNetworkExistence throws                  | gatewayController, validationService             | Integration  | Bottom-Up            |
-
+| getGatewayByMacAddress throws if checkNetworkExistence throws         | gatewayController, validationService                | Integration  | Bottom-Up         |
+| update Gateway calls checkNetworkExistence and repository with correct params | gatewayController, validationService                | Integration  | Bottom-Up |
+| update Gateway throws if checkNetworkExistence throws                 | gatewayController, validationService                | Integration  | Bottom-Up         |
+| deleteGateway calls checkNetworkExistence and repository with correct params | gatewayController, validationService                | Integration  | Bottom-Up  |
+| deleteGateway throws if checkNetworkExistence throws                  | gatewayController, validationService                | Integration  | Bottom-Up         |
+| get all gateways of a network                              | GatewayRepository, gatewayController, gatewayRoutes | System       | BB/ e2e F Requirement coverage |
+| get all gateways, 404 error, network not found             | GatewayRepository, gatewayController, gatewayRoutes | System       | BB/ e2e F Requirement coverage |
+| create a gateway                                           | GatewayRepository, gatewayController, gatewayRoutes | System       | BB/ e2e F Requirement coverage |
+| create a gateway, 400 error, invalid Input Body            | GatewayRepository, gatewayController, gatewayRoutes | System       | BB/ e2e F Requirement coverage |
+| create a gateway, 403 error, Viewer not authorized         | GatewayRepository, gatewayController, gatewayRoutes | System       | BB/ e2e F Requirement coverage |
+| create a gateway, 404 error, network not found             | GatewayRepository, gatewayController, gatewayRoutes | System       | BB/ e2e F Requirement coverage |
+| create a gateway, 409 error, gateway already exists        | GatewayRepository, gatewayController, gatewayRoutes | System       | BB/ e2e F Requirement coverage |
+| get a gateway by MAC address                                         | GatewayRepository, gatewayController, gatewayRoutes | System       | BB/ e2e F Requirement coverage |
+| get a gateway by MAC address, created by test                        | GatewayRepository, gatewayController, gatewayRoutes | System       | BB/ e2e F Requirement coverage |
+| get a gateway by MAC address, 404 error, network not found           | GatewayRepository, gatewayController, gatewayRoutes | System       | BB/ e2e F Requirement coverage |
+| get a gateway by MAC address, 404 error, gateway not found           | GatewayRepository, gatewayController, gatewayRoutes | System       | BB/ e2e F Requirement coverage |
+| update a gateway                                                     | GatewayRepository, gatewayController, gatewayRoutes | System       | BB/ e2e F Requirement coverage |
+| update a gateway, 400 error, invalid Input Body                      | GatewayRepository, gatewayController, gatewayRoutes | System       | BB/ e2e F Requirement coverage |
+| update a gateway, 403 error, Viewer not authorized                   | GatewayRepository, gatewayController, gatewayRoutes | System       | BB/ e2e F Requirement coverage |
+| update a gateway, 404 error, network not found                       | GatewayRepository, gatewayController, gatewayRoutes | System       | BB/ e2e F Requirement coverage |
+| update a gateway, 404 error, gateway not found                       | GatewayRepository, gatewayController, gatewayRoutes | System       | BB/ e2e F Requirement coverage |
+| update a gateway, 409 error, gateway already exists                  | GatewayRepository, gatewayController, gatewayRoutes | System       | BB/ e2e F Requirement coverage |
+| delete a gateway                                                     | GatewayRepository, gatewayController, gatewayRoutes | System       | BB/ e2e F Requirement coverage |
+| delete a gateway, 403 error, Viewer not authorized                   | GatewayRepository, gatewayController, gatewayRoutes | System       | BB/ e2e F Requirement coverage |
+| delete a gateway, 404 error, network not found                       | GatewayRepository, gatewayController, gatewayRoutes | System       | BB/ e2e F Requirement coverage |
+| delete a gateway, 404 error, gateway not found                       | GatewayRepository, gatewayController, gatewayRoutes | System       | BB/ e2e F Requirement coverage |
 
 # Coverage
 
