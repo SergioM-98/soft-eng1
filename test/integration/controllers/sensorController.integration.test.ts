@@ -2,14 +2,11 @@ import * as sensorController from "@controllers/sensorController";
 import { SensorDAO } from "@models/dao/SensorDAO";
 import { Sensor as testSensorDto } from "@models/dto/Sensor";
 import { SensorRepository } from "@repositories/SensorRepository";
-import { GatewayRepository } from "@repositories/GatewayRepository";
-import { NetworkRepository } from "@repositories/NetworkRepository";
 import { GatewayDAO } from "@models/dao/GatewayDAO";
 import { NetworkDAO } from "@models/dao/NetworkDAO";
 import * as mapperService from "@services/mapperService";
 import * as validationService from "@services/validationService";
 import { NotFoundError } from "@models/errors/NotFoundError";
-import { Not, Repository } from "typeorm";
 
 jest.mock("@services/validationService");
 

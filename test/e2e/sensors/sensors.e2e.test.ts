@@ -2,10 +2,8 @@ import request from "supertest";
 import { app } from "@app";
 import { generateToken } from "@services/authService";
 import { beforeAllE2e, afterAllE2e, TEST_USERS } from "@test/e2e/lifecycle";
-import { APP_V1_BASE_URL } from "@config";
 import { NetworkRepository } from "@repositories/NetworkRepository";
 import { GatewayRepository } from "@repositories/GatewayRepository";
-import { Network } from "inspector/promises";
 import { NetworkDAO } from "@models/dao/NetworkDAO";
 import { GatewayDAO } from "@models/dao/GatewayDAO";
 import { SensorRepository } from "@repositories/SensorRepository";
@@ -13,7 +11,7 @@ import { SensorRepository } from "@repositories/SensorRepository";
 const sensorRoutes = {
   // Genera il path base per le API dei sensori
   base: (networkCode: string, gatewayMac: string): string => 
-    `${APP_V1_BASE_URL}/networks/${networkCode}/gateways/${gatewayMac}/sensors`,
+    `/api/v1/networks/${networkCode}/gateways/${gatewayMac}/sensors`,
   
   // Path per operazioni su tutti i sensori (GET, POST)
   all: (networkCode: string, gatewayMac: string): string => 

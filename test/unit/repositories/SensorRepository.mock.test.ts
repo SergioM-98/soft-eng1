@@ -2,7 +2,6 @@ import { SensorRepository } from "@repositories/SensorRepository";
 import { SensorDAO } from "@models/dao/SensorDAO";
 import { NotFoundError } from "@models/errors/NotFoundError";
 import { ConflictError } from "@models/errors/ConflictError";
-import { mock } from "node:test";
 import {BadRequest} from "@models/errors/BadRequestError";
 
 const mockFind = jest.fn();
