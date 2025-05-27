@@ -3,6 +3,7 @@ import { GatewayDAO } from "@dao/GatewayDAO";
 import { ConflictError } from "@models/errors/ConflictError";
 import { NotFoundError } from "@models/errors/NotFoundError";
 import { BadRequest } from "@models/errors/BadRequestError";
+import { mock } from "node:test";
 
 const mockFind = jest.fn();
 const mockSave = jest.fn();
@@ -193,6 +194,7 @@ describe("GatewayRepository: mocked database", () => {
         mockFind.mockReturnValueOnce([existingGateway]);
         mockFind.mockReturnValueOnce([]);
         mockUpdate.mockReturnValueOnce([updatedGateway]);
+        mockFind.mockReturnValueOnce([updatedGateway]);
         
 
         // Chiamata al metodo da testare
@@ -230,6 +232,7 @@ describe("GatewayRepository: mocked database", () => {
         mockFind.mockReturnValueOnce([existingGateway]);
         mockFind.mockReturnValueOnce([]);
         mockUpdate.mockReturnValueOnce([updatedGateway]);
+        mockFind.mockReturnValueOnce([updatedGateway]);
 
         await repo.updateGateway(
             "networkCode",
@@ -264,6 +267,7 @@ describe("GatewayRepository: mocked database", () => {
         mockFind.mockReturnValueOnce([existingGateway]);
         mockFind.mockReturnValueOnce([]);
         mockUpdate.mockReturnValueOnce([updatedGateway]);
+        mockFind.mockReturnValueOnce([updatedGateway]);
 
         await repo.updateGateway(
             "networkCode",
@@ -298,6 +302,7 @@ describe("GatewayRepository: mocked database", () => {
         mockFind.mockReturnValueOnce([existingGateway]);
         mockFind.mockReturnValueOnce([]);
         mockUpdate.mockReturnValueOnce([updatedGateway]);
+        mockFind.mockReturnValueOnce([updatedGateway]);
 
 
         await repo.updateGateway(
