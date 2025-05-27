@@ -56,6 +56,7 @@ export function throwBadRequestIfMissingFields<T>(
   // If any required fields is missing, throw a BadRequest error
   // with a message indicating which fields are missing
   if (missingFields.length > 0 || object["macAddress"] === "") {
+    object["macAddress"] === "" && missingFields.unshift("macAddress");
     throw new BadRequest(
       missingFields
       .map((field) => `'/body/${field}' must have required property '${field}'`)
