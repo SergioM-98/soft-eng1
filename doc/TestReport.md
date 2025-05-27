@@ -29,11 +29,25 @@
 
 # Tests
 
-<in the table below list the test cases defined For each test report the object tested, the test level (API, integration, unit) and the technique used to define the test case (BB/ eq partitioning, BB/ boundary, WB/ statement coverage, etc)> <split the table if needed>
+| Test case name                                   | Object(s) tested         | Test level   | Technique used                |
+|--------------------------------------------------|-------------------------|--------------|-------------------------------|
+| Create network (success)                         | NetworkRepository, API  | Unit, API    | WB/statement, BB/equivalence  |
+| Create network (conflict)                        | NetworkRepository, API  | Unit, API    | WB/branch, BB/boundary        |
+| Create network (missing fields)                  | NetworkRepository, API  | Unit, API    | WB/branch, BB/boundary        |
+| Get all networks                                 | NetworkRepository, API  | Unit, API    | WB/statement                  |
+| Get network by code (success)                    | NetworkRepository, API  | Unit, API    | WB/statement                  |
+| Get network by code (not found)                  | NetworkRepository, API  | Unit, API    | WB/branch, BB/boundary        |
+| Update network (success)                         | NetworkRepository, API  | Unit, API    | WB/statement                  |
+| Update network (not found)                       | NetworkRepository, API  | Unit, API    | WB/branch                     |
+| Update network (conflict)                        | NetworkRepository, API  | Unit, API    | WB/branch, BB/boundary        |
+| Update network (missing fields)                  | NetworkRepository, API  | Unit, API    | WB/branch, BB/boundary        |
+| Delete network (success)                         | NetworkRepository, API  | Unit, API    | WB/statement                  |
+| Delete network (not found)                       | NetworkRepository, API  | Unit, API    | WB/branch                     |
+| Delete network twice (e2e)                       | API                     | API          | BB/boundary                   |
+| Unauthorized access                              | API                     | API          | BB/boundary                   |
+| Error handling (generic DB error)                | NetworkRepository       | Unit         | WB/branch                     |
 
-| Test case name | Object(s) tested | Test level | Technique used |
-| :------------: | :--------------: | :--------: | :------------: |
-|                |                  |            |                |
+
 
 # Coverage
 
