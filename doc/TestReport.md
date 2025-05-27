@@ -24,9 +24,9 @@
 
     (ex: step1: unit A, step 2: unit A+B, step 3: unit A+B+C, etc)>
 
-    <Some steps may  correspond to unit testing (ex step1 in ex above)>
+    <Some steps may correspond to unit testing (ex step1 in ex above)>
 
-    <One step will  correspond to API testing, or testing unit route.js>
+    <One step will correspond to API testing, or testing unit route.js>
 
     Bottom up integration sequence for Gateways:
 
@@ -65,9 +65,9 @@
 | create gateway: bad request if name is null                           | GatewayRepository                                | Unit         | BB/boundary          |
 | create gateway: bad request if description is undefined               | GatewayRepository                                | Unit         | BB/boundary          |
 | create gateway: bad request if description is null                    | GatewayRepository                                | Unit         | BB/boundary          |
-| create gateway: bad request if macAddress is empty                    | GatewayRepository                                | Unit         | BB/boundary          |
+| create gateway: bad request if macAddress is empty                    | GatewayRepository                                | Unit         | BB/eq partitioning          |
 | update gateway                                                        | GatewayRepository                                | Unit         | BB/eq partitioning   |
-| update gateway: conflict (duplicate macAddress)                       | GatewayRepository                                | Unit         | BB/eq partitioning   |
+| update gateway: conflict (duplicate macAddress)                       | GatewayRepository                                | Unit         | BB/boundary   |
 | update gateway: macAddressBody empty                                  | GatewayRepository                                | Unit         | BB/boundary          |
 | update gateway: name empty                                            | GatewayRepository                                | Unit         | BB/boundary          |
 | update gateway: description empty                                     | GatewayRepository                                | Unit         | BB/boundary          |
@@ -77,46 +77,46 @@
 | update gateway: description undefined                                 | GatewayRepository                                | Unit         | BB/boundary          |
 | update gateway: macAddressBody null                                   | GatewayRepository                                | Unit         | BB/boundary          |
 | update gateway: name null                                             | GatewayRepository                                | Unit         | BB/boundary          |
-| update gateway: description null                                      | GatewayRepository                                | Unit         | BB/boundary          |
+| update gateway: description null                                      | GatewayRepository                                | Unit         | BB/eq partitioning         |
 | delete gateway                                                        | GatewayRepository                                | Unit         | BB/eq partitioning   |
-| delete gateway: not found                                             | GatewayRepository                                | Unit         | BB/eq partitioning   |
+| delete gateway: not found                                             | GatewayRepository                                | Unit         | BB/boundary   |
 | delete gateway: macAddress undefined                                  | GatewayRepository                                | Unit         | BB/boundary          |
 | delete gateway: macAddress null                                       | GatewayRepository                                | Unit         | BB/boundary          |
 | delete gateway: macAddress empty                                      | GatewayRepository                                | Unit         | BB/boundary          |
 | delete gateway: networkCode undefined                                 | GatewayRepository                                | Unit         | BB/boundary          |
 | delete gateway: networkCode null                                      | GatewayRepository                                | Unit         | BB/boundary          |
 | delete gateway: networkCode empty                                     | GatewayRepository                                | Unit         | BB/boundary          |
-| get all Gateways integration: validationService, mapperService        | gatewayController, validationService, mapperService | Integration  | Bottom-Up         |
-| get all Gateways throws NotFoundError if Networks doesn't exist       | gatewayController, validationService                | Integration  | Bottom-Up         |
-| create Gateway integration: validationService                         | gatewayController, validationService                | Integration  | Bottom-Up         |
-| create Gateway throws not found error if Network doesn't exist        | gatewayController, validationService                | Integration  | Bottom-Up         |
-| get Gateway by MacAddress, integration: validationService, mapperService | gatewayController, validationService, mapperService | Integration  | Bottom-Up      |
-| getGatewayByMacAddress throws if checkNetworkExistence throws         | gatewayController, validationService                | Integration  | Bottom-Up         |
-| update Gateway calls checkNetworkExistence and repository with correct params | gatewayController, validationService                | Integration  | Bottom-Up |
-| update Gateway throws if checkNetworkExistence throws                 | gatewayController, validationService                | Integration  | Bottom-Up         |
-| deleteGateway calls checkNetworkExistence and repository with correct params | gatewayController, validationService                | Integration  | Bottom-Up  |
-| deleteGateway throws if checkNetworkExistence throws                  | gatewayController, validationService                | Integration  | Bottom-Up         |
-| get all gateways of a network                              | GatewayRepository, gatewayController, gatewayRoutes | System       | BB/ e2e F Requirement coverage |
-| get all gateways, 404 error, network not found             | GatewayRepository, gatewayController, gatewayRoutes | System       | BB/ e2e F Requirement coverage |
-| create a gateway                                           | GatewayRepository, gatewayController, gatewayRoutes | System       | BB/ e2e F Requirement coverage |
-| create a gateway, 400 error, invalid Input Body            | GatewayRepository, gatewayController, gatewayRoutes | System       | BB/ e2e F Requirement coverage |
-| create a gateway, 403 error, Viewer not authorized         | GatewayRepository, gatewayController, gatewayRoutes | System       | BB/ e2e F Requirement coverage |
-| create a gateway, 404 error, network not found             | GatewayRepository, gatewayController, gatewayRoutes | System       | BB/ e2e F Requirement coverage |
-| create a gateway, 409 error, gateway already exists        | GatewayRepository, gatewayController, gatewayRoutes | System       | BB/ e2e F Requirement coverage |
-| get a gateway by MAC address                                         | GatewayRepository, gatewayController, gatewayRoutes | System       | BB/ e2e F Requirement coverage |
-| get a gateway by MAC address, created by test                        | GatewayRepository, gatewayController, gatewayRoutes | System       | BB/ e2e F Requirement coverage |
-| get a gateway by MAC address, 404 error, network not found           | GatewayRepository, gatewayController, gatewayRoutes | System       | BB/ e2e F Requirement coverage |
-| get a gateway by MAC address, 404 error, gateway not found           | GatewayRepository, gatewayController, gatewayRoutes | System       | BB/ e2e F Requirement coverage |
-| update a gateway                                                     | GatewayRepository, gatewayController, gatewayRoutes | System       | BB/ e2e F Requirement coverage |
-| update a gateway, 400 error, invalid Input Body                      | GatewayRepository, gatewayController, gatewayRoutes | System       | BB/ e2e F Requirement coverage |
-| update a gateway, 403 error, Viewer not authorized                   | GatewayRepository, gatewayController, gatewayRoutes | System       | BB/ e2e F Requirement coverage |
-| update a gateway, 404 error, network not found                       | GatewayRepository, gatewayController, gatewayRoutes | System       | BB/ e2e F Requirement coverage |
-| update a gateway, 404 error, gateway not found                       | GatewayRepository, gatewayController, gatewayRoutes | System       | BB/ e2e F Requirement coverage |
-| update a gateway, 409 error, gateway already exists                  | GatewayRepository, gatewayController, gatewayRoutes | System       | BB/ e2e F Requirement coverage |
-| delete a gateway                                                     | GatewayRepository, gatewayController, gatewayRoutes | System       | BB/ e2e F Requirement coverage |
-| delete a gateway, 403 error, Viewer not authorized                   | GatewayRepository, gatewayController, gatewayRoutes | System       | BB/ e2e F Requirement coverage |
-| delete a gateway, 404 error, network not found                       | GatewayRepository, gatewayController, gatewayRoutes | System       | BB/ e2e F Requirement coverage |
-| delete a gateway, 404 error, gateway not found                       | GatewayRepository, gatewayController, gatewayRoutes | System       | BB/ e2e F Requirement coverage |
+| get all Gateways integration: validationService, mapperService        | gatewayController, validationService, mapperService | Integration  | BB/eq partitioning        |
+| get all Gateways throws NotFoundError if Networks doesn't exist       | gatewayController, validationService                | Integration  | BB/eq partitioning         |
+| create Gateway integration: validationService                         | gatewayController, validationService                | Integration  | BB/eq partitioning        |
+| create Gateway throws not found error if Network doesn't exist        | gatewayController, validationService                | Integration  | BB/eq partitioning      |
+| get Gateway by MacAddress, integration: validationService, mapperService | gatewayController, validationService, mapperService | Integration  | BB/eq partitioning       |
+| getGatewayByMacAddress throws if checkNetworkExistence throws         | gatewayController, validationService                | Integration  | BB/eq partitioning          |
+| update Gateway calls checkNetworkExistence and repository with correct params | gatewayController, validationService                | Integration  |BB/eq partitioning  |
+| update Gateway throws if checkNetworkExistence throws                 | gatewayController, validationService                | Integration  | BB/eq partitioning       |
+| deleteGateway calls checkNetworkExistence and repository with correct params | gatewayController, validationService                | Integration  | BB/eq partitioning   |
+| deleteGateway throws if checkNetworkExistence throws                  | gatewayController, validationService                | Integration  | BB/eq partitioning         |
+| get all gateways of a network                              | GatewayRepository, gatewayController, gatewayRoutes | System       | BB/eq partitioning |
+| get all gateways, 404 error, network not found             | GatewayRepository, gatewayController, gatewayRoutes | System       | BB/eq partitioning |
+| create a gateway                                           | GatewayRepository, gatewayController, gatewayRoutes | System       | BB/eq partitioning  |
+| create a gateway, 400 error, invalid Input Body            | GatewayRepository, gatewayController, gatewayRoutes | System       | BB/boundary  |
+| create a gateway, 403 error, Viewer not authorized         | GatewayRepository, gatewayController, gatewayRoutes | System       | BB/boundary  |
+| create a gateway, 404 error, network not found             | GatewayRepository, gatewayController, gatewayRoutes | System       | BB/boundary  |
+| create a gateway, 409 error, gateway already exists        | GatewayRepository, gatewayController, gatewayRoutes | System       | BB/eq partitioning  |
+| get a gateway by MAC address                                         | GatewayRepository, gatewayController, gatewayRoutes | System       | BB/eq partitioning  |
+| get a gateway by MAC address, created by test                        | GatewayRepository, gatewayController, gatewayRoutes | System       | BB/eq partitioning  |
+| get a gateway by MAC address, 404 error, network not found           | GatewayRepository, gatewayController, gatewayRoutes | System       | BB/eq partitioning |
+| get a gateway by MAC address, 404 error, gateway not found           | GatewayRepository, gatewayController, gatewayRoutes | System       | BB/eq partitioning |
+| update a gateway                                                     | GatewayRepository, gatewayController, gatewayRoutes | System       | BB/eq partitioning |
+| update a gateway, 400 error, invalid Input Body                      | GatewayRepository, gatewayController, gatewayRoutes | System       | BB/boundary   |
+| update a gateway, 403 error, Viewer not authorized                   | GatewayRepository, gatewayController, gatewayRoutes | System       | BB/boundary   |
+| update a gateway, 404 error, network not found                       | GatewayRepository, gatewayController, gatewayRoutes | System       | BB/eq partitioning  |
+| update a gateway, 404 error, gateway not found                       | GatewayRepository, gatewayController, gatewayRoutes | System       | BB/eq partitioning  |
+| update a gateway, 409 error, gateway already exists                  | GatewayRepository, gatewayController, gatewayRoutes | System       | BB/eq partitioning |
+| delete a gateway                                                     | GatewayRepository, gatewayController, gatewayRoutes | System       | BB/eq partitioning  |
+| delete a gateway, 403 error, Viewer not authorized                   | GatewayRepository, gatewayController, gatewayRoutes | System       | BB/boundary   |
+| delete a gateway, 404 error, network not found                       | GatewayRepository, gatewayController, gatewayRoutes | System       | BB/eq partitioning  |
+| delete a gateway, 404 error, gateway not found                       | GatewayRepository, gatewayController, gatewayRoutes | System       | BB/eq partitioning  |
 
 # Coverage
 
