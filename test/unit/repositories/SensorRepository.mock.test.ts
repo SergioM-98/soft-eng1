@@ -3,6 +3,7 @@ import { SensorDAO } from "@models/dao/SensorDAO";
 import { NotFoundError } from "@models/errors/NotFoundError";
 import { ConflictError } from "@models/errors/ConflictError";
 import {BadRequest} from "@models/errors/BadRequestError";
+import { relative } from "path";
 
 const mockFind = jest.fn();
 const mockSave = jest.fn();
@@ -146,7 +147,8 @@ describe("SensorRepository: mocked database", () => {
                         macAddress: mockGatewayMac,
                         network: { code: mockNetworkCode }
                     }
-                }
+                },
+                relations: { gateway: true }
             });
             expect(result.length).toBe(2);
             expect(result).toEqual([mockSensor, mockSensor2]);
@@ -166,7 +168,8 @@ describe("SensorRepository: mocked database", () => {
                 where: { 
                     macAddress: mockSensor.macAddress,
                     gateway: { macAddress: mockGatewayMac }
-                }
+                },
+                relations: { gateway: true }
             });
 
             expect(result).toEqual(mockSensor);
@@ -185,7 +188,8 @@ describe("SensorRepository: mocked database", () => {
                 where: { 
                     macAddress: "non-existing-mac",
                     gateway: { macAddress: mockGatewayMac }
-                }
+                },
+                relations: { gateway: true }
             });
         });
         
@@ -354,7 +358,8 @@ describe("SensorRepository: mocked database", () => {
                 where: { 
                     macAddress: mockSensor.macAddress,
                     gateway: { macAddress: mockGatewayMac }
-                }
+                },
+                relations: { gateway: true }
             });
             
             expect(mockRemove).toHaveBeenCalledWith(mockSensor);

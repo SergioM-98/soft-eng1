@@ -60,6 +60,12 @@ export class GatewayRepository {
             // Add network param
             const gateway = await this.getGatewayByMacAddress(networkCode, macAddressParams);
 
+            throwConflictIfFound(
+                await this.repo.find({ where: { macAddress: macAddressBody, network: {code: networkCode} } }),
+                () => true,
+                `Gateway with MAC address '${macAddressBody}' already exists`
+            );
+
             if(macAddressBody === ""){
                 macAddressBody = gateway.macAddress;
             } 
