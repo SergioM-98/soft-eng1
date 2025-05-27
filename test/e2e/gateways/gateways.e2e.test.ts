@@ -84,7 +84,7 @@ describe("Gateways E2E Test", () => {
             expect(res.status).toBe(400);
             expect(res.body.code).toBe(400);
             expect(res.body.name).toBe("BadRequest");
-            expect(res.body.message).toBe("'/body/macAddress' must have required property 'macAddress','/body/name' must have required property 'name', '/body/description' must have required property 'description'");
+            expect(res.body.message).toBe("'/body/macAddress' must have required property 'macAddress', '/body/name' must have required property 'name', '/body/description' must have required property 'description'");
         });
         
         it("create a gateway, 403 error, Viewer not authorized", async () => {
