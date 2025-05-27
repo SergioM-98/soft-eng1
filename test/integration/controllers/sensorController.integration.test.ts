@@ -7,11 +7,13 @@ import { NetworkDAO } from "@models/dao/NetworkDAO";
 import * as mapperService from "@services/mapperService";
 import * as validationService from "@services/validationService";
 import { NotFoundError } from "@models/errors/NotFoundError";
-
-jest.mock("@services/validationService");
+import { NetworkRepository } from "@repositories/NetworkRepository";
+import { GatewayRepository } from "@repositories/GatewayRepository";
 
 // Mock dei servizi del repository
 jest.mock("@repositories/SensorRepository");
+jest.mock("@repositories/GatewayRepository");
+jest.mock("@repositories/NetworkRepository");
 
 const testSensorMac = "TEST-SENSOR-MAC";
 const testSensorName = "Test Sensor Controller";
@@ -44,13 +46,6 @@ const testSensorDao: SensorDAO = {
   measurements: []
 };
 
-jest.spyOn(validationService, "checkNetworkExistence").mockImplementation(() => {
-  return Promise.resolve();
-});
-
-jest.spyOn(validationService, "checkGatewayExistence").mockImplementation(() => {
-  return Promise.resolve();
-});
 
 jest.spyOn(SensorRepository.prototype, "createSensor").mockImplementation(() => {
   return Promise.resolve(testSensorDao);
@@ -72,16 +67,6 @@ jest.spyOn(SensorRepository.prototype, "deleteSensor").mockImplementation(() => 
   return Promise.resolve();
 });
 
-jest.spyOn(mapperService, "mapSensorDAOToDTO").mockImplementation((sensorDAO: SensorDAO) => {
-  return {
-    macAddress: testSensorDao.macAddress,
-    name: testSensorDao.name,
-    description: testSensorDao.description,
-    variable: testSensorDao.variable,
-    unit: testSensorDao.unit
-  };
-});
-
 describe("SensorController Integration Tests", () => {
 
   const sensorRepository = new SensorRepository();
@@ -98,8 +83,8 @@ describe("SensorController Integration Tests", () => {
 
   beforeEach(() => {
     jest.clearAllMocks();
-    (validationService.checkGatewayExistence as jest.Mock).mockResolvedValue(undefined);
-    (validationService.checkNetworkExistence as jest.Mock).mockResolvedValue(undefined);
+    (GatewayRepository.prototype.getGatewayByMacAddress as jest.Mock).mockResolvedValue(testGatewayDAO);
+    (NetworkRepository.prototype.getNetworkByCode as jest.Mock).mockResolvedValue(testNetworkDAO);
   });
 
   // CREATE SENSOR
@@ -122,23 +107,19 @@ describe("SensorController Integration Tests", () => {
     });
 
     it("should trow NotFound error if network does not exist", async () => {
-      (validationService.checkNetworkExistence as jest.Mock).mockRejectedValue(new NotFoundError("Network with code 'INVALID-NETWORK-CODE' not found"));
+      (NetworkRepository.prototype.getNetworkByCode as jest.Mock).mockRejectedValue(new NotFoundError("Network with code 'INVALID-NETWORK-CODE' not found"));
 
       await expect(sensorController.createSensor(testSensorDto, testGatewayMac, "INVALID-NETWORK-CODE"))
         .rejects
         .toThrow(NotFoundError);
-
-      expect(validationService.checkNetworkExistence).toHaveBeenCalledWith("INVALID-NETWORK-CODE");
     });
 
     it("should trow NotFound error if gateway does not exist", async () => {
-      (validationService.checkGatewayExistence as jest.Mock).mockRejectedValue(new NotFoundError("Gateway with MAC address 'INVALID-GATEWAY-MAC' not found"));
+      (GatewayRepository.prototype.getGatewayByMacAddress as jest.Mock).mockRejectedValue(new NotFoundError("Gateway with MAC address 'INVALID-GATEWAY-MAC' not found"));
 
       await expect(sensorController.createSensor(testSensorDto, "INVALID-GATEWAY-MAC", testNetworkCode))
         .rejects
         .toThrow(NotFoundError);
-
-      expect(validationService.checkGatewayExistence).toHaveBeenCalledWith(testNetworkCode, "INVALID-GATEWAY-MAC");
     });
   });
 
