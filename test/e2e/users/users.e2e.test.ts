@@ -40,11 +40,17 @@ describe("GET /users (e2e)", () => {
   }
   );
 
-  it("get all users without authentication, generate unauthorized", async () => {
-    const res = await request(app).get("/api/v1/users");
+  it("get all users with invalid token, generate unauthorized", async () => {
+    const res = await request(app)
+      .get("/api/v1/users")
+      .set("Authorization",
+        "Bearer invalid token"
+      );
+
     expect(res.status).toBe(401);
-    expect(res.body.message).toBe("Unauthorized: No token provided");
-  });
+    expect(res.body.message).toBe("Unauthorized: Invalid token format");
+  }
+  );
 
   it("create user", async () => {
     const newUser = {
