@@ -38,6 +38,14 @@ describe("NETWORKS (e2e)", () => {
     expect(codes).toContain("net1");
   });
 
+  // Gestione linea 14 - errore su rete non trovata
+  it("should return 404 for non-existent network", async () => {
+    const res = await request(app)
+      .get("/api/v1/networks/doesnotexist")
+      .set("Authorization", `Bearer ${token}`);
+    expect(res.status).toBe(404);
+  });
+
   // Crea una nuova rete
   it("create a new network", async () => {
     const newNetwork = { code: "net3", name: "Network 3", description: "desc3" };
@@ -189,4 +197,5 @@ describe("NETWORKS (e2e)", () => {
 
     expect(res.status).toBe(404);
   });
+  
 });
