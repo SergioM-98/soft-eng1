@@ -24,11 +24,12 @@ export class SensorRepository {
         unit:string,
         gatewayMac: string)
       : Promise<SensorDAO> {
+        macAddress = macAddress?.trim(); // Trim whitespace from the MAC address
         // Check if any required fields is missing
         throwBadRequestIfMissingFields(
-            {name, macAddress, description, variable, unit}, // Checks if any of the fields are missing
+            {macAddress}, // Checks if any of the fields are missing
             (item) => item !== null && item !== undefined, // Validation function: checks if the item is not null or undefined
-            ["name", "macAddress", "description", "variable", "unit"], // List of required fields
+            ["macAddress"], // List of required fields
         );
 
 
@@ -73,35 +74,31 @@ async updateSensor(
     unit: string,
     gatewayMac: string
 ): Promise<SensorDAO> {
-    
-    // Check if any required fields is missing
-    throwBadRequestIfMissingFields(
-        {newMacAddress, name, description, variable, unit }, // Checks if any of the fields are missing
-        (item) => item !== null && item !== undefined, // Validation function: checks if the item is not null or undefined
-        ["newMacAddress", "name", "description", "variable", "unit"], // List of required fields
-    );
 
+    newMacAddress = newMacAddress?.trim(); // Trim whitespace from the new MAC address
     // Check if the sensor with the current MAC address exists
     var existingSensor = await this.getSensorByMacAddress(macAddress, gatewayMac); // Retrieve the existing sensor
+    if(newMacAddress !== undefined && newMacAddress !== null && newMacAddress !== "") {
     throwConflictIfFound(
         await this.repo.find({ where: { macAddress: newMacAddress } }), // Checks if a sensor with the new MAC address already exists
         () => true, // Always true: returns the first found result
         `Sensor with macAddress '${newMacAddress}' already exists` // Error message if found
     );
+}
 
-    if(newMacAddress === "") {
+    if(newMacAddress === "" || newMacAddress === undefined || newMacAddress === null) {
         newMacAddress = existingSensor.macAddress; // If new MAC address is empty, keep the old one
     }
-    if(name === "") {
+    if(name === "" || name === undefined || name === null) {
         name = existingSensor.name; // If name is empty, keep the old one
         }
-    if(description === "") {
+    if(description === "" || description === undefined || description === null) {
         description = existingSensor.description; // If description is empty, keep the old one
         }
-    if(variable === "") {
+    if(variable === "" || variable === undefined || variable === null) {
         variable = existingSensor.variable; // If variable is empty, keep the old one
         }
-    if(unit === "") {
+    if(unit === "" || unit === undefined || unit === null) {
         unit = existingSensor.unit; // If unit is empty, keep the old one
         }
 
