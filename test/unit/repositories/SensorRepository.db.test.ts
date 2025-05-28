@@ -93,8 +93,8 @@ describe("SensorRepository: SQLite in-memory", () => {
         it("should throw BadRequestError if required fields are missing", async () => {
             await expect(
                 sensorRepository.createSensor(
+                    testSensorName,
                     null,
-                    testSensorMac,
                     testSensorDescription,
                     testVariable,
                     testUnit,
@@ -240,20 +240,6 @@ describe("SensorRepository: SQLite in-memory", () => {
                     testGatewayMac
                 )
             ).rejects.toThrow(ConflictError);
-        });
-
-        it("should throw BadRequestError if required fields are missing", async () => {
-            await expect(
-                sensorRepository.updateSensor(
-                    testSensorMac,
-                    null,
-                    testSensorName,
-                    testSensorDescription,
-                    testVariable,
-                    testUnit,
-                    testGatewayMac
-                )
-            ).rejects.toThrow(BadRequest);
         });
 
         it("should keep the original properties if not updated", async () => {

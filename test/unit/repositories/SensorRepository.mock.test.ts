@@ -244,7 +244,7 @@ describe("SensorRepository: mocked database", () => {
             };
             
             // Recupero del sensore esistente e controlli
-            mockFind.mockResolvedValueOnce([mockSensor])    // Controllo se esiste il sensore originale
+            mockFind.mockResolvedValueOnce([mockSensor])    // Recupero il sensore originale
                     .mockResolvedValueOnce([])              // Verifica conflitti di MAC
                     .mockResolvedValueOnce([updatedSensor]); // Sensore aggiornato
             
@@ -320,7 +320,6 @@ describe("SensorRepository: mocked database", () => {
             const originalSensor = {...mockSensor};
             
             mockFind.mockResolvedValueOnce([originalSensor])  // Controlla esistenza del sensore originale
-                   .mockResolvedValueOnce([])                // Verifica conflitti di MAC
                    .mockResolvedValueOnce([originalSensor]); // Recupero il sensore aggiornato
                    
             mockUpdate.mockResolvedValue({affected: 1});

@@ -30,7 +30,7 @@ export class GatewayRepository {
     async createGateway(networkCode: string, macAddress: string, name: string, description: string): 
     Promise<GatewayDAO> {
 
-        macAddress = macAddress.trim();
+        macAddress = macAddress ? macAddress.trim() : macAddress;
         throwBadRequestIfMissingFields(
             {macAddress, name, description}, // Checks if any of the fields are missing
             (item) => item !== null && item !== undefined, // Checks if the item is not null or undefined
@@ -62,7 +62,7 @@ export class GatewayRepository {
                 `Gateway with MAC address '${macAddressBody}' already exists`
             );
 
-            if(macAddressBody.trim() === "" || macAddressBody === null || macAddressBody === undefined){
+            if(macAddressBody?.trim() === "" || macAddressBody === null || macAddressBody === undefined){
                 macAddressBody = gateway.macAddress;
             } 
             

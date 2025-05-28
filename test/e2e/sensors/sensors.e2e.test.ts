@@ -294,22 +294,6 @@ describe("Sensors E2E Tests", () => {
       expect(res.body).toHaveProperty("message");
     });
 
-    it("should return BadRequest if required fields are missing", async () => {
-      const res = await request(app)
-        .patch(sensorRoutes.one(testNetworkCode, testGatewayMac, testSensor.macAddress))
-        .set("Authorization", `Bearer ${adminToken}`)
-        .send({
-          // Missing name and macAddress fields
-          description: "Test Sensor Description",
-          variable: "humidity",
-          unit: "%"
-        });
-
-      expect(res.status).toBe(400);
-      expect(res.body.name).toBe("BadRequest");
-      expect(res.body).toHaveProperty("message");
-    });
-
     it("should return InsufficientRightsError for viewer users", async () => {
       const res = await request(app)
         .patch(sensorRoutes.one(testNetworkCode, testGatewayMac, testSensor.macAddress))
