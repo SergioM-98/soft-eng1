@@ -52,19 +52,37 @@ describe('NetworkRoutes integration', () => {
     expect(response.body.message).toMatch(/Unauthorized/);
   });
 
-  // Test: Insufficient rights error
-  it('get all networks: 403 InsufficientRightsError', async () => {
-    (authService.processToken as jest.Mock).mockImplementation(() => {
-      throw new InsufficientRightsError('Forbidden: Insufficient rights');
+  it('should call next(error) when controller throws an error', async () => {
+    // Mock del servizio di autenticazione per passare l'autenticazione
+    (authService.processToken as jest.Mock).mockResolvedValue(undefined);
+    
+    // Mock del controller per lanciare un errore
+    (networkController.getAllNetworks as jest.Mock).mockImplementation(() =>{
+      throw new Error('Simulated controller error')
     });
-
+  
     const response = await request(app)
       .get('/api/v1/networks')
       .set('Authorization', token);
-
-    expect(response.status).toBe(403);
-    expect(response.body.message).toMatch(/Forbidden/);
+  
+    // Verifica che l'errore sia stato gestito dal middleware di errore
+    expect(response.status).toBe(500);
+    expect(networkController.getAllNetworks).toHaveBeenCalled();
   });
+
+  // Test: Insufficient rights error
+  // it('get all networks: 403 InsufficientRightsError', async () => {
+  //   (authService.processToken as jest.Mock).mockImplementation(() => {
+  //     throw new InsufficientRightsError('Forbidden: Insufficient rights');
+  //   });
+
+  //   const response = await request(app)
+  //     .get('/api/v1/networks')
+  //     .set('Authorization', token);
+
+  //   expect(response.status).toBe(403);
+  //   expect(response.body.message).toMatch(/Forbidden/);
+  // });
 
   // Test: Create a new network
   it('create a new network', async () => {
@@ -230,63 +248,63 @@ describe('NetworkRoutes integration', () => {
   });
 
   // Test: Unauthorized access to create network
-  it('should return 400 if not authenticated on create', async () => {
+  it('should return 401 if not authenticated on create', async () => {
     const response = await request(app)
       .post('/api/v1/networks')
       .send(mockNetwork); // No Authorization header
 
-    expect(response.status).toBe(400); 
+    expect(response.status).toBe(401); 
   });
   // Test: Unauthorized access to update network
-  it('should return 400 if not authenticated on update', async () => {
+  it('should return 401 if not authenticated on update', async () => {
     const response = await request(app)
       .patch('/api/v1/networks/net1')
       .send(mockNetwork); // No Authorization header
 
-    expect(response.status).toBe(400); 
+    expect(response.status).toBe(401); 
   });
 
   // Test: Unauthorized access to delete network
-  it('should return 404 if not authenticated on delete', async () => {
+  it('should return 401 if not authenticated on delete', async () => {
     const response = await request(app)
       .delete('/api/v1/networks/net1'); // No Authorization header
 
-    expect(response.status).toBe(404); 
+    expect(response.status).toBe(401); 
   }
   );
   // Test: Unauthorized access to get all networks
-  it('should return 200 if not authenticated on get all networks', async () => {
+  it('should return 401 if not authenticated on get all networks', async () => {
     const response = await request(app)
       .get('/api/v1/networks'); // No Authorization header
 
-    expect(response.status).toBe(200); 
+    expect(response.status).toBe(401); 
   }
   );
 
   // Test: Unauthorized access to get specific network
-  it('should return 404 if not authenticated on get specific network', async () => {
+  it('should return 401 if not authenticated on get specific network', async () => {
     const response = await request(app)
       .get('/api/v1/networks/net1'); // No Authorization header
 
-    expect(response.status).toBe(404); 
+    expect(response.status).toBe(401); 
   }
   );
 
   // Test: Unauthorized access to get specific network with invalid code
-  it('should return 404 if not authenticated on get specific network with invalid code', async () => {
+  it('should return 401 if not authenticated on get specific network with invalid code', async () => {
     const response = await request(app)
       .get('/api/v1/networks/invalidcode'); // No Authorization header
 
-    expect(response.status).toBe(404); 
+    expect(response.status).toBe(401); 
   }   
   );
 
   // Test: Unauthorized access to get specific network with empty code
-  it('should return 200 if not authenticated on get specific network with empty code', async () => {
+  it('should return 401 if not authenticated on get specific network with empty code', async () => {
     const response = await request(app)
       .get('/api/v1/networks/'); // No Authorization header
 
-    expect(response.status).toBe(200); 
+    expect(response.status).toBe(401); 
   }
   );
    

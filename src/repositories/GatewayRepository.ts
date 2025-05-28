@@ -53,16 +53,19 @@ export class GatewayRepository {
 
     async updateGateway(networkCode: string,macAddressParams: string, macAddressBody: string, name: string, description: string):
         Promise<GatewayDAO> {
+            macAddressBody = macAddressBody? macAddressBody.trim() : macAddressBody;
             // Add network param
             const gateway = await this.getGatewayByMacAddress(networkCode, macAddressParams);
 
-            throwConflictIfFound(
-                await this.repo.find({ where: { macAddress: macAddressBody, network: {code: networkCode} } }),
-                () => true,
-                `Gateway with MAC address '${macAddressBody}' already exists`
-            );
+            if(macAddressBody !== undefined && macAddressBody !== null && macAddressBody !== ""){
+                throwConflictIfFound(
+                    await this.repo.find({ where: { macAddress: macAddressBody, network: {code: networkCode} } }),
+                    () => true,
+                    `Gateway with MAC address '${macAddressBody}' already exists`
+                );
+            }
 
-            if(macAddressBody?.trim() === "" || macAddressBody === null || macAddressBody === undefined){
+            if(macAddressBody === "" || macAddressBody === null || macAddressBody === undefined){
                 macAddressBody = gateway.macAddress;
             } 
             

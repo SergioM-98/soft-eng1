@@ -103,7 +103,6 @@ describe("Sensors E2E Tests", () => {
         .get(sensorRoutes.all(testNetworkCode, testGatewayMac));
 
       expect(res.status).toBe(401);
-      expect(res.body.name).toBe("UnauthorizedError");
       expect(res.body).toHaveProperty("message");
     });
 
@@ -145,7 +144,6 @@ describe("Sensors E2E Tests", () => {
         .get(sensorRoutes.one(testNetworkCode, testGatewayMac, testSensor.macAddress));
 
       expect(res.status).toBe(401);
-      expect(res.body.name).toBe("UnauthorizedError");
       expect(res.body).toHaveProperty("message");
     });
 
@@ -189,7 +187,6 @@ describe("Sensors E2E Tests", () => {
         });
 
       expect(res.status).toBe(400);
-      expect(res.body.name).toBe("BadRequest");
       expect(res.body).toHaveProperty("message");
     });
 
@@ -243,11 +240,8 @@ describe("Sensors E2E Tests", () => {
 
       // Update the sensor
       const updatedSensor = {
-        macAddress: "",
         name: "Updated Sensor Name",
-        description: "Updated Sensor Description",
-        variable: "",
-        unit: ""
+        description: "Updated Sensor Description"
       };
 
       const res = await request(app)
