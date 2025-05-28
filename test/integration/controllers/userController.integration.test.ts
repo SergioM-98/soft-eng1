@@ -69,6 +69,18 @@ describe("UserController integration", () => {
     );
   });
 
+  it("delete User", async () => {
+    const deleteUserMock = jest.fn().mockResolvedValue(undefined);
+    (UserRepository as jest.Mock).mockImplementation(() => ({
+      deleteUser: deleteUserMock
+    }));
+
+    await userController.deleteUser("testuser");
+
+    expect(UserRepository).toHaveBeenCalled();
+    expect(deleteUserMock).toHaveBeenCalledWith("testuser");
+  });
+
   
 
   it("get User: mapperService integration", async () => {
