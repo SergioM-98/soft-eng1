@@ -29,10 +29,12 @@ export class GatewayRepository {
 
     async createGateway(networkCode: string, macAddress: string, name: string, description: string): 
     Promise<GatewayDAO> {
+
+        macAddress = macAddress.trim();
         throwBadRequestIfMissingFields(
             {macAddress, name, description}, // Checks if any of the fields are missing
             (item) => item !== null && item !== undefined, // Checks if the item is not null or undefined
-            ["macAddress", "name", "description"], // Required fields
+            ["macAddress"], // Required fields
         );
 
         throwConflictIfFound(
@@ -51,12 +53,6 @@ export class GatewayRepository {
 
     async updateGateway(networkCode: string,macAddressParams: string, macAddressBody: string, name: string, description: string):
         Promise<GatewayDAO> {
-            throwBadRequestIfMissingFields(
-                {macAddressBody, name, description}, // Checks if any of the fields are missing
-                (item) => item !== null && item !== undefined, // Checks if the item is not null or undefined
-                ["macAddressBody", "name", "description"] // Required fields
-            );
-
             // Add network param
             const gateway = await this.getGatewayByMacAddress(networkCode, macAddressParams);
 
@@ -66,15 +62,15 @@ export class GatewayRepository {
                 `Gateway with MAC address '${macAddressBody}' already exists`
             );
 
-            if(macAddressBody === ""){
+            if(macAddressBody.trim() === "" || macAddressBody === null || macAddressBody === undefined){
                 macAddressBody = gateway.macAddress;
             } 
             
-            if(name === ""){
+            if(name === "" || name === null || name === undefined){
                 name = gateway.name;
             } 
             
-            if(description === ""){
+            if(description === "" || description === null || description === undefined){
                 description = gateway.description;
             } 
 
