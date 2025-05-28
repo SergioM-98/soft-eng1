@@ -29,7 +29,7 @@ export class SensorRepository {
         throwBadRequestIfMissingFields(
             {macAddress}, // Checks if any of the fields are missing
             (item) => item !== null && item !== undefined, // Validation function: checks if the item is not null or undefined
-            ["name", "macAddress", "description", "variable", "unit"], // List of required fields
+            ["macAddress"], // List of required fields
         );
 
 
