@@ -52,7 +52,9 @@
 
     step2: integration (userController + mapperService)
 
-    step3: system (userRoutes + userController + SensorRepository)
+    step3: API testing (userRoutes)
+
+    step4: system (userRoutes + userController + SensorRepository)
 
   __Bottom up integration sequence for authentication__
 
