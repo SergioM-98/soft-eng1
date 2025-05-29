@@ -3,7 +3,7 @@ import { GatewayDAO } from "@dao/GatewayDAO";
 import { ConflictError } from "@models/errors/ConflictError";
 import { NotFoundError } from "@models/errors/NotFoundError";
 import { BadRequest } from "@models/errors/BadRequestError";
-import { mock } from "node:test";
+
 
 const mockFind = jest.fn();
 const mockSave = jest.fn();

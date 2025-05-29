@@ -83,8 +83,8 @@
 | Test suite name                                                        | Object(s) tested                                 | Test level   | Technique used       |
 |-----------------------------------------------------------------------|--------------------------------------------------|--------------|----------------------|
 | User Repository (mock test) | UserRepository | Unit | 4 test WB/Path coverage, 2 WB/decision coverage |
-| User Repository (DB in memory) | UserRepository | Unit | 6 test WB/ path coverage, 7 test WB/ decision coverage|
-| User Controller (repository mocked) | userController, authService, mapperService | Integration | 4 test WB/path coverage | 
+| User Repository (DB in memory) | UserRepository | Unit | 1 test WB/ path coverage, 2 test WB/ decision coverage|
+| User Controller (repository mocked) | userController, mapperService | Integration | 4 test WB/path coverage | 
 | User Routes (controller mocked) | userRoutes | Integration | 1 test WB/path coverage, 3 test WB/decision coverage |
 | User Routes e2e (DB in memory) | userRoutes, userController, userRepository | System | 4 test BB/eq partitioning, 5 test BB/boundary |
 
@@ -165,6 +165,7 @@
 | `DELETE` - should delete a sensor and return 204                    | System        | E2E        | WB/Statement Coverage  |
 | `DELETE` - should return NotFoundError if sensor does not exist     | System        | E2E        | WB/Decision Coverage   |
 | `DELETE` - should return InsufficientRightsError for viewer users   | System        | E2E        | WB/Decision Coverage   |
+
 # Coverage
 
 ## Coverage of FR
@@ -174,12 +175,12 @@
 | Functional Requirement or scenario | Test(s) |
 | :--------------------------------: | :-----: |
 | **FR1 Authentication**                                                   |         |
-| FR1.1 Authenticate user                                                  |     **E2E** <br> GET - should return UnauthorizedError for no provided token <br> GET - should return UnauthorizedError for unauthenticated users <br> POST - should return InsufficientRightsError for viewer users <br> PATCH - should return InsufficientRightsError for viewer users <br> DELETE - should return InsufficientRightsError for viewer users <br>**API** <br> POST - should return InsufficientRightsError for viewers users <br> PATCH - should return InsufficientRightsError for viewers users <br> DELETE - should return InsufficientRightsError for viewers users <br> |
+| FR1.1 Authenticate user                                                  |    5    |
 | **FR2 Manage users**                                                     |         |
-| FR2.1 Retrieve all users                                                 |         |
-| FR2.2 Create a new user                                                  |         |
-| FR2.3 Retrieve a specific user                                           |         |
-| FR2.4 Delete a specific user                                             |         |
+| FR2.1 Retrieve all users                                                 |    9    |
+| FR2.2 Create a new user                                                  |    7    |
+| FR2.3 Retrieve a specific user                                           |    6    |
+| FR2.4 Delete a specific user                                             |    4    |
 | **FR3 Manage networks**                                                  |         |
 | FR3.1 Retrieve all networks                                              |         |
 | FR3.2 Create a new network                                               |         |
@@ -187,11 +188,11 @@
 | FR3.4 Update a network                                                   |         |
 | FR3.5 Delete a specific network                                          |         |
 | **FR4 Manage gateways**                                                  |         |
-| FR4.1 Retrieve all gateways of a network                                 |         |
-| FR4.2 Create a new gateway for a network                                 |         |
-| FR4.3 Retrieve a specific gateway                                        |         |
-| FR4.4 Update a gateway                                                   |         |
-| FR4.5 Delete a specific gateway                                          |         |
+| FR4.1 Retrieve all gateways of a network                                 |    9    |
+| FR4.2 Create a new gateway for a network                                 |    16   |
+| FR4.3 Retrieve a specific gateway                                        |    14   |
+| FR4.4 Update a gateway                                                   |    20   |
+| FR4.5 Delete a specific gateway                                          |    14   |
 | **FR5 Manage sensors**                                                   |         |
 | FR5.1 Retrieve all sensors of a gateway                                  |    **Unit**<br>  should return all sensors for a gateway (SensorRepository (mock))<br>  should get all sensors for a gateway (SensorRepository (db-test))<br>  should return an empty array if no sensors exist (SensorRepository (db-test))<br> **Integration**<br>  getAllSensors - should get all sensors <br> **API**<br>  GET - should return all sensors <br>  GET - should return NotFoundError if the gateway macAddress not exists <br> **E2E**<br>  GET - should return empty array if no sensors exist <br>  GET - should return 200 and an array of sensors <br>  GET - should return NotFoundError if network does not exist      |
 | FR5.2 Create a new sensor for a gateway                                  |    **Unit**<br>  create a new sensor <br>  create sensor: BadRequestError<br>  create sensor: ConflictError<br>  should create a new sensor<br>  should throw ConflictError if sensor already exists<br>  should throw BadRequestError if required fields are missing<br> **Integration**<br>  createSensor - should create a sensor<br>  createSensor - should throw NotFound error if network does not exist<br>  createSensor - should throw NotFound error if gateway does not exist<br> **API**<br>  POST - should create a sensor<br>  POST - should return ConflictError if the sensor already exists<br>  **E2E**<br>  POST - should create a sensor and return 201<br>  POST - should return BadRequest if required fields are missing<br>  POST - should return ConflictError if sensor already exists     |
