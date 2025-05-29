@@ -12,6 +12,7 @@
   - [Gateway tests table](#gateway-tests-table)
   - [Users tests table](#users-tests-table)
   - [Authentication tests table](#authentication-tests-table)
+  - [Sensor tests table](#sensor-tests-table)
 - [Coverage](#coverage)
   - [Coverage of FR](#coverage-of-fr)
   - [Coverage white box](#coverage-white-box)
@@ -95,76 +96,14 @@
 | Authentication Controller | authController, authService, mapperService | Integration | 1 test WB/path coverage, 1 test WB/decision coverage | 
 | Authentication Routes e2e (DB in memory) | userRoutes, userController, userRepository | System | 1 test BB/eq partitioning, 2 test BB/boundary |
 
-| **Sensor Repository (mock)**                                            |                                 |              |                                                   |
-| create a new sensor                                        | SensorRepository (mock) | Unit         | WB/Path Coverage     |
-| create sensor: BadRequestError                             | SensorRepository (mock) | Unit         | WB/Decision Coverage |
-| create sensor: ConflictError                               | SensorRepository (mock) | Unit         | WB/Decision Coverage |
-| should return all sensors for a gateway                    | SensorRepository (mock)| Unit         | WB/Path Coverage     |
-| should return a sensor by MAC address                      | SensorRepository (mock) | Unit   | WB/Path Coverage     |
-| should throw NotFoundError when sensor does not exist      | SensorRepository (mock) | Unit   | WB/Decision Coverage |
-| should handle multiple sensors with same MAC but different gateways | SensorRepository (mock) | Unit   | WB/Decision Coverage |
-| should update sensor properties                        | SensorRepository (mock) | Unit         | WB/Path Coverage     |
-| should throw NotFoundError when updating a non-existent sensor | SensorRepository (mock) | Unit         | WB/Decision Coverage |
-| should throw ConflictError when new MAC address already exists | SensorRepository (mock) | Unit         | WB/Decision Coverage |
-| should keep original values when empty strings are provided | SensorRepository (mock) | Unit         | WB/Decision Coverage |
-| should delete a sensor                                     | SensorRepository (mock) | Unit         | WB/Path Coverage     |
-| should throw NotFoundError when deleting a non-existent sensor | SensorRepository (mock) | Unit         | WB/Decision Coverage |
-| **Sensor Repository (db-test)**                                            |                                 |               |                                 |
-| should create a new sensor                                 | SensorRepository (db-test) | Unit   | WB/Path Coverage                |
-| should throw ConflictError if sensor already exists        | SensorRepository (db-test) | Unit   | WB/Decision Coverage            |
-| should throw BadRequestError if required fields are missing| SensorRepository (db-test) | Unit   | WB/Decision Coverage            |
-| should get a sensor by MAC address                         | SensorRepository (db-test) | Unit   | WB/Path Coverage                |
-| should throw NotFoundError if sensor does not exist        | SensorRepository (db-test) | Unit   | WB/Decision Coverage            |
-| should get all sensors for a gateway                       | SensorRepository (db-test)| Unit   | WB/Path Coverage                |
-| should return an empty array if no sensors exist           | SensorRepository (db-test)| Unit   | WB/Path Coverage                |
-| should update sensor properties                                     | SensorRepository (db-test) | Unit   | WB/Path Coverage                |
-| should throw NotFoundError if sensor does not exist        | SensorRepository (db-test) | Unit   | WB/Decision Coverage            |
-| should throw ConflictError if new MAC address already exists | SensorRepository (db-test) | Unit   | WB/Decision Coverage            |
-| should keep the original properties if not updated         | SensorRepository (db-test) | Unit   | WB/Decision Coverage            |
-| should delete a sensor                                     | SensorRepository (db-test) | Unit   | WB/Path Coverage                |
-| **Sensor Controller + validationService + mapperService** |  |  | |
-| createSensor - should create a sensor                   | sensorController + validationService + mapperService| Integration  | WB/Statement Coverage  |
-| createSensor - should throw NotFound error if network does not exist | sensorController + validationService + mapperService| Integration  | WB/Decision Coverage   |
-| createSensor - should throw NotFound error if gateway does not exist | sensorController + validationService + mapperService| Integration  | WB/Decision Coverage   |
-| getAllSensors - should get all sensors                  | sensorController + validationService + mapperService| Integration  | WB/Statement Coverage  |
-| getSensor - should get a specific sensor                | sensorController + validationService + mapperService| Integration  | WB/Statement Coverage  |
-| sensorUpdate - should update a sensor                   | sensorController + validationService + mapperService| Integration  | WB/Statement Coverage  |
-| deleteSensor - should delete a sensor via controller    | sensorController + validationService + mapperService| Integration  | WB/Statement Coverage  |
-| **Sensor Routes**                                                 |  |  |         |
-| `GET` - should return all sensors                                     | sensorRoutes  | API        | WB/Statement Coverage  |
-| `GET` - should return NotFoundError if the gateway macAddress not exists | sensorRoutes  | API        | WB/Decision Coverage   |
-| `POST` - should create a sensor                                       | sensorRoutes  | API        | WB/Statement Coverage  |
-| `POST` - should return InsufficientRightsError for viewers users        | sensorRoutes  | API        | WB/Decision Coverage   |
-| `POST` - should return ConflictError if the sensor already exists       | sensorRoutes  | API        | WB/Decision Coverage   |
-| `GET` - should return a sensor                                        | sensorRoutes  | API        | WB/Statement Coverage  |
-| `GET` - should return NotFoundError if the sensor macAddress not exists | sensorRoutes  | API        | WB/Decision Coverage   |
-| `PATCH` - should update a sensor                                      | sensorRoutes  | API        | WB/Statement Coverage  |
-| `PATCH` - should return InsufficientRightsError for viewers users       | sensorRoutes  | API        | WB/Decision Coverage   |
-| `PATCH` - should return NotFoundError if the network is not found     | sensorRoutes  | API        | WB/Decision Coverage   |
-| `PATCH` - should return ConflictError if the sensor macAddress already exists | sensorRoutes  | API        | WB/Decision Coverage   |
-| `DELETE` - should delete a sensor                                     | sensorRoutes  | API        | WB/Statement Coverage  |
-| `DELETE` - should return InsufficientRightsError for viewers users      | sensorRoutes  | API        | WB/Decision Coverage   |
-| `DELETE` - should return NotFoundError if the sensor is not found     | sensorRoutes  | API        | WB/Decision Coverage   |
-| **System**                                               |  |  |          |
-| `GET` - should return empty array if no sensors exist               | System        | E2E        | WB/Statement Coverage  |
-| `GET` - should return 200 and an array of sensors                   | System        | E2E        | WB/Statement Coverage  |
-| `GET` - should return UnauthorizedError for no provided token       | System        | E2E        | WB/Decision Coverage   |
-| `GET` - should return NotFoundError if network does not exist       | System        | E2E        | WB/Decision Coverage   |
-| `GET` - should return 200 and the sensor details                    | System        | E2E        | WB/Statement Coverage  |
-| `GET` - should return NotFoundError if sensor does not exist        | System        | E2E        | WB/Decision Coverage   |
-| `GET` - should return UnauthorizedError for unauthenticated users   | System        | E2E        | WB/Decision Coverage   |
-| `GET` - should allow access for operators/viewers                   | System        | E2E        | WB/Statement Coverage  |
-| `POST` - should create a sensor and return 201                      | System        | E2E        | WB/Statement Coverage  |
-| `POST` - should return BadRequest if required fields are missing    | System        | E2E        | WB/Decision Coverage   |
-| `POST` - should return ConflictError if sensor already exists       | System        | E2E        | WB/Decision Coverage   |
-| `POST` - should return InsufficientRightsError for viewer users     | System        | E2E        | WB/Decision Coverage   |
-| `PATCH` - should update a sensor and return 204                     | System        | E2E        | WB/Statement Coverage  |
-| `PATCH` - should return NotFoundError if sensor does not exist      | System        | E2E        | WB/Decision Coverage   |
-| `PATCH` - should return ConflictError if new MAC address already exists | System        | E2E        | WB/Decision Coverage   |
-| `PATCH` - should return InsufficientRightsError for viewer users    | System        | E2E        | WB/Decision Coverage   |
-| `DELETE` - should delete a sensor and return 204                    | System        | E2E        | WB/Statement Coverage  |
-| `DELETE` - should return NotFoundError if sensor does not exist     | System        | E2E        | WB/Decision Coverage   |
-| `DELETE` - should return InsufficientRightsError for viewer users   | System        | E2E        | WB/Decision Coverage   |
+## Sensor tests table
+| Test case name                                                        | Object(s) tested                                 | Test level   | Technique used        |
+|-----------------------------------------------------------------------|--------------------------------------------------|--------------|----------------------|
+|Sensor Repository (mock test)|sensorRepository|Unit|5 test WB/Path Coverage, 8 test WB/Decision Coverage|
+|Sensor Repository (db-in-memory)|sensorRepository|Unit|6 test WB/Path Coverage, 6 test WB/Decision Coverage|
+|Sensor Controller (repository mocked)|sensorController, validationService, mapperService|Integration|5 test WB/Path Coverage, 2 test WB/Decision Coverage|
+|Sensor Routes (controller mocked)|sensorRoutes|Integration|5 test WB/Path Coverage, 9 test WB/Decision Coverage|
+|Sensor Routes e2e (db-in-memory)|sensorRoutes, sensorController, sensorRepository|System|7 test WB/Path Coverage, 12 test WB/Decision Coverage|
 
 # Coverage
 
@@ -175,7 +114,7 @@
 | Functional Requirement or scenario | Test(s) |
 | :--------------------------------: | :-----: |
 | **FR1 Authentication**                                                   |         |
-| FR1.1 Authenticate user                                                  |    5    |
+| FR1.1 Authenticate user                                                  |    13    |
 | **FR2 Manage users**                                                     |         |
 | FR2.1 Retrieve all users                                                 |    9    |
 | FR2.2 Create a new user                                                  |    7    |
@@ -194,11 +133,11 @@
 | FR4.4 Update a gateway                                                   |    20   |
 | FR4.5 Delete a specific gateway                                          |    14   |
 | **FR5 Manage sensors**                                                   |         |
-| FR5.1 Retrieve all sensors of a gateway                                  |    **Unit**<br>  should return all sensors for a gateway (SensorRepository (mock))<br>  should get all sensors for a gateway (SensorRepository (db-test))<br>  should return an empty array if no sensors exist (SensorRepository (db-test))<br> **Integration**<br>  getAllSensors - should get all sensors <br> **API**<br>  GET - should return all sensors <br>  GET - should return NotFoundError if the gateway macAddress not exists <br> **E2E**<br>  GET - should return empty array if no sensors exist <br>  GET - should return 200 and an array of sensors <br>  GET - should return NotFoundError if network does not exist      |
-| FR5.2 Create a new sensor for a gateway                                  |    **Unit**<br>  create a new sensor <br>  create sensor: BadRequestError<br>  create sensor: ConflictError<br>  should create a new sensor<br>  should throw ConflictError if sensor already exists<br>  should throw BadRequestError if required fields are missing<br> **Integration**<br>  createSensor - should create a sensor<br>  createSensor - should throw NotFound error if network does not exist<br>  createSensor - should throw NotFound error if gateway does not exist<br> **API**<br>  POST - should create a sensor<br>  POST - should return ConflictError if the sensor already exists<br>  **E2E**<br>  POST - should create a sensor and return 201<br>  POST - should return BadRequest if required fields are missing<br>  POST - should return ConflictError if sensor already exists     |
-| FR5.3 Retrieve a specific sensor                                         |     **Unit**<br> should return a sensor by MAC address<br> should throw NotFoundError when sensor does not exist<br> should handle multiple sensors with same MAC but different gateways<br> should get a sensor by MAC address<br> should throw NotFoundError if sensor does not exist<br> **Integration**<br> getSensor - should get a specific sensor<br> **API**<br> GET - should return a sensor<br> GET - should return NotFoundError if the sensor macAddress not exists<br>  **E2E**<br> GET - should return 200 and the sensor details<br> GET - should return NotFoundError if sensor does not exist<br> GET - should allow access for operators/viewers     |
-| FR5.4 Update a sensor                                                    |     **Unit**<br> should update sensor properties (SensorRepository (mock))<br> should throw NotFoundError when updating a non-existent sensor (SensorRepository (mock))<br> should throw ConflictError when new MAC address already exists (SensorRepository (mock))<br> should keep original values when empty strings are provided (SensorRepository (mock))<br> should update sensor properties (SensorRepository (db-test))<br> should throw NotFoundError if sensor does not exist (SensorRepository (db-test))<br> should throw ConflictError if new MAC address already exists (SensorRepository (db-test))<br> should keep the original properties if not updated (SensorRepository (db-test))<br> **Integration**<br> sensorUpdate - should update a sensor <br> **API**<br> PATCH - should update a sensor<br> PATCH - should return NotFoundError if the network is not found<br> PATCH - should return ConflictError if the sensor macAddress already exists<br>  **E2E**<br> PATCH - should update a sensor and return 204<br> PATCH - should return NotFoundError if sensor does not exist<br> PATCH - should return ConflictError if new MAC address already exists     |
-| FR5.5 Delete a specific sensor                                           |     **Unit**<br> should delete a sensor<br> should throw NotFoundError when deleting a non-existent sensor<br> should delete a sensor<br> **Integration**<br> deleteSensor - should delete a sensor via controller<br> **API**<br> DELETE - should delete a sensor<br> DELETE - should return NotFoundError if the sensor is not found<br>  **E2E**<br> DELETE - should delete a sensor and return 204<br> DELETE - should return NotFoundError if sensor does not exist     |
+| FR5.1 Retrieve all sensors of a gateway                                  |    9     |
+| FR5.2 Create a new sensor for a gateway                                  |     16    |
+| FR5.3 Retrieve a specific sensor                                         |    11     |
+| FR5.4 Update a sensor                                                    |    15     |
+| FR5.5 Delete a specific sensor                                           |    8     |
 | **FR6 Manage measurements**                                              |         |
 | FR6.1 Retrieve measurements for a set of sensors of a specific network |         |
 | FR6.2 Retrieve statistics for a set of sensors of a specific network   |         |
