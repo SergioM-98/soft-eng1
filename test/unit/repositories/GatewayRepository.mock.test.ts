@@ -302,7 +302,6 @@ describe("GatewayRepository: mocked database", () => {
         updatedGateway.network = { code: "networkCode" } as any;
 
         mockFind.mockReturnValueOnce([existingGateway]);
-        mockFind.mockReturnValueOnce([]);
         mockUpdate.mockReturnValueOnce([updatedGateway]);
         mockFind.mockReturnValueOnce([updatedGateway]);
 
@@ -416,7 +415,6 @@ describe("GatewayRepository: mocked database", () => {
         updatedGateway.network = { code: "networkCode" } as any;
 
         mockFind.mockReturnValueOnce([existingGateway]);
-        mockFind.mockReturnValueOnce([]);
         mockUpdate.mockReturnValueOnce([updatedGateway]);
         mockFind.mockReturnValueOnce([updatedGateway]);
 
@@ -522,7 +520,6 @@ describe("GatewayRepository: mocked database", () => {
         updatedGateway.network = { code: "networkCode" } as any;
 
         mockFind.mockReturnValueOnce([existingGateway]);
-        mockFind.mockReturnValueOnce([]);
         mockUpdate.mockReturnValueOnce([updatedGateway]);
         mockFind.mockReturnValueOnce([updatedGateway]);
 

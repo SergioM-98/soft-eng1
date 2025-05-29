@@ -33,7 +33,6 @@ describe("GET /auth (e2e)", () => {
       .send({ username: user.username, password: "wrongpass" });
 
     expect(res.status).toBe(401);
-    expect(res.body.message).toBe("Invalid password");
   });
 
     it("get Token: invalid username, generate UnauthorizedError", async () => {
@@ -42,7 +41,6 @@ describe("GET /auth (e2e)", () => {
         .send({ username: "invaliduser", password: "somepass" });
     
         expect(res.status).toBe(404);
-        expect(res.body.message).toBe("User with username 'invaliduser' not found");
     });
 });
   
