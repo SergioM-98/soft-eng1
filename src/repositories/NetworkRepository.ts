@@ -21,18 +21,18 @@ export class NetworkRepository {
       description: string
     ): Promise<NetworkDAO> {
 
+      // Check if any required fields is missing
+      throwBadRequestIfMissingFields(
+        {code, name, description},
+        (item) => item !== null && item !== undefined,
+        ["code"],
+      );
+
       // Check if networkCode already exists
       throwConflictIfFound(
         await this.repo.find({ where: { code } }),
         () => true,
         `Entity with code '${code}' already exists`
-      );
-
-      // Check if any required fields is missing
-      throwBadRequestIfMissingFields(
-        {code, name, description},
-        (item) => item !== null && item !== undefined,
-        ["code", "name", "description"],
       );
 
     return this.repo.save({
@@ -68,7 +68,7 @@ export class NetworkRepository {
     throwBadRequestIfMissingFields(
       {code, name, description},
       (item) => item !== null && item !== undefined,
-      ["code", "name", "description"],
+      ["code"],
     );
 
     // Check if current networkCode exists
