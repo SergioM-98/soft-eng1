@@ -37,7 +37,7 @@ describe("AuthController integration", () => {
 
     });
 
-    it("get Token: invalid password, generate UnauthorizedError", async () => {
+    it("get Token: invalid password, generate UnauthorizedError: integration authService, mapperService", async () => {
         const fakeUserDAO: UserDAO = {
             username: "testuser",
             password: "testpass",

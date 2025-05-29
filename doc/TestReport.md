@@ -30,11 +30,11 @@
 
   __Bottom up integration sequence for Gateways:__
 
-    step1: unit GatewaysRepository,
+    step1: unit (GatewaysRepository),
     
-    step2: integration gatewayController + validationService + mapperService,
+    step2: integration (gatewayController + validationService + mapperService),
 
-    step3: API testing gatewayRoutes + gatewayController + GatewayRepository
+    step3: system (gatewayRoutes + gatewayController + GatewayRepository)
 
   __Bottom up integration sequence for Sensor:__
 
@@ -45,6 +45,21 @@
     step3: API testing (sensorRoutes) 
 
     step4: system (sensorRoutes + sensorController + SensorRepository)
+  
+  __Bottom up integration sequence for Users:__
+
+    step1: unit (UserRepository)
+
+    step2: integration (userController + mapperService)
+
+    step3: system (userRoutes + userController + SensorRepository)
+
+  __Bottom up integration sequence for authentication__
+
+    step1: integration (authController + mapperService + authService)
+
+    step2: system (authRoutes + authController)
+
 
 # Tests
 
