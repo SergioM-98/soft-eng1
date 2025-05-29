@@ -9,7 +9,9 @@
 - [Dependency graph](#dependency-graph)
 - [Integration approach](#integration-approach)
 - [Tests](#tests)
-  - [Gateway tests tables](#gateway-tests-tables)
+  - [Gateway tests table](#gateway-tests-table)
+  - [Users tests table](#users-tests-table)
+  - [Authentication tests table](#authentication-tests-table)
 - [Coverage](#coverage)
   - [Coverage of FR](#coverage-of-fr)
   - [Coverage white box](#coverage-white-box)
@@ -73,10 +75,25 @@
 |-----------------------------------------------------------------------|--------------------------------------------------|--------------|----------------------|
 | Gateway Repository (mock test) | GatewayRepository | Unit | 10 test BB/eq partitioning, 32 test BB/boundary |
 | Gateway Controller (repository mocked) | gatewayController, validationService, mapperService | Integration | 10 BB/eq partitioning | 
-| Gateway Routes e2e (DB in memory) | gatewayRoutes, gatewayController, GatewayRepository | System | 15 test BB/eq partitioning, 6 test BB/boundary |
+| Gateway Routes e2e (DB in memory) | gatewayRoutes, gatewayController, GatewayRepository | System | 7 test BB/eq partitioning, 14 test BB/boundary |
 
 
-## Users test table
+## Users tests table
+
+| Test suite name                                                        | Object(s) tested                                 | Test level   | Technique used       |
+|-----------------------------------------------------------------------|--------------------------------------------------|--------------|----------------------|
+| User Repository (mock test) | UserRepository | Unit | 4 test WB/Path coverage, 2 WB/decision coverage |
+| User Repository (DB in memory) | UserRepository | Unit | 6 test WB/ path coverage, 7 test WB/ decision coverage|
+| User Controller (repository mocked) | userController, authService, mapperService | Integration | 4 test WB/path coverage | 
+| User Routes (controller mocked) | userRoutes | Integration | 1 test WB/path coverage, 3 test WB/decision coverage |
+| User Routes e2e (DB in memory) | userRoutes, userController, userRepository | System | 4 test BB/eq partitioning, 5 test BB/boundary |
+
+## Authentication tests table
+
+| Test suite name                                                        | Object(s) tested                                 | Test level   | Technique used       |
+|-----------------------------------------------------------------------|--------------------------------------------------|--------------|----------------------|
+| Authentication Controller | authController, authService, mapperService | Integration | 1 test WB/path coverage, 1 test WB/decision coverage | 
+| Authentication Routes e2e (DB in memory) | userRoutes, userController, userRepository | System | 1 test BB/eq partitioning, 2 test BB/boundary |
 
 | **Sensor Repository (mock)**                                            |                                 |              |                                                   |
 | create a new sensor                                        | SensorRepository (mock) | Unit         | WB/Path Coverage     |
