@@ -1,7 +1,5 @@
 # Test Report
 
-<The goal of this document is to explain how the application was tested, detailing how the test cases were defined and what they cover>
-
 # Contents
 
 - [Test Report](#test-report)
@@ -156,8 +154,6 @@ _*test done just to have a full coverage_
 
 ## Coverage of FR
 
-<Report in the following table the coverage of functional requirements and scenarios(from official requirements) >
-
 | Functional Requirement or scenario | Test(s) |
 | :--------------------------------: | :-----: |
 | **FR1 Authentication**                                                   |         |
@@ -198,4 +194,4 @@ there are more test than in this table, because some are used to have a better c
 
 ## Coverage white box
 
-Report here the screenshot of coverage values obtained with jest-- coverage
+![Coverage Report](./images/coverage.png "Coverage Report")
