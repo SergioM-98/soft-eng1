@@ -342,6 +342,76 @@ describe("MeasurementsController integration", () => {
 
       expect(validationService.checkNetworkExistence).toHaveBeenCalledWith("INVALID");
     });
+
+    it("retrieves measurements filtered by sensor MAC addresses", async () => {
+      (validationService.checkNetworkExistence as jest.Mock).mockResolvedValue(undefined);
+      mockSuccessfulRepository();
+
+      // Passa un array di MAC address per attivare il filtro
+      const sensorMacsToFilter = [mockSensorMac];
+
+      const result = await measurementsController.getMeasurementsByNetwork(
+        mockNetworkCode, 
+        dateRange.startDate, 
+        dateRange.endDate,
+        sensorMacsToFilter
+      );
+
+      expect(validationService.checkNetworkExistence).toHaveBeenCalledWith(mockNetworkCode);
+      
+      expect(Array.isArray(result)).toBe(true);
+      expect(result).toHaveLength(1);
+      expect(result[0]).toHaveProperty('sensorMacAddress', mockSensorMac);
+      expect(result[0]).toHaveProperty('stats');
+      expect(result[0]).toHaveProperty('measurements');
+    });
+
+    // Test per coprire le righe 76-81 di utils.ts
+    it("retrieves measurements filtered by sensor MAC addresses as comma-separated string", async () => {
+      (validationService.checkNetworkExistence as jest.Mock).mockResolvedValue(undefined);
+      mockSuccessfulRepository();
+
+      // Stringa invece di array
+      const sensorMacsAsString = "71:B1:CE:01:C6:A9,AA:BB:CC:DD:EE:FF";
+
+      const result = await measurementsController.getMeasurementsByNetwork(
+        mockNetworkCode, 
+        dateRange.startDate, 
+        dateRange.endDate,
+        sensorMacsAsString as any //Stringa invece di array
+      );
+
+      expect(validationService.checkNetworkExistence).toHaveBeenCalledWith(mockNetworkCode);
+      
+      expect(Array.isArray(result)).toBe(true);
+      expect(result).toHaveLength(1);
+      expect(result[0]).toHaveProperty('sensorMacAddress', mockSensorMac);
+    });
+
+    // Test per coprire la riga 69 di utils.ts
+    it("handles array with mixed types (string and non-string elements)", async () => {
+      (validationService.checkNetworkExistence as jest.Mock).mockResolvedValue(undefined);
+      mockSuccessfulRepository();
+
+      // Array misto
+      const mixedArray = [
+        mockSensorMac,       
+        null
+      ];
+
+      const result = await measurementsController.getMeasurementsByNetwork(
+        mockNetworkCode, 
+        dateRange.startDate, 
+        dateRange.endDate,
+        mixedArray as any 
+      );
+
+      expect(validationService.checkNetworkExistence).toHaveBeenCalledWith(mockNetworkCode);
+      
+      expect(Array.isArray(result)).toBe(true);
+      expect(result).toHaveLength(1);
+      expect(result[0]).toHaveProperty('sensorMacAddress', mockSensorMac);
+    });
   });
 
   // GET STATS BY NETWORK
@@ -354,6 +424,29 @@ describe("MeasurementsController integration", () => {
 
       const result = await measurementsController.getStatsByNetwork(
         mockNetworkCode, dateRange.startDate, dateRange.endDate
+      );
+
+      expect(validationService.checkNetworkExistence).toHaveBeenCalledWith(mockNetworkCode);
+
+      expect(Array.isArray(result)).toBe(true);
+      expect(result).toHaveLength(1);
+      expect(result[0]).toHaveProperty('sensorMacAddress', mockSensorMac);
+      expect(result[0]).toHaveProperty('stats');
+      expect(result[0]).not.toHaveProperty('measurements'); // Solo stats, non measurements
+    });
+
+    it("retrieves stats filtered by sensor MAC addresses", async () => {
+      (validationService.checkNetworkExistence as jest.Mock).mockResolvedValue(undefined);
+      mockSuccessfulRepository();
+
+      // Passa un array di MAC address per attivare il filtro
+      const sensorMacsToFilter = [mockSensorMac];
+
+      const result = await measurementsController.getStatsByNetwork(
+        mockNetworkCode, 
+        dateRange.startDate, 
+        dateRange.endDate,
+        sensorMacsToFilter 
       );
 
       expect(validationService.checkNetworkExistence).toHaveBeenCalledWith(mockNetworkCode);
@@ -390,5 +483,32 @@ describe("MeasurementsController integration", () => {
         expect(measurement.isOutlier).toBe(true);
       });
     });
+
+    it("retrieves outliers filtered by sensor MAC addresses", async () => {
+    (validationService.checkNetworkExistence as jest.Mock).mockResolvedValue(undefined);
+    mockSuccessfulRepository();
+
+    // Passa un array di MAC address per attivare il filtro
+    const sensorMacsToFilter = [mockSensorMac];
+
+    const result = await measurementsController.getOutliersByNetwork(
+      mockNetworkCode, 
+      dateRange.startDate, 
+      dateRange.endDate,
+      sensorMacsToFilter 
+    );
+
+    expect(validationService.checkNetworkExistence).toHaveBeenCalledWith(mockNetworkCode);
+
+    expect(Array.isArray(result)).toBe(true);
+    expect(result).toHaveLength(1);
+    expect(result[0]).toHaveProperty('sensorMacAddress', mockSensorMac);
+    expect(result[0]).toHaveProperty('stats');
+    expect(result[0]).toHaveProperty('measurements');
+    
+    result[0].measurements.forEach((measurement: any) => {
+      expect(measurement.isOutlier).toBe(true);
+    });
+  });
   });
 });

@@ -77,11 +77,7 @@ export async function getOutliersBySensor(
   const stats = computeStats(value, startDate, endDate);
   const calculatedMeasurements = mapMeasurementsDAOToDTO({sensorMac, stats, measurements});
   if (measurements.length !== 0) {
-    calculatedMeasurements.measurements = calculatedMeasurements.measurements.filter((measurement) => {
-        if (measurement.isOutlier) {
-          return measurement;
-        }
-      });
+    calculatedMeasurements.measurements = calculatedMeasurements.measurements.filter((measurement) => measurement.isOutlier);
     }
   return calculatedMeasurements;
 }
@@ -114,7 +110,6 @@ export async function getMeasurementsByNetwork(
     );
   }
   
-
   return await Promise.all(
     sensors.map(async (sensor) => {
       const sensorMac = sensor.macAddress;
