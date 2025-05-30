@@ -21,7 +21,7 @@
 
 # Dependency graph
 
-     <report the here the dependency graph of EzElectronics>
+    ![Dependency Graph]( ./images/dependency-graph.png "Dependency Graph")
 
 # Integration approach
 
