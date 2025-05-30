@@ -100,10 +100,9 @@ export async function getMeasurementsByNetwork(
   const requiredMacs = parseStringArrayParam(sensorMacs);
   const network = await networkRepo().getNetworkByCode(networkCode);
 
-  // Extract sensors and assign gateway reference manually
   let sensors: SensorDAO[] = network.gateways.flatMap((gateway) => {
     return gateway.sensors.map((sensor) => {
-      sensor.gateway = gateway; // assign gateway back-reference
+      sensor.gateway = gateway;
       return sensor;
     });
   });
@@ -135,10 +134,9 @@ export async function getStatsByNetwork(
   const network = await networkRepo().getNetworkByCode(networkCode);
   const requiredMacs = parseStringArrayParam(sensorMacs);
 
-  // Extract sensors and assign gateway reference manually
   let sensors: SensorDAO[] = network.gateways.flatMap((gateway) => {
     return gateway.sensors.map((sensor) => {
-      sensor.gateway = gateway; // assign gateway back-reference
+      sensor.gateway = gateway;
       return sensor;
     });
   });
@@ -149,7 +147,6 @@ export async function getStatsByNetwork(
       requiredMacs.includes(sensor.macAddress)
     );
   }
-
 
   return await Promise.all(
     sensors.map(async (sensor) => {
@@ -172,7 +169,6 @@ export async function getOutliersByNetwork(
 
   const requiredMacs = parseStringArrayParam(sensorMacs);
 
-  // Extract sensors and assign gateway reference manually
   let sensors: SensorDAO[] = network.gateways.flatMap((gateway) => {
     return gateway.sensors.map((sensor) => {
       sensor.gateway = gateway; // assign gateway back-reference
