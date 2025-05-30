@@ -147,7 +147,7 @@ _*test done just to have a full coverage_
 | ------------------------------------------- | ------------------------------------------------------------------ | ----------- | ------------------------------------------------------ |
 | Measurement Repository (mock test)          | MeasurementRepository                                              | Unit        | 2 test WB/Path Coverage, 3 test WB/Decision Coverage   |
 | Measurements Repository (mock test)         | MeasurementsRepository                                             | Unit        | 4 test WB/Path Coverage, 3 test WB/Decision Coverage   |
-| Measurements Controller (repository mocked) | measurementsController, validationService, mapperService           | Integration |        7 testWB/Path Coverage, 8 test WB/Decision Coverage                                               |
+| Measurements Controller (repository mocked) | measurementsController, validationService, mapperService           | Integration |        12 testWB/Path Coverage, 8 test WB/Decision Coverage                                               |
 | Measurement Routes (controller mocked)     | measurementRoutes                                                 | Integration | 7 test WB/Path Coverage, 22 test WB/Decision Coverage  |
 | Measurements Routes e2e (db-in-memory)      | measurementRoutes, measurementsController, MeasurementsRepository, MeasurementRepository | System      | 16 test WB/Path Coverage, 22 test WB/Decision Coverage |
 # Coverage
@@ -186,9 +186,9 @@ _*test done just to have a full coverage_
 | FR6.2 Retrieve statistics for a set of sensors of a specific network   |     10    |
 | FR6.3 Retrieve outliers for a set of sensors of a specific network     |      9   |
 | FR6.4 Store measurements for a specific sensor                           |   22     |
-| FR6.5 Retrieve measurements for a specific sensor                        |    14    |
-| FR6.6 Retrieve statistics for a specific sensor                          |    14    |
-| FR6.7 Retrieve outliers for a specific sensor                            |      13   |
+| FR6.5 Retrieve measurements for a specific sensor                        |    17    |
+| FR6.6 Retrieve statistics for a specific sensor                          |    15    |
+| FR6.7 Retrieve outliers for a specific sensor                            |      14   |
 
 there are more test than in this table, because some are used to have a better coverage, but don't have FR associated to it
 
