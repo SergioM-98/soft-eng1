@@ -30,4 +30,18 @@ describe("AuthService unit test", () => {
             .rejects
             .toThrow(UnauthorizedError);
     });
+
+    it('should throw UnauthorizedError for token with wrong secret', async () => {
+      // Crea un token con una chiave segreta diversa
+      const tokenWithWrongSecret = jwt.sign(user,'wrong-secret-key');
+      const authHeader = `Bearer ${tokenWithWrongSecret}`;
+
+      await expect(processToken(authHeader))
+        .rejects
+        .toThrow(UnauthorizedError);
+        
+      await expect(processToken(authHeader))
+        .rejects
+        .toThrow(/invalid signature/);
+    });
 });
