@@ -5,12 +5,13 @@ import { NotFoundError } from '@models/errors/NotFoundError';
 import {User as UserDTO} from '@dto/User';
 import jwt from 'jsonwebtoken';
 import { SECRET_KEY, TOKEN_LIFESPAN } from "@config";
+import { UserType } from "@models/UserType";
 
 jest.mock('@repositories/UserRepository');
 
 const user: UserDTO = {
     username: 'testuser',
-    type: 'viewer',
+    type: UserType.Viewer,
     password: 'testpass'
 }
 

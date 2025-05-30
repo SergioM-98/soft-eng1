@@ -81,7 +81,7 @@ export function createGatewayDTO(
     macAddress,
     name,
     description,
-    sensors: sensors ? sensors.map((sensor) => mapSensorDAOToDTO(sensor)) : undefined
+    sensors: sensors?.length ? sensors.map((sensor) => mapSensorDAOToDTO(sensor)) : undefined
   }) as GatewayDTO;
 }
 
@@ -99,7 +99,7 @@ export function createNetworkDTO(
     code,
     name,
     description,
-    gateways: gateways ? gateways.map((gateway) => mapGatewayDAOToDTO(gateway)) : undefined
+    gateways: gateways?.length ? gateways.map((gateway) => mapGatewayDAOToDTO(gateway)) : undefined
   }) as NetworkDTO;
 }
 
