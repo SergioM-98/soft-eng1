@@ -100,7 +100,8 @@ router.get(
       const data = await getMeasurementsByNetwork(
         req.params.networkCode,
         req.query.startDate as string,
-        req.query.endDate as string
+        req.query.endDate as string,
+        req.query.sensorMacs as string[]
       );
       res.status(200).json(data);
     } catch (error) {
@@ -118,7 +119,8 @@ router.get(
       const data = await getStatsByNetwork(
         req.params.networkCode,
         req.query.startDate as string,
-        req.query.endDate as string
+        req.query.endDate as string,
+        req.query.sensorMacs as string[]
       );
       res.status(200).json(data);
     } catch (error) {
@@ -136,7 +138,8 @@ router.get(
       const data = await getOutliersByNetwork(
         req.params.networkCode,
         req.query.startDate as string,
-        req.query.endDate as string
+        req.query.endDate as string,
+        req.query.sensorMacs as string[]
       );
       res.status(200).json(data);
     } catch (error) {
