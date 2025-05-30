@@ -14,6 +14,7 @@
   - [Users tests table](#users-tests-table)
   - [Authentication tests table](#authentication-tests-table)
   - [Sensor tests table](#sensor-tests-table)
+  - [Network tests table](#network-tests-table)
 - [Coverage](#coverage)
   - [Coverage of FR](#coverage-of-fr)
   - [Coverage white box](#coverage-white-box)
@@ -59,6 +60,16 @@
     step1: integration (authController + mapperService + authService)
 
     step2: system (authRoutes + authController)
+
+  __Bottom up integration sequence for Network:__
+
+    step1: unit (NetworkRepository)
+
+    step2: integration (networkController + validationService + mapperService)
+
+    step3: API testing (networkRoutes)
+
+    step4: system (networkRoutes + networkController + NetworkRepository)
 
 
 # Tests
@@ -111,6 +122,16 @@ _*test done just to have a full coverage_
 |Sensor Routes (controller mocked)|sensorRoutes|Integration|5 test WB/Path Coverage, 9 test WB/Decision Coverage|
 |Sensor Routes e2e (db-in-memory)|sensorRoutes, sensorController, sensorRepository|System|7 test WB/Path Coverage, 12 test WB/Decision Coverage|
 
+## Network tests table
+
+| Test suite name                                   | Object(s) tested                                         | Test level   | Technique used                                 |
+|---------------------------------------------------|----------------------------------------------------------|--------------|-----------------------------------------------|
+| Network Repository (mock test)                    | NetworkRepository                                        | Unit         | 4 test WB/Path Coverage, 2 test WB/Decision Coverage |
+| Network Repository (DB in memory)                 | NetworkRepository                                        | Unit         | 2 test WB/Path Coverage, 2 test WB/Decision Coverage |
+| Network Controller (repository mocked)            | networkController, validationService, mapperService      | Integration  | 4 test WB/Path Coverage, 2 test WB/Decision Coverage |
+| Network Routes (controller mocked)                | networkRoutes                                            | Integration  | 2 test WB/Path Coverage, 3 test WB/Decision Coverage |
+| Network Routes e2e (DB in memory)                 | networkRoutes, networkController, NetworkRepository      | System       | 4 test BB/eq partitioning, 5 test BB/boundary |
+
 # Coverage
 
 ## Coverage of FR
@@ -127,11 +148,11 @@ _*test done just to have a full coverage_
 | FR2.3 Retrieve a specific user                                           |    6    |
 | FR2.4 Delete a specific user                                             |    4    |
 | **FR3 Manage networks**                                                  |         |
-| FR3.1 Retrieve all networks                                              |         |
-| FR3.2 Create a new network                                               |         |
-| FR3.3 Retrieve a specific network                                        |         |
-| FR3.4 Update a network                                                   |         |
-| FR3.5 Delete a specific network                                          |         |
+| FR3.1 Retrieve all networks                                              |    8    |
+| FR3.2 Create a new network                                               |    14   |
+| FR3.3 Retrieve a specific network                                        |    6    |
+| FR3.4 Update a network                                                   |    8    |
+| FR3.5 Delete a specific network                                          |    6    |
 | **FR4 Manage gateways**                                                  |         |
 | FR4.1 Retrieve all gateways of a network                                 |    9    |
 | FR4.2 Create a new gateway for a network                                 |    16   |
