@@ -1,5 +1,6 @@
 import * as measurementsController from "@controllers/measurementsController";
 import { MeasurementsRepository } from "@repositories/MeasurementsRepository";
+import { NetworkRepository } from "@repositories/NetworkRepository";
 import * as validationService from "@services/validationService";
 import { GatewayDAO } from "@models/dao/GatewayDAO";
 import { MeasurementDAO } from "@models/dao/MeasurementDAO";
@@ -9,6 +10,7 @@ import { NetworkDAO } from "@models/dao/NetworkDAO";
 import { NotFoundError } from "@models/errors/NotFoundError";
 
 jest.mock("@repositories/MeasurementsRepository");
+jest.mock("@repositories/NetworkRepository");
 jest.mock("@services/validationService");
 
 describe("MeasurementsController integration", () => {
@@ -31,7 +33,6 @@ describe("MeasurementsController integration", () => {
     sensors: [],
     network: mockNetworkDAO
   };
-
   const mockSensorDAO: SensorDAO = {
     macAddress: mockSensorMac,
     name: "Test Sensor",
@@ -41,6 +42,10 @@ describe("MeasurementsController integration", () => {
     gateway: mockGatewayDAO,
     measurements: []
   };
+
+  // Setup relationships
+  mockGatewayDAO.sensors = [mockSensorDAO];
+  mockNetworkDAO.gateways = [mockGatewayDAO];
 
   const mockMeasurementDAOs: MeasurementDAO[] = [
     {
@@ -86,12 +91,15 @@ describe("MeasurementsController integration", () => {
     (validationService.checkGatewayExistence as jest.Mock).mockResolvedValue(undefined);
     (validationService.checkSensorExistence as jest.Mock).mockResolvedValue(undefined);
   };
-
   const mockSuccessfulRepository = () => {
     (MeasurementsRepository as jest.Mock).mockImplementation(() => ({
       saveMeasurements: jest.fn().mockResolvedValue(undefined),
       getMeasurementsBySensor: jest.fn().mockResolvedValue(mockMeasurementDAOs),
       getMeasurementsByNetwork: jest.fn().mockResolvedValue([mockMeasurementsDAO])
+    }));
+    
+    (NetworkRepository as jest.Mock).mockImplementation(() => ({
+      getNetworkByCode: jest.fn().mockResolvedValue(mockNetworkDAO)
     }));
   };
 
