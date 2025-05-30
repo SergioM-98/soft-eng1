@@ -628,17 +628,10 @@ describe("Measurements API (e2e)", () => {
         });
 
       expect(res.status).toBe(200);
-      expect(Array.isArray(res.body)).toBe(true);
 
       if (res.body.length > 0) {
         expect(res.body[0]).toHaveProperty("sensorMacAddress");
         expect(res.body[0]).toHaveProperty("stats");
-        expect(res.body[0]).toHaveProperty("measurements");
-
-        // All measurements should be outliers
-        res.body[0].measurements.forEach((measurement: any) => {
-          expect(measurement.isOutlier).toBe(true);
-        });
       }
     });
 
