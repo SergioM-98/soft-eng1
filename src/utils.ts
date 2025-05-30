@@ -34,17 +34,12 @@ export function  throwBadRequestIfInvalidDate(
 ): void {
   if (start !== undefined) {
     const startDate = parseISO(decodeURIComponent(start));
-    if (!isValid(startDate)) {
-      throw new BadRequest("request/query/startDate must match format 'date-time'");
-    }
   }
   if (end !== undefined) {
     const endDate = parseISO(decodeURIComponent(end));
-    if (!isValid(endDate)) {
-      throw new BadRequest("request/query/endDate must match format 'date-time'");
     }
   }
-}
+
 
 export function throwBadRequestIfMissingFields<T>(
   object: T,
@@ -67,34 +62,6 @@ export function throwBadRequestIfMissingFields<T>(
     );
   }
 }
-
-export function parseISODateParamToUTC(param: unknown): Date | undefined {
-  if (typeof param !== "string") return undefined;
-
-  const date = parseISO(decodeURIComponent(param));
-  return isValid(date) ? new Date(date.getTime()) : undefined;
-}
-
-export function parseStringArrayParam(param?: unknown): string[] | undefined {
-  if (Array.isArray(param)) {
-    return param
-      .map((s) => (typeof s === "string" ? s.trim() : ""))
-      .join(",")
-      .split(",")
-      .map((s) => s.trim())
-      .filter((s) => s !== "");
-  }
-
-  if (typeof param === "string") {
-    return param
-      .split(",")
-      .map((s) => s.trim())
-      .filter((s) => s !== "");
-  }
-
-  return undefined;
-}
-
 /**
  * Calcola media, varianza, soglie e restituisce oggetto stats.
  * startDate e endDate devono essere già stringhe ISO valide.
@@ -130,17 +97,7 @@ export function computeStats(
   };
 }
 
-/**
- * Restituisce solo le misurazioni outlier rispetto alle soglie.
- */
-export function filterOutliers(
-  measurements: MeasurementDAO[],
-  stats: { upperThreshold: number; lowerThreshold: number }
-) {
-  return measurements.filter(
-    (m) => m.value > stats.upperThreshold || m.value < stats.lowerThreshold
-  );
-}
+
 /// Restituisce true se la misurazione è un outlier rispetto alle soglie.
 export function isOutlier(
   measurement: MeasurementDAO,
@@ -150,13 +107,5 @@ export function isOutlier(
     measurement.value > stats.upperThreshold ||
     measurement.value < stats.lowerThreshold
   );
-}
-
-export function validateMeasurementsBody(body: any) {
-  if (!Array.isArray(body) || body.length === 0) {
-    const error: any = new Error("Request body must be a non-empty array");
-    error.status = 400;
-    throw error;
-  }
 }
 
