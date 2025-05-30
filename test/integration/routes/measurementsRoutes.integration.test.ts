@@ -328,7 +328,7 @@ describe("MeasurementsRoutes integration", () => {
       expect(response.body).toEqual(mockMeasurements);
       expect(authService.processToken).toHaveBeenCalledWith(token, []);
       expect(measurementsController.getMeasurementsByNetwork).toHaveBeenCalledWith(
-        "NET01", "2025-02-18T16:00:00+01:00", "2025-02-18T18:00:00+01:00"
+        "NET01", "2025-02-18T16:00:00+01:00", "2025-02-18T18:00:00+01:00", ["71:B1:CE:01:C6:A9"]
       );
     });
 
@@ -399,7 +399,7 @@ describe("MeasurementsRoutes integration", () => {
       expect(response.body).toEqual(mockStats);
       expect(authService.processToken).toHaveBeenCalledWith(token, []);
       expect(measurementsController.getStatsByNetwork).toHaveBeenCalledWith(
-        "NET01", "2025-02-18T16:00:00+01:00", "2025-02-18T18:00:00+01:00"
+        "NET01", "2025-02-18T16:00:00+01:00", "2025-02-18T18:00:00+01:00", ["71:B1:CE:01:C6:A9"]
       );
     });
 
@@ -471,7 +471,7 @@ describe("MeasurementsRoutes integration", () => {
       expect(response.body).toEqual(mockOutliers);
       expect(authService.processToken).toHaveBeenCalledWith(token, []);
       expect(measurementsController.getOutliersByNetwork).toHaveBeenCalledWith(
-        "NET01", "2025-02-18T16:00:00+01:00", "2025-02-18T18:00:00+01:00"
+        "NET01", "2025-02-18T16:00:00+01:00", "2025-02-18T18:00:00+01:00", ["71:B1:CE:01:C6:A9"]
       );
     });
 

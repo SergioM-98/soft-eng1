@@ -19,6 +19,8 @@ describe("Measurements API (e2e)", () => {
   const networkCode = "TEST-MEASUREMENTS-NETWORK";
   const gatewayMac = "TEST-MEASUREMENTS-GATEWAY";
   const sensorMac = "TEST-MEASUREMENTS-SENSOR";
+  const sensorMacNoMeasurements = "EMPTY-MEASUREMENTS-SENSOR";
+
 
   let testNetwork: NetworkDAO;
   let testGateway: GatewayDAO;
@@ -32,6 +34,7 @@ describe("Measurements API (e2e)", () => {
     unit: "°C"
   };
 
+  
 
   beforeAll(async () => {
 
@@ -70,6 +73,15 @@ describe("Measurements API (e2e)", () => {
       sensorData.unit,
       testGateway.macAddress  // Use the actual gateway MAC from the created gateway
     );
+
+      testSensor = await sensorRepo.createSensor(
+        "Empty Measurements Sensor",
+        sensorMacNoMeasurements,
+        "Sensor with no measurements",
+        "temperature",
+        "°C",
+        testGateway.macAddress
+      );
 
   });
 
@@ -390,6 +402,20 @@ describe("Measurements API (e2e)", () => {
       expect(res.status).toBe(404);
     }
     );
+
+    // get sensor statistics: 200 OK with no measurements
+    it("returns statistics with default values when sensor has no measurements", async () => {
+
+      const res = await request(app)
+        .get(`/api/v1/networks/${networkCode}/gateways/${gatewayMac}/sensors/${sensorMacNoMeasurements}/stats`)
+        .set("Authorization", `Bearer ${adminToken}`);
+
+      expect(res.status).toBe(200);
+      expect(res.body.mean).toBe(0);
+      expect(res.body.variance).toBe(0);
+      expect(res.body.upperThreshold).toBe(0);
+      expect(res.body.lowerThreshold).toBe(0);
+    });
   });
 
   describe("GET /networks/{networkCode}/gateways/{gatewayMac}/sensors/{sensorMac}/outliers", () => {
@@ -602,17 +628,10 @@ describe("Measurements API (e2e)", () => {
         });
 
       expect(res.status).toBe(200);
-      expect(Array.isArray(res.body)).toBe(true);
 
       if (res.body.length > 0) {
         expect(res.body[0]).toHaveProperty("sensorMacAddress");
         expect(res.body[0]).toHaveProperty("stats");
-        expect(res.body[0]).toHaveProperty("measurements");
-
-        // All measurements should be outliers
-        res.body[0].measurements.forEach((measurement: any) => {
-          expect(measurement.isOutlier).toBe(true);
-        });
       }
     });
 

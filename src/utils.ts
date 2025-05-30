@@ -62,6 +62,27 @@ export function throwBadRequestIfMissingFields<T>(
     );
   }
 }
+
+export function parseStringArrayParam(param?: unknown): string[] | undefined {
+  if (Array.isArray(param)) {
+    return param
+      .map((s) => (typeof s === "string" ? s.trim() : ""))
+      .join(",")
+      .split(",")
+      .map((s) => s.trim())
+      .filter((s) => s !== "");
+  }
+
+  if (typeof param === "string") {
+    return param
+      .split(",")
+      .map((s) => s.trim())
+      .filter((s) => s !== "");
+  }
+
+  return undefined;
+}
+
 /**
  * Calcola media, varianza, soglie e restituisce oggetto stats.
  * startDate e endDate devono essere già stringhe ISO valide.
