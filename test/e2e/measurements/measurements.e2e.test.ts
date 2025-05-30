@@ -293,7 +293,7 @@ describe("Measurements API (e2e)", () => {
         .get(`/api/v1/networks/${networkCode}/gateways/${gatewayMac}/sensors/${sensorMac}/measurements`)
         .set("Authorization", `Bearer ${adminToken}`)
         .query({
-          startDate: undefined, // Invalid date format
+          startDate: "invalide-date-format", // Invalid date format
           endDate: "2025-02-18T18:00:00+01:00"
         });
 
@@ -320,7 +320,7 @@ describe("Measurements API (e2e)", () => {
         });
 
       expect(res.status).toBe(200);
-      expect(Array.isArray(res.body)).toBe(true);
+      expect(Array.isArray(res.body.measurements)).toBe(true);
     });
   });
 
