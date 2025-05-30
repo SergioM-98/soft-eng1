@@ -147,7 +147,7 @@ export function createMeasurementsDTO(
   measurements: MeasurementDAO[]
 ): MeasurementsDTO {
   return removeNullAttributes({
-    sensorMac,
+    sensorMacAddress: sensorMac,
     stats: {
       startDate: stats.startDate,
       endDate: stats.endDate,

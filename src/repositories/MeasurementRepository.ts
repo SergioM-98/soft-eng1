@@ -16,7 +16,7 @@ export class MeasurementRepository {
 
   //Salvo in measurement, get/store - non le chiamo cosi ma sono cosi
   async saveMeasurements(
-    measurements: MeasurementDAO[],
+    measurements: any[],
     measurementsId: number
   ): Promise<void[]> {
     measurements.forEach(entry => {

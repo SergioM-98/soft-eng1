@@ -28,18 +28,21 @@ export function throwConflictIfFound<T>(
 
 // Funzione utils... data ( controlla se è una data valida ) e la converte in UTC
 //  e chiamo errore 400 che sta in utils.ts // se mi da undefined e se le date sono inserite in modo sequenziale
-export function  throwBadRequestIfInvalidDate<T>(
-  start: string,
-  end: string,
+export function  throwBadRequestIfInvalidDate(
+  start?: string,
+  end?: string,
 ): void {
-  // Arriva in formato string, non date:
-  const startDate = parseISO(decodeURIComponent(start));
-  const endDate = parseISO(decodeURIComponent(end));
-  if (startDate === undefined) {
-    throw new BadRequest("request/query/startDate must match format 'date-time'");
+  if (start !== undefined) {
+    const startDate = parseISO(decodeURIComponent(start));
+    if (!isValid(startDate)) {
+      throw new BadRequest("request/query/startDate must match format 'date-time'");
+    }
   }
-  if (endDate === undefined) {
-    throw new BadRequest("request/query/endDate must match format 'date-time'");
+  if (end !== undefined) {
+    const endDate = parseISO(decodeURIComponent(end));
+    if (!isValid(endDate)) {
+      throw new BadRequest("request/query/endDate must match format 'date-time'");
+    }
   }
 }
 

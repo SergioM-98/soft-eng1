@@ -109,7 +109,7 @@ export async function getStatsByNetwork(
       const sensorMac = measurement.sensor.macAddress;
       const gatewayMac = measurement.sensor.gateway.macAddress;
       const stats = await getStatsBySensor(networkCode, gatewayMac, sensorMac, startDate, endDate);
-      return { sensorMac:sensorMac , stats: stats };
+      return { sensorMacAddress:sensorMac , stats: stats };
     }));
 }
 

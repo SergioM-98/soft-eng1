@@ -18,7 +18,7 @@ constructor() {
 async saveMeasurements(
     //Controllo che esiste un sansorMAC, collegato a Measurements, che è collegato a Measurement
     sensorMac: string,
-    measurements: MeasurementDAO[] 
+    measurements: any[]
 ): Promise<void> {
     measurements.forEach(entry => {
         throwBadRequestIfMissingFields(
