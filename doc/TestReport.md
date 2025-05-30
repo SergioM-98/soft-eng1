@@ -15,6 +15,7 @@
   - [Authentication tests table](#authentication-tests-table)
   - [Sensor tests table](#sensor-tests-table)
   - [Network tests table](#network-tests-table)
+  - [Measurement tests table](#measurement-tests-table)
 - [Coverage](#coverage)
   - [Coverage of FR](#coverage-of-fr)
   - [Coverage white box](#coverage-white-box)
@@ -70,6 +71,16 @@
     step3: API testing (networkRoutes)
 
     step4: system (networkRoutes + networkController + NetworkRepository)
+  
+  __Bottom up integration sequence for Measurements:__
+
+    step1: unit (MeasurementRepository + MeasurementsRepository)
+
+    step2: integration (measurementsController + validationService + mapperService)
+
+    step3: API testing (measurementsRoutes)
+
+    step4: system (measurementsRoutes + measurementsController + MeasurementsRepository + MeasurementRepository)
 
 
 # Tests
@@ -132,6 +143,15 @@ _*test done just to have a full coverage_
 | Network Routes (controller mocked)                | networkRoutes                                            | Integration  | 2 test WB/Path Coverage, 3 test WB/Decision Coverage |
 | Network Routes e2e (DB in memory)                 | networkRoutes, networkController, NetworkRepository      | System       | 4 test BB/eq partitioning, 5 test BB/boundary |
 
+## Measurement tests table
+
+| Test case name                              | Object(s) tested                                                   | Test level  | Technique used                                         |
+| ------------------------------------------- | ------------------------------------------------------------------ | ----------- | ------------------------------------------------------ |
+| Measurement Repository (mock test)          | MeasurementRepository                                              | Unit        | 2 test WB/Path Coverage, 3 test WB/Decision Coverage   |
+| Measurements Repository (mock test)         | MeasurementsRepository                                             | Unit        | 4 test WB/Path Coverage, 3 test WB/Decision Coverage   |
+| Measurements Controller (repository mocked) | measurementsController, validationService, mapperService           | Integration |        7 testWB/Path Coverage, 8 test WB/Decision Coverage                                               |
+| Measurement Routes (controller mocked)     | measurementRoutes                                                 | Integration | 7 test WB/Path Coverage, 22 test WB/Decision Coverage  |
+| Measurements Routes e2e (db-in-memory)      | measurementRoutes, measurementsController, MeasurementsRepository, MeasurementRepository | System      | 16 test WB/Path Coverage, 22 test WB/Decision Coverage |
 # Coverage
 
 ## Coverage of FR
@@ -166,13 +186,13 @@ _*test done just to have a full coverage_
 | FR5.4 Update a sensor                                                    |    15     |
 | FR5.5 Delete a specific sensor                                           |    8     |
 | **FR6 Manage measurements**                                              |         |
-| FR6.1 Retrieve measurements for a set of sensors of a specific network |         |
-| FR6.2 Retrieve statistics for a set of sensors of a specific network   |         |
-| FR6.3 Retrieve outliers for a set of sensors of a specific network     |         |
-| FR6.4 Store measurements for a specific sensor                           |         |
-| FR6.5 Retrieve measurements for a specific sensor                        |         |
-| FR6.6 Retrieve statistics for a specific sensor                          |         |
-| FR6.7 Retrieve outliers for a specific sensor                            |         |
+| FR6.1 Retrieve measurements for a set of sensors of a specific network |  14      |
+| FR6.2 Retrieve statistics for a set of sensors of a specific network   |     10    |
+| FR6.3 Retrieve outliers for a set of sensors of a specific network     |      9   |
+| FR6.4 Store measurements for a specific sensor                           |   22     |
+| FR6.5 Retrieve measurements for a specific sensor                        |    14    |
+| FR6.6 Retrieve statistics for a specific sensor                          |    14    |
+| FR6.7 Retrieve outliers for a specific sensor                            |      13   |
 
 there are more test than in this table, because some are used to have a better coverage, but don't have FR associated to it
 
