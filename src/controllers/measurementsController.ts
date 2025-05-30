@@ -29,6 +29,8 @@ export async function getMeasurementsBySensor(
 ): Promise<any> {
   await checkNetworkExistence(networkCode);
   await checkGatewayExistence(networkCode, gatewayMac);
+  await checkSensorExistence(sensorMac, gatewayMac);
+  
   const measurements = await repo().getMeasurementsBySensor(sensorMac, startDate, endDate);
   const value = measurements.map((measurement) => measurement.value);
   const stats = computeStats(value, startDate, endDate);
@@ -45,6 +47,8 @@ export async function getStatsBySensor(
 ): Promise<any> {
   await checkNetworkExistence(networkCode);
   await checkGatewayExistence(networkCode, gatewayMac);
+  await checkSensorExistence(sensorMac, gatewayMac);
+
   const measurements = await repo().getMeasurementsBySensor(sensorMac, startDate, endDate);
   const stats = computeStats(measurements.map((measurement) => measurement.value), startDate, endDate);
   
@@ -61,11 +65,18 @@ export async function getOutliersBySensor(
 ): Promise<any> {
   await checkNetworkExistence(networkCode);
   await checkGatewayExistence(networkCode, gatewayMac);
+  await checkSensorExistence(sensorMac, gatewayMac);
   const measurements = await repo().getMeasurementsBySensor(sensorMac, startDate, endDate);
   const value = measurements.map((measurement) => measurement.value);
   const stats = computeStats(value, startDate, endDate);
   const calculatedMeasurements = mapMeasurementsDAOToDTO({sensorMac, stats, measurements});
-  calculatedMeasurements.measurements = calculatedMeasurements.measurements.filter((measurement) => measurement.isOutlier);
+  if (measurements.length !== 0) {
+    calculatedMeasurements.measurements = calculatedMeasurements.measurements.filter((measurement) => {
+        if (measurement.isOutlier) {
+          return measurement;
+        }
+      });
+    }
   return calculatedMeasurements;
 }
   
