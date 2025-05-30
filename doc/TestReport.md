@@ -21,7 +21,7 @@
 
 # Dependency graph
 
-    ![Dependency Graph]( ./images/dependency-graph.png "Dependency Graph")
+  ![Dependency Graph](./images/dependency-graph.png "Dependency Graph")
 
 # Integration approach
 
