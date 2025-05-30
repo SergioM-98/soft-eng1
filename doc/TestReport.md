@@ -9,148 +9,128 @@
 - [Dependency graph](#dependency-graph)
 - [Integration approach](#integration-approach)
 - [Tests](#tests)
-  - [Gateway tests tables](#gateway-tests-tables)
-  - [Network tests tables](#network-tests-tables)
+  - [Service tests table](#service-tests-table)
+  - [Gateway tests table](#gateway-tests-table)
+  - [Users tests table](#users-tests-table)
+  - [Authentication tests table](#authentication-tests-table)
+  - [Sensor tests table](#sensor-tests-table)
+  - [Network tests table](#network-tests-table)
 - [Coverage](#coverage)
   - [Coverage of FR](#coverage-of-fr)
   - [Coverage white box](#coverage-white-box)
 
 # Dependency graph
 
-     <report the here the dependency graph of EzElectronics>
+  ![Dependency Graph](./images/dependency-graph.png "Dependency Graph")
 
 # Integration approach
 
-    <Write here the integration sequence you adopted, in general terms (top down, bottom up, mixed) and as sequence
+<One step will correspond to API testing, or testing unit route.js>
 
-    (ex: step1: unit A, step 2: unit A+B, step 3: unit A+B+C, etc)>
+  __Bottom up integration sequence for Gateways:__
 
-    <Some steps may correspond to unit testing (ex step1 in ex above)>
-
-    <One step will correspond to API testing, or testing unit route.js>
-
-    Bottom up integration sequence for Gateways:
-
-    step1: unit GatewaysRepository,
+    step1: unit (GatewaysRepository),
     
-    step2: integration gatewayController + validationService + mapperService,
+    step2: integration (gatewayController + validationService + mapperService),
 
-    step3: API testing gatewayRoutes + gatewayController + GatewayRepository,
+    step3: system (gatewayRoutes + gatewayController + GatewayRepository)
+
+  __Bottom up integration sequence for Sensor:__
+
+    step1: unit (SensorRepository), 
+
+    step2: integration (sensorController + validationService + mapperService,)
+
+    step3: API testing (sensorRoutes) 
+
+    step4: system (sensorRoutes + sensorController + SensorRepository)
+  
+  __Bottom up integration sequence for Users:__
+
+    step1: unit (UserRepository)
+
+    step2: integration (userController + mapperService)
+
+    step3: API testing (userRoutes)
+
+    step4: system (userRoutes + userController + SensorRepository)
+
+  __Bottom up integration sequence for authentication__
+
+    step1: integration (authController + mapperService + authService)
+
+    step2: system (authRoutes + authController)
+
+  __Bottom up integration sequence for Network:__
+
+    step1: unit (NetworkRepository)
+
+    step2: integration (networkController + validationService + mapperService)
+
+    step3: API testing (networkRoutes)
+
+    step4: system (networkRoutes + networkController + NetworkRepository)
+
 
 # Tests
 
 <in the table below list the test cases defined For each test report the object tested, the test level (API, integration, unit) and the technique used to define the test case (BB/ eq partitioning, BB/ boundary, WB/ statement coverage, etc)> <split the table if needed>
 
-## Gateway tests tables
+## Service tests table
+
+| Test suite name                                                        | Object(s) tested                                 | Test level   | Technique used       |
+|-----------------------------------------------------------------------|--------------------------------------------------|--------------|----------------------|
+| Auth Service (mock test) | authService | Unit | 3 WB/decision coverage |
+| Error Service (mock test) | errorService| Unit | 1 WB/decision coverage|
+
+_*test done just to have a full coverage_
+
+
+## Gateway tests table
+
+| Test suite name                                                        | Object(s) tested                                 | Test level   | Technique used       |
+|-----------------------------------------------------------------------|--------------------------------------------------|--------------|----------------------|
+| Gateway Repository (mock test) | GatewayRepository | Unit | 10 test BB/eq partitioning, 32 test BB/boundary |
+| Gateway Controller (repository mocked) | gatewayController, validationService, mapperService | Integration | 10 BB/eq partitioning | 
+| Gateway Routes e2e (DB in memory) | gatewayRoutes, gatewayController, GatewayRepository | System | 7 test BB/eq partitioning, 14 test BB/boundary |
+
+
+## Users tests table
+
+| Test suite name                                                        | Object(s) tested                                 | Test level   | Technique used       |
+|-----------------------------------------------------------------------|--------------------------------------------------|--------------|----------------------|
+| User Repository (mock test) | UserRepository | Unit | 4 test WB/Path coverage, 2 WB/decision coverage |
+| User Repository (DB in memory) | UserRepository | Unit | 1 test WB/ path coverage, 2 test WB/ decision coverage|
+| User Controller (repository mocked) | userController, mapperService | Integration | 4 test WB/path coverage | 
+| User Routes (controller mocked) | userRoutes | Integration | 1 test WB/path coverage, 3 test WB/decision coverage |
+| User Routes e2e (DB in memory) | userRoutes, userController, userRepository | System | 4 test BB/eq partitioning, 5 test BB/boundary |
+
+## Authentication tests table
+
+| Test suite name                                                        | Object(s) tested                                 | Test level   | Technique used       |
+|-----------------------------------------------------------------------|--------------------------------------------------|--------------|----------------------|
+| Authentication Controller | authController, authService, mapperService | Integration | 1 test WB/path coverage, 1 test WB/decision coverage | 
+| Authentication Routes e2e (DB in memory) | userRoutes, userController, userRepository | System | 1 test BB/eq partitioning, 2 test BB/boundary |
+
+## Sensor tests table
 
 | Test case name                                                        | Object(s) tested                                 | Test level   | Technique used        |
 |-----------------------------------------------------------------------|--------------------------------------------------|--------------|----------------------|
-| get all gateways                                                      | GatewayRepository                                | Unit         | BB/eq partitioning   |
-| get all gateways: no gateway                                          | GatewayRepository                                | Unit         | BB/eq partitioning   |
-| get all gateways: networkCode undefined                               | GatewayRepository                                | Unit         | BB/boundary          |
-| get all gateways: networkCode empty                                   | GatewayRepository                                | Unit         | BB/boundary          |
-| get all gateways: networkCode null                                    | GatewayRepository                                | Unit         | BB/boundary          |
-| get gateway by mac address                                            | GatewayRepository                                | Unit         | BB/eq partitioning   |
-| get gateway by mac address: not found                                 | GatewayRepository                                | Unit         | BB/eq partitioning   |
-| get gateway by mac address: not found (macAddress null)               | GatewayRepository                                | Unit         | BB/boundary          |
-| get gateway by mac address: not found (macAddress empty)              | GatewayRepository                                | Unit         | BB/boundary          |
-| get gateway by mac address: not found (networkCode undefined)         | GatewayRepository                                | Unit         | BB/boundary          |
-| get gateway by mac address: not found (networkCode null)              | GatewayRepository                                | Unit         | BB/boundary          |
-| get gateway by mac address: not found (networkCode empty)             | GatewayRepository                                | Unit         | BB/boundary          |
-| get gateway by mac address: not found (macAddress undefined)          | GatewayRepository                                | Unit         | BB/boundary          |
-| create gateway                                                        | GatewayRepository                                | Unit         | BB/eq partitioning   |
-| create gateway: conflict                                              | GatewayRepository                                | Unit         | BB/eq partitioning   |
-| create gateway: bad request if macAddress is undefined                | GatewayRepository                                | Unit         | BB/boundary          |
-| create gateway: bad request if macAddress is null                     | GatewayRepository                                | Unit         | BB/boundary          |
-| create gateway: bad request if name is undefined                      | GatewayRepository                                | Unit         | BB/boundary          |
-| create gateway: bad request if name is null                           | GatewayRepository                                | Unit         | BB/boundary          |
-| create gateway: bad request if description is undefined               | GatewayRepository                                | Unit         | BB/boundary          |
-| create gateway: bad request if description is null                    | GatewayRepository                                | Unit         | BB/boundary          |
-| create gateway: bad request if macAddress is empty                    | GatewayRepository                                | Unit         | BB/eq partitioning          |
-| update gateway                                                        | GatewayRepository                                | Unit         | BB/eq partitioning   |
-| update gateway: conflict (duplicate macAddress)                       | GatewayRepository                                | Unit         | BB/boundary   |
-| update gateway: macAddressBody empty                                  | GatewayRepository                                | Unit         | BB/boundary          |
-| update gateway: name empty                                            | GatewayRepository                                | Unit         | BB/boundary          |
-| update gateway: description empty                                     | GatewayRepository                                | Unit         | BB/boundary          |
-| update gateway: not found                                             | GatewayRepository                                | Unit         | BB/boundary          |
-| update gateway: macAddressBody undefined                              | GatewayRepository                                | Unit         | BB/boundary          |
-| update gateway: name undefined                                        | GatewayRepository                                | Unit         | BB/boundary          |
-| update gateway: description undefined                                 | GatewayRepository                                | Unit         | BB/boundary          |
-| update gateway: macAddressBody null                                   | GatewayRepository                                | Unit         | BB/boundary          |
-| update gateway: name null                                             | GatewayRepository                                | Unit         | BB/boundary          |
-| update gateway: description null                                      | GatewayRepository                                | Unit         | BB/eq partitioning         |
-| delete gateway                                                        | GatewayRepository                                | Unit         | BB/eq partitioning   |
-| delete gateway: not found                                             | GatewayRepository                                | Unit         | BB/boundary   |
-| delete gateway: macAddress undefined                                  | GatewayRepository                                | Unit         | BB/boundary          |
-| delete gateway: macAddress null                                       | GatewayRepository                                | Unit         | BB/boundary          |
-| delete gateway: macAddress empty                                      | GatewayRepository                                | Unit         | BB/boundary          |
-| delete gateway: networkCode undefined                                 | GatewayRepository                                | Unit         | BB/boundary          |
-| delete gateway: networkCode null                                      | GatewayRepository                                | Unit         | BB/boundary          |
-| delete gateway: networkCode empty                                     | GatewayRepository                                | Unit         | BB/boundary          |
-| get all Gateways integration: validationService, mapperService        | gatewayController, validationService, mapperService | Integration  | BB/eq partitioning        |
-| get all Gateways throws NotFoundError if Networks doesn't exist       | gatewayController, validationService                | Integration  | BB/eq partitioning         |
-| create Gateway integration: validationService                         | gatewayController, validationService                | Integration  | BB/eq partitioning        |
-| create Gateway throws not found error if Network doesn't exist        | gatewayController, validationService                | Integration  | BB/eq partitioning      |
-| get Gateway by MacAddress, integration: validationService, mapperService | gatewayController, validationService, mapperService | Integration  | BB/eq partitioning       |
-| getGatewayByMacAddress throws if checkNetworkExistence throws         | gatewayController, validationService                | Integration  | BB/eq partitioning          |
-| update Gateway calls checkNetworkExistence and repository with correct params | gatewayController, validationService                | Integration  |BB/eq partitioning  |
-| update Gateway throws if checkNetworkExistence throws                 | gatewayController, validationService                | Integration  | BB/eq partitioning       |
-| deleteGateway calls checkNetworkExistence and repository with correct params | gatewayController, validationService                | Integration  | BB/eq partitioning   |
-| deleteGateway throws if checkNetworkExistence throws                  | gatewayController, validationService                | Integration  | BB/eq partitioning         |
-| get all gateways of a network                              | GatewayRepository, gatewayController, gatewayRoutes | System       | BB/eq partitioning |
-| get all gateways, 404 error, network not found             | GatewayRepository, gatewayController, gatewayRoutes | System       | BB/eq partitioning |
-| create a gateway                                           | GatewayRepository, gatewayController, gatewayRoutes | System       | BB/eq partitioning  |
-| create a gateway, 400 error, invalid Input Body            | GatewayRepository, gatewayController, gatewayRoutes | System       | BB/boundary  |
-| create a gateway, 403 error, Viewer not authorized         | GatewayRepository, gatewayController, gatewayRoutes | System       | BB/boundary  |
-| create a gateway, 404 error, network not found             | GatewayRepository, gatewayController, gatewayRoutes | System       | BB/boundary  |
-| create a gateway, 409 error, gateway already exists        | GatewayRepository, gatewayController, gatewayRoutes | System       | BB/eq partitioning  |
-| get a gateway by MAC address                                         | GatewayRepository, gatewayController, gatewayRoutes | System       | BB/eq partitioning  |
-| get a gateway by MAC address, created by test                        | GatewayRepository, gatewayController, gatewayRoutes | System       | BB/eq partitioning  |
-| get a gateway by MAC address, 404 error, network not found           | GatewayRepository, gatewayController, gatewayRoutes | System       | BB/eq partitioning |
-| get a gateway by MAC address, 404 error, gateway not found           | GatewayRepository, gatewayController, gatewayRoutes | System       | BB/eq partitioning |
-| update a gateway                                                     | GatewayRepository, gatewayController, gatewayRoutes | System       | BB/eq partitioning |
-| update a gateway, 400 error, invalid Input Body                      | GatewayRepository, gatewayController, gatewayRoutes | System       | BB/boundary   |
-| update a gateway, 403 error, Viewer not authorized                   | GatewayRepository, gatewayController, gatewayRoutes | System       | BB/boundary   |
-| update a gateway, 404 error, network not found                       | GatewayRepository, gatewayController, gatewayRoutes | System       | BB/eq partitioning  |
-| update a gateway, 404 error, gateway not found                       | GatewayRepository, gatewayController, gatewayRoutes | System       | BB/eq partitioning  |
-| update a gateway, 409 error, gateway already exists                  | GatewayRepository, gatewayController, gatewayRoutes | System       | BB/eq partitioning |
-| delete a gateway                                                     | GatewayRepository, gatewayController, gatewayRoutes | System       | BB/eq partitioning  |
-| delete a gateway, 403 error, Viewer not authorized                   | GatewayRepository, gatewayController, gatewayRoutes | System       | BB/boundary   |
-| delete a gateway, 404 error, network not found                       | GatewayRepository, gatewayController, gatewayRoutes | System       | BB/eq partitioning  |
-| delete a gateway, 404 error, gateway not found                       | GatewayRepository, gatewayController, gatewayRoutes | System       | BB/eq partitioning  |
+|Sensor Repository (mock test)|sensorRepository|Unit|5 test WB/Path Coverage, 8 test WB/Decision Coverage|
+|Sensor Repository (db-in-memory)|sensorRepository|Unit|6 test WB/Path Coverage, 6 test WB/Decision Coverage|
+|Sensor Controller (repository mocked)|sensorController, validationService, mapperService|Integration|5 test WB/Path Coverage, 2 test WB/Decision Coverage|
+|Sensor Routes (controller mocked)|sensorRoutes|Integration|5 test WB/Path Coverage, 9 test WB/Decision Coverage|
+|Sensor Routes e2e (db-in-memory)|sensorRoutes, sensorController, sensorRepository|System|7 test WB/Path Coverage, 12 test WB/Decision Coverage|
 
-## Network tests tables
+## Network tests table
 
-| Test case name                                                        | Object(s) tested                                 | Test level   | Technique used        |
-|-----------------------------------------------------------------------|--------------------------------------------------|--------------|----------------------|
-| get all networks                                                      | NetworkRepository                                | Unit         | BB/eq partitioning   |
-| get all networks: empty                                               | NetworkRepository                                | Unit         | BB/eq partitioning   |
-| get network by code                                                   | NetworkRepository                                | Unit         | BB/eq partitioning   |
-| get network by code: not found                                        | NetworkRepository                                | Unit         | BB/boundary          |
-| create network                                                        | NetworkRepository                                | Unit         | BB/eq partitioning   |
-| create network: conflict                                              | NetworkRepository                                | Unit         | BB/eq partitioning   |
-| update network                                                        | NetworkRepository                                | Unit         | BB/eq partitioning   |
-| update network: not found                                             | NetworkRepository                                | Unit         | BB/boundary          |
-| update network: conflict                                              | NetworkRepository                                | Unit         | BB/eq partitioning   |
-| delete network                                                        | NetworkRepository                                | Unit         | BB/eq partitioning   |
-| delete network: not found                                             | NetworkRepository                                | Unit         | BB/boundary          |
-| get all networks integration: validationService, mapperService        | networkController, validationService, mapperService | Integration  | BB/eq partitioning   |
-| create network integration: validationService                         | networkController, validationService             | Integration  | BB/eq partitioning   |
-| update network integration: validationService                         | networkController, validationService             | Integration  | BB/eq partitioning   |
-| delete network integration: validationService                         | networkController, validationService             | Integration  | BB/eq partitioning   |
-| get all networks (API)                                                | NetworkRepository, networkController, networkRoutes | System     | BB/eq partitioning   |
-| get all networks, 404 error                                           | NetworkRepository, networkController, networkRoutes | System     | BB/boundary          |
-| create a network (API)                                                | NetworkRepository, networkController, networkRoutes | System     | BB/eq partitioning   |
-| create a network, 400 error, invalid Input Body                       | NetworkRepository, networkController, networkRoutes | System     | BB/boundary          |
-| create a network, 409 error, network already exists                   | NetworkRepository, networkController, networkRoutes | System     | BB/eq partitioning   |
-| get a network by code (API)                                           | NetworkRepository, networkController, networkRoutes | System     | BB/eq partitioning   |
-| get a network by code, 404 error                                      | NetworkRepository, networkController, networkRoutes | System     | BB/boundary          |
-| update a network (API)                                                | NetworkRepository, networkController, networkRoutes | System     | BB/eq partitioning   |
-| update a network, 400 error, invalid Input Body                       | NetworkRepository, networkController, networkRoutes | System     | BB/boundary          |
-| update a network, 404 error, network not found                        | NetworkRepository, networkController, networkRoutes | System     | BB/boundary          |
-| update a network, 409 error, code already exists                      | NetworkRepository, networkController, networkRoutes | System     | BB/eq partitioning   |
-| delete a network (API)                                                | NetworkRepository, networkController, networkRoutes | System     | BB/eq partitioning   |
-| delete a network, 404 error                                           | NetworkRepository, networkController, networkRoutes | System     | BB/boundary          |
+| Test suite name                                   | Object(s) tested                                         | Test level   | Technique used                                 |
+|---------------------------------------------------|----------------------------------------------------------|--------------|-----------------------------------------------|
+| Network Repository (mock test)                    | NetworkRepository                                        | Unit         | 4 test WB/Path Coverage, 2 test WB/Decision Coverage |
+| Network Repository (DB in memory)                 | NetworkRepository                                        | Unit         | 2 test WB/Path Coverage, 2 test WB/Decision Coverage |
+| Network Controller (repository mocked)            | networkController, validationService, mapperService      | Integration  | 4 test WB/Path Coverage, 2 test WB/Decision Coverage |
+| Network Routes (controller mocked)                | networkRoutes                                            | Integration  | 2 test WB/Path Coverage, 3 test WB/Decision Coverage |
+| Network Routes e2e (DB in memory)                 | networkRoutes, networkController, NetworkRepository      | System       | 4 test BB/eq partitioning, 5 test BB/boundary |
 
 # Coverage
 
@@ -160,9 +140,41 @@
 
 | Functional Requirement or scenario | Test(s) |
 | :--------------------------------: | :-----: |
-|                FRx                 |         |
-|                FRy                 |         |
-|                ...                 |         |
+| **FR1 Authentication**                                                   |         |
+| FR1.1 Authenticate user                                                  |    13    |
+| **FR2 Manage users**                                                     |         |
+| FR2.1 Retrieve all users                                                 |    9    |
+| FR2.2 Create a new user                                                  |    7    |
+| FR2.3 Retrieve a specific user                                           |    6    |
+| FR2.4 Delete a specific user                                             |    4    |
+| **FR3 Manage networks**                                                  |         |
+| FR3.1 Retrieve all networks                                              |    8    |
+| FR3.2 Create a new network                                               |    14   |
+| FR3.3 Retrieve a specific network                                        |    6    |
+| FR3.4 Update a network                                                   |    8    |
+| FR3.5 Delete a specific network                                          |    6    |
+| **FR4 Manage gateways**                                                  |         |
+| FR4.1 Retrieve all gateways of a network                                 |    9    |
+| FR4.2 Create a new gateway for a network                                 |    16   |
+| FR4.3 Retrieve a specific gateway                                        |    14   |
+| FR4.4 Update a gateway                                                   |    20   |
+| FR4.5 Delete a specific gateway                                          |    14   |
+| **FR5 Manage sensors**                                                   |         |
+| FR5.1 Retrieve all sensors of a gateway                                  |    9     |
+| FR5.2 Create a new sensor for a gateway                                  |     16    |
+| FR5.3 Retrieve a specific sensor                                         |    11     |
+| FR5.4 Update a sensor                                                    |    15     |
+| FR5.5 Delete a specific sensor                                           |    8     |
+| **FR6 Manage measurements**                                              |         |
+| FR6.1 Retrieve measurements for a set of sensors of a specific network |         |
+| FR6.2 Retrieve statistics for a set of sensors of a specific network   |         |
+| FR6.3 Retrieve outliers for a set of sensors of a specific network     |         |
+| FR6.4 Store measurements for a specific sensor                           |         |
+| FR6.5 Retrieve measurements for a specific sensor                        |         |
+| FR6.6 Retrieve statistics for a specific sensor                          |         |
+| FR6.7 Retrieve outliers for a specific sensor                            |         |
+
+there are more test than in this table, because some are used to have a better coverage, but don't have FR associated to it
 
 ## Coverage white box
 
