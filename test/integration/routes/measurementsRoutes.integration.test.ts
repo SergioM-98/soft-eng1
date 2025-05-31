@@ -17,6 +17,10 @@ describe("MeasurementsRoutes integration", () => {
     jest.clearAllMocks();
   });
 
+  const networkCode = "NET01";
+  const gatewayMac = "94:3F:BE:4C:4A:79";
+  const sensorMac = "71:B1:CE:01:C6:A9";
+
   describe("POST /networks/:networkCode/gateways/:gatewayMac/sensors/:sensorMac/measurements", () => {
     const mockMeasurements = [
       { createdAt: "2025-02-18T17:00:00+01:00", value: 1.8567 }
@@ -27,29 +31,29 @@ describe("MeasurementsRoutes integration", () => {
       (measurementsController.storeMeasurements as jest.Mock).mockResolvedValue(undefined);
 
       const response = await request(app)
-        .post("/api/v1/networks/NET01/gateways/94:3F:BE:4C:4A:79/sensors/71:B1:CE:01:C6:A9/measurements")
+        .post(`/api/v1/networks/${networkCode}/gateways/${gatewayMac}/sensors/${sensorMac}/measurements`)
         .set("Authorization", token)
         .send(mockMeasurements);
 
       expect(response.status).toBe(201);
       expect(authService.processToken).toHaveBeenCalledWith(token, [UserType.Admin, UserType.Operator]);
       expect(measurementsController.storeMeasurements).toHaveBeenCalledWith(
-        "NET01", "94:3F:BE:4C:4A:79", "71:B1:CE:01:C6:A9", mockMeasurements
+        networkCode, gatewayMac, sensorMac, mockMeasurements
       );
     });
 
     it("returns 401 UnauthorizedError", async () => {
       (authService.processToken as jest.Mock).mockImplementation(() => {
-        throw new UnauthorizedError("Unauthorized: Invalid token format");
+        throw new UnauthorizedError("Unauthorized: No token provided");
       });
 
       const response = await request(app)
-        .post("/api/v1/networks/NET01/gateways/94:3F:BE:4C:4A:79/sensors/71:B1:CE:01:C6:A9/measurements")
+        .post(`/api/v1/networks/${networkCode}/gateways/${gatewayMac}/sensors/${sensorMac}/measurements`)
         .set("Authorization", "Bearer invalid")
         .send(mockMeasurements);
 
       expect(response.status).toBe(401);
-      expect(response.body.message).toMatch(/Unauthorized/);
+      expect(response.body.message).toMatch("Unauthorized");
     });
 
     it("returns 403 InsufficientRightsError", async () => {
@@ -58,22 +62,22 @@ describe("MeasurementsRoutes integration", () => {
       });
 
       const response = await request(app)
-        .post("/api/v1/networks/NET01/gateways/94:3F:BE:4C:4A:79/sensors/71:B1:CE:01:C6:A9/measurements")
+        .post(`/api/v1/networks/${networkCode}/gateways/${gatewayMac}/sensors/${sensorMac}/measurements`)
         .set("Authorization", token)
         .send(mockMeasurements);
 
       expect(response.status).toBe(403);
-      expect(response.body.message).toMatch(/Insufficient rights/);
+      expect(response.body.message).toMatch("Insufficient rights");
     });
 
-    it("returns 404 when network/gateway/sensor not found", async () => {
+    it("returns 404 when sensor not found", async () => {
       (authService.processToken as jest.Mock).mockResolvedValue(undefined);
       (measurementsController.storeMeasurements as jest.Mock).mockRejectedValue(
         new NotFoundError("Entity not found")
       );
 
       const response = await request(app)
-        .post("/api/v1/networks/NET01/gateways/94:3F:BE:4C:4A:79/sensors/71:B1:CE:01:C6:A9/measurements")
+        .post(`/api/v1/networks/${networkCode}/gateways/${gatewayMac}/sensors/nonexistent/measurements`)
         .set("Authorization", token)
         .send(mockMeasurements);
 
@@ -81,25 +85,40 @@ describe("MeasurementsRoutes integration", () => {
       expect(response.body.message).toBe("Entity not found");
     });
 
-    it("handles controller errors", async () => {
+    it("returns 404 when gateway not found", async () => {
       (authService.processToken as jest.Mock).mockResolvedValue(undefined);
       (measurementsController.storeMeasurements as jest.Mock).mockRejectedValue(
-        new Error("Database error")
+        new NotFoundError("Entity not found")
       );
 
       const response = await request(app)
-        .post("/api/v1/networks/NET01/gateways/94:3F:BE:4C:4A:79/sensors/71:B1:CE:01:C6:A9/measurements")
+        .post(`/api/v1/networks/${networkCode}/gateways/nonexistent/sensors/${sensorMac}/measurements`)
         .set("Authorization", token)
         .send(mockMeasurements);
 
-      expect(response.status).toBe(500);
+      expect(response.status).toBe(404);
+      expect(response.body.message).toBe("Entity not found");
+    });
+    it("returns 404 when network not found", async () => {
+      (authService.processToken as jest.Mock).mockResolvedValue(undefined);
+      (measurementsController.storeMeasurements as jest.Mock).mockRejectedValue(
+        new NotFoundError("Entity not found")
+      );
+
+      const response = await request(app)
+        .post(`/api/v1/networks/nonexistent/gateways/${gatewayMac}/sensors/${sensorMac}/measurements`)
+        .set("Authorization", token)
+        .send(mockMeasurements);
+
+      expect(response.status).toBe(404);
+      expect(response.body.message).toBe("Entity not found");
     });
   });
 
   // GET /networks/{networkCode}/gateways/{gatewayMac}/sensors/{sensorMac}/measurements
   describe("GET /networks/:networkCode/gateways/:gatewayMac/sensors/:sensorMac/measurements", () => {
     const mockData = {
-      sensorMacAddress: "71:B1:CE:01:C6:A9",
+      sensorMacAddress: sensorMac,
       stats: { mean: 23.45, variance: 7.56, upperThreshold: 28.95, lowerThreshold: 17.95 },
       measurements: [
         { createdAt: "2025-02-18T15:30:00Z", value: 25.86, isOutlier: false }
@@ -111,7 +130,7 @@ describe("MeasurementsRoutes integration", () => {
       (measurementsController.getMeasurementsBySensor as jest.Mock).mockResolvedValue(mockData);
 
       const response = await request(app)
-        .get("/api/v1/networks/NET01/gateways/94:3F:BE:4C:4A:79/sensors/71:B1:CE:01:C6:A9/measurements")
+        .get(`/api/v1/networks/${networkCode}/gateways/${gatewayMac}/sensors/${sensorMac}/measurements`)
         .set("Authorization", token)
         .query({ startDate: "2025-02-18T16:00:00+01:00", endDate: "2025-02-18T18:00:00+01:00" });
 
@@ -119,21 +138,21 @@ describe("MeasurementsRoutes integration", () => {
       expect(response.body).toEqual(mockData);
       expect(authService.processToken).toHaveBeenCalledWith(token, []);
       expect(measurementsController.getMeasurementsBySensor).toHaveBeenCalledWith(
-        "NET01", "94:3F:BE:4C:4A:79", "71:B1:CE:01:C6:A9", "2025-02-18T16:00:00+01:00", "2025-02-18T18:00:00+01:00"
+        networkCode, gatewayMac, sensorMac, "2025-02-18T16:00:00+01:00", "2025-02-18T18:00:00+01:00"
       );
     });
 
     it("returns 401 UnauthorizedError", async () => {
       (authService.processToken as jest.Mock).mockImplementation(() => {
-        throw new UnauthorizedError("Unauthorized: Invalid token format");
+        throw new UnauthorizedError("Unauthorized: No token provided");
       });
 
       const response = await request(app)
-        .get("/api/v1/networks/NET01/gateways/94:3F:BE:4C:4A:79/sensors/71:B1:CE:01:C6:A9/measurements")
+        .get(`/api/v1/networks/${networkCode}/gateways/${gatewayMac}/sensors/${sensorMac}/measurements`)
         .set("Authorization", "Bearer invalid");
 
       expect(response.status).toBe(401);
-      expect(response.body.message).toMatch(/Unauthorized/);
+      expect(response.body.message).toMatch("Unauthorized");
     });
 
     it("returns 404 when sensor not found", async () => {
@@ -143,25 +162,42 @@ describe("MeasurementsRoutes integration", () => {
       );
 
       const response = await request(app)
-        .get("/api/v1/networks/NET01/gateways/94:3F:BE:4C:4A:79/sensors/nonexistent/measurements")
+        .get(`/api/v1/networks/${networkCode}/gateways/${gatewayMac}/sensors/nonexistent/measurements`)
         .set("Authorization", token);
 
       expect(response.status).toBe(404);
       expect(response.body.message).toBe("Entity not found");
     });
 
-    it("handles controller errors", async () => {
+    it("returns 404 when gateway not found", async () => {
       (authService.processToken as jest.Mock).mockResolvedValue(undefined);
       (measurementsController.getMeasurementsBySensor as jest.Mock).mockRejectedValue(
-        new Error("Database error")
+        new NotFoundError("Entity not found")
       );
 
       const response = await request(app)
-        .get("/api/v1/networks/NET01/gateways/94:3F:BE:4C:4A:79/sensors/71:B1:CE:01:C6:A9/measurements")
+        .get(`/api/v1/networks/${networkCode}/gateways/nonexistent/sensors/${sensorMac}/measurements`)
         .set("Authorization", token);
 
-      expect(response.status).toBe(500);
+      expect(response.status).toBe(404);
+      expect(response.body.message).toBe("Entity not found");
     });
+
+    it("returns 404 when network not found", async () => {
+      (authService.processToken as jest.Mock).mockResolvedValue(undefined);
+      (measurementsController.getMeasurementsBySensor as jest.Mock).mockRejectedValue(
+        new NotFoundError("Entity not found")
+      );
+
+      const response = await request(app)
+        .get(`/api/v1/networks/nonexistent/gateways/${sensorMac}/sensors/${sensorMac}/measurements`)
+        .set("Authorization", token);
+
+      expect(response.status).toBe(404);
+      expect(response.body.message).toBe("Entity not found");
+    });
+
+
   });
 
   // GET /networks/{networkCode}/gateways/{gatewayMac}/sensors/{sensorMac}/stats
@@ -180,7 +216,7 @@ describe("MeasurementsRoutes integration", () => {
       (measurementsController.getStatsBySensor as jest.Mock).mockResolvedValue(mockStats);
 
       const response = await request(app)
-        .get("/api/v1/networks/NET01/gateways/94:3F:BE:4C:4A:79/sensors/71:B1:CE:01:C6:A9/stats")
+        .get(`/api/v1/networks/${networkCode}/gateways/${gatewayMac}/sensors/${sensorMac}/stats`)
         .set("Authorization", token)
         .query({ startDate: "2025-02-18T16:00:00+01:00", endDate: "2025-02-18T18:00:00+01:00" });
 
@@ -188,21 +224,21 @@ describe("MeasurementsRoutes integration", () => {
       expect(response.body).toEqual(mockStats);
       expect(authService.processToken).toHaveBeenCalledWith(token, []);
       expect(measurementsController.getStatsBySensor).toHaveBeenCalledWith(
-        "NET01", "94:3F:BE:4C:4A:79", "71:B1:CE:01:C6:A9", "2025-02-18T16:00:00+01:00", "2025-02-18T18:00:00+01:00"
+        networkCode, gatewayMac, sensorMac, "2025-02-18T16:00:00+01:00", "2025-02-18T18:00:00+01:00"
       );
     });
 
     it("returns 401 UnauthorizedError", async () => {
       (authService.processToken as jest.Mock).mockImplementation(() => {
-        throw new UnauthorizedError("Unauthorized: Invalid token format");
+        throw new UnauthorizedError("Unauthorized: No token provided");
       });
 
       const response = await request(app)
-        .get("/api/v1/networks/NET01/gateways/94:3F:BE:4C:4A:79/sensors/71:B1:CE:01:C6:A9/stats")
+        .get(`/api/v1/networks/${networkCode}/gateways/${gatewayMac}/sensors/${sensorMac}/stats`)
         .set("Authorization", "Bearer invalid");
 
       expect(response.status).toBe(401);
-      expect(response.body.message).toMatch(/Unauthorized/);
+      expect(response.body.message).toMatch("Unauthorized");
     });
 
     it("returns 404 when sensor not found", async () => {
@@ -212,31 +248,45 @@ describe("MeasurementsRoutes integration", () => {
       );
 
       const response = await request(app)
-        .get("/api/v1/networks/NET01/gateways/94:3F:BE:4C:4A:79/sensors/nonexistent/stats")
+        .get(`/api/v1/networks/${networkCode}/gateways/${gatewayMac}/sensors/nonexistent/stats`)
         .set("Authorization", token);
 
       expect(response.status).toBe(404);
       expect(response.body.message).toBe("Entity not found");
     });
 
-    it("handles controller errors", async () => {
+    it("returns 404 when gateway not found", async () => {
       (authService.processToken as jest.Mock).mockResolvedValue(undefined);
       (measurementsController.getStatsBySensor as jest.Mock).mockRejectedValue(
-        new Error("Database error")
+        new NotFoundError("Entity not found")
       );
 
       const response = await request(app)
-        .get("/api/v1/networks/NET01/gateways/94:3F:BE:4C:4A:79/sensors/71:B1:CE:01:C6:A9/stats")
+        .get(`/api/v1/networks/${networkCode}/gateways/nonexistent/sensors/${sensorMac}/stats`)
         .set("Authorization", token);
 
-      expect(response.status).toBe(500);
+      expect(response.status).toBe(404);
+      expect(response.body.message).toBe("Entity not found");
+    });
+    it("returns 404 when network not found", async () => {
+      (authService.processToken as jest.Mock).mockResolvedValue(undefined);
+      (measurementsController.getStatsBySensor as jest.Mock).mockRejectedValue(
+        new NotFoundError("Entity not found")
+      );
+
+      const response = await request(app)
+        .get(`/api/v1/networks/nonexistent/gateways/${gatewayMac}/sensors/${sensorMac}/stats`)
+        .set("Authorization", token);
+
+      expect(response.status).toBe(404);
+      expect(response.body.message).toBe("Entity not found");
     });
   });
 
   // GET /networks/{networkCode}/gateways/{gatewayMac}/sensors/{sensorMac}/outliers
   describe("GET /networks/:networkCode/gateways/:gatewayMac/sensors/:sensorMac/outliers", () => {
     const mockOutliers = {
-      sensorMacAddress: "71:B1:CE:01:C6:A9",
+      sensorMacAddress: sensorMac,
       stats: { mean: 23.45, variance: 7.56, upperThreshold: 28.95, lowerThreshold: 17.95 },
       measurements: [
         { createdAt: "2025-02-18T15:30:00Z", value: 30.86, isOutlier: true }
@@ -248,7 +298,7 @@ describe("MeasurementsRoutes integration", () => {
       (measurementsController.getOutliersBySensor as jest.Mock).mockResolvedValue(mockOutliers);
 
       const response = await request(app)
-        .get("/api/v1/networks/NET01/gateways/94:3F:BE:4C:4A:79/sensors/71:B1:CE:01:C6:A9/outliers")
+        .get(`/api/v1/networks/${networkCode}/gateways/${gatewayMac}/sensors/${sensorMac}/outliers`)
         .set("Authorization", token)
         .query({ startDate: "2025-02-18T16:00:00+01:00", endDate: "2025-02-18T18:00:00+01:00" });
 
@@ -256,21 +306,21 @@ describe("MeasurementsRoutes integration", () => {
       expect(response.body).toEqual(mockOutliers);
       expect(authService.processToken).toHaveBeenCalledWith(token, []);
       expect(measurementsController.getOutliersBySensor).toHaveBeenCalledWith(
-        "NET01", "94:3F:BE:4C:4A:79", "71:B1:CE:01:C6:A9", "2025-02-18T16:00:00+01:00", "2025-02-18T18:00:00+01:00"
+        networkCode, gatewayMac, sensorMac, "2025-02-18T16:00:00+01:00", "2025-02-18T18:00:00+01:00"
       );
     });
 
     it("returns 401 UnauthorizedError", async () => {
       (authService.processToken as jest.Mock).mockImplementation(() => {
-        throw new UnauthorizedError("Unauthorized: Invalid token format");
+        throw new UnauthorizedError("Unauthorized: No token provided");
       });
 
       const response = await request(app)
-        .get("/api/v1/networks/NET01/gateways/94:3F:BE:4C:4A:79/sensors/71:B1:CE:01:C6:A9/outliers")
+        .get(`/api/v1/networks/${networkCode}/gateways/${gatewayMac}/sensors/${sensorMac}/outliers`)
         .set("Authorization", "Bearer invalid");
 
       expect(response.status).toBe(401);
-      expect(response.body.message).toMatch(/Unauthorized/);
+      expect(response.body.message).toMatch("Unauthorized");
     });
 
     it("returns 404 when sensor not found", async () => {
@@ -280,24 +330,38 @@ describe("MeasurementsRoutes integration", () => {
       );
 
       const response = await request(app)
-        .get("/api/v1/networks/NET01/gateways/94:3F:BE:4C:4A:79/sensors/nonexistent/outliers")
+        .get(`/api/v1/networks/${networkCode}/gateways/${gatewayMac}/sensors/nonexistent/outliers`)
         .set("Authorization", token);
 
       expect(response.status).toBe(404);
       expect(response.body.message).toBe("Entity not found");
     });
 
-    it("handles controller errors", async () => {
+    it("returns 404 when gateway not found", async () => {
       (authService.processToken as jest.Mock).mockResolvedValue(undefined);
       (measurementsController.getOutliersBySensor as jest.Mock).mockRejectedValue(
-        new Error("Database error")
+        new NotFoundError("Entity not found")
       );
 
       const response = await request(app)
-        .get("/api/v1/networks/NET01/gateways/94:3F:BE:4C:4A:79/sensors/71:B1:CE:01:C6:A9/outliers")
+        .get(`/api/v1/networks/${networkCode}/gateways/nonexistent/sensors/${sensorMac}/outliers`)
         .set("Authorization", token);
 
-      expect(response.status).toBe(500);
+      expect(response.status).toBe(404);
+      expect(response.body.message).toBe("Entity not found");
+    });
+    it("returns 404 when network not found", async () => {
+      (authService.processToken as jest.Mock).mockResolvedValue(undefined);
+      (measurementsController.getOutliersBySensor as jest.Mock).mockRejectedValue(
+        new NotFoundError("Entity not found")
+      );
+
+      const response = await request(app)
+        .get(`/api/v1/networks/nonexistent/gateways/${gatewayMac}/sensors/${sensorMac}/outliers`)
+        .set("Authorization", token);
+
+      expect(response.status).toBe(404);
+      expect(response.body.message).toBe("Entity not found");
     });
   });
 
@@ -305,7 +369,7 @@ describe("MeasurementsRoutes integration", () => {
   describe("GET /networks/:networkCode/measurements", () => {
     const mockMeasurements = [
       {
-        sensorMacAddress: "71:B1:CE:01:C6:A9",
+        sensorMacAddress: sensorMac,
         stats: { mean: 23.45, variance: 7.56, upperThreshold: 28.95, lowerThreshold: 17.95 },
         measurements: [{ createdAt: "2025-02-18T15:30:00Z", value: 25.86 }]
       }
@@ -316,10 +380,10 @@ describe("MeasurementsRoutes integration", () => {
       (measurementsController.getMeasurementsByNetwork as jest.Mock).mockResolvedValue(mockMeasurements);
 
       const response = await request(app)
-        .get("/api/v1/networks/NET01/measurements")
+        .get(`/api/v1/networks/${networkCode}/measurements`)
         .set("Authorization", token)
         .query({
-          sensorMacs: ["71:B1:CE:01:C6:A9"],
+          sensorMacs: [sensorMac],
           startDate: "2025-02-18T16:00:00+01:00",
           endDate: "2025-02-18T18:00:00+01:00"
         });
@@ -328,21 +392,21 @@ describe("MeasurementsRoutes integration", () => {
       expect(response.body).toEqual(mockMeasurements);
       expect(authService.processToken).toHaveBeenCalledWith(token, []);
       expect(measurementsController.getMeasurementsByNetwork).toHaveBeenCalledWith(
-        "NET01", "2025-02-18T16:00:00+01:00", "2025-02-18T18:00:00+01:00", ["71:B1:CE:01:C6:A9"]
+        networkCode, "2025-02-18T16:00:00+01:00", "2025-02-18T18:00:00+01:00", [sensorMac]
       );
     });
 
     it("returns 401 UnauthorizedError", async () => {
       (authService.processToken as jest.Mock).mockImplementation(() => {
-        throw new UnauthorizedError("Unauthorized: Invalid token format");
+        throw new UnauthorizedError("Unauthorized: No token provided");
       });
 
       const response = await request(app)
-        .get("/api/v1/networks/NET01/measurements")
+        .get(`/api/v1/networks/${networkCode}/measurements`)
         .set("Authorization", "Bearer invalid");
 
       expect(response.status).toBe(401);
-      expect(response.body.message).toMatch(/Unauthorized/);
+      expect(response.body.message).toMatch("Unauthorized");
     });
 
     it("returns 404 when network not found", async () => {
@@ -359,25 +423,40 @@ describe("MeasurementsRoutes integration", () => {
       expect(response.body.message).toBe("Entity not found");
     });
 
-    it("handles controller errors", async () => {
+    it("return empty results when network has no measurements", async () => {
       (authService.processToken as jest.Mock).mockResolvedValue(undefined);
-      (measurementsController.getMeasurementsByNetwork as jest.Mock).mockRejectedValue(
-        new Error("Database error")
-      );
+      (measurementsController.getMeasurementsByNetwork as jest.Mock).mockResolvedValue([]);
 
       const response = await request(app)
-        .get("/api/v1/networks/NET01/measurements")
+        .get(`/api/v1/networks/${networkCode}/measurements`)
         .set("Authorization", token);
 
-      expect(response.status).toBe(500);
-    });
+      expect(response.status).toBe(200);
+      expect(response.body).toEqual([]);
+    }
+    );
+    it("returns 400 Invalid Date", async () => {
+      (authService.processToken as jest.Mock).mockResolvedValue(undefined);
+      (measurementsController.getMeasurementsByNetwork as jest.Mock).mockResolvedValue([]);
+
+      const response = await request(app)
+        .get(`/api/v1/networks/${networkCode}/measurements`)
+        .set("Authorization", token)
+        .query({
+          startDate: "not-a-date",
+          endDate: "2025-02-18T18:00:00+01:00"
+        });
+
+      expect(response.status).toBe(400);
+    }
+    );
   });
 
   // GET /networks/{networkCode}/stats
   describe("GET /networks/:networkCode/stats", () => {
     const mockStats = [
       {
-        sensorMacAddress: "71:B1:CE:01:C6:A9",
+        sensorMacAddress: sensorMac,
         stats: { mean: 23.45, variance: 7.56, upperThreshold: 28.95, lowerThreshold: 17.95 }
       }
     ];
@@ -387,10 +466,10 @@ describe("MeasurementsRoutes integration", () => {
       (measurementsController.getStatsByNetwork as jest.Mock).mockResolvedValue(mockStats);
 
       const response = await request(app)
-        .get("/api/v1/networks/NET01/stats")
+        .get(`/api/v1/networks/${networkCode}/stats`)
         .set("Authorization", token)
         .query({
-          sensorMacs: ["71:B1:CE:01:C6:A9"],
+          sensorMacs: [sensorMac],
           startDate: "2025-02-18T16:00:00+01:00",
           endDate: "2025-02-18T18:00:00+01:00"
         });
@@ -399,21 +478,21 @@ describe("MeasurementsRoutes integration", () => {
       expect(response.body).toEqual(mockStats);
       expect(authService.processToken).toHaveBeenCalledWith(token, []);
       expect(measurementsController.getStatsByNetwork).toHaveBeenCalledWith(
-        "NET01", "2025-02-18T16:00:00+01:00", "2025-02-18T18:00:00+01:00", ["71:B1:CE:01:C6:A9"]
+        networkCode, "2025-02-18T16:00:00+01:00", "2025-02-18T18:00:00+01:00", [sensorMac]
       );
     });
 
     it("returns 401 UnauthorizedError", async () => {
       (authService.processToken as jest.Mock).mockImplementation(() => {
-        throw new UnauthorizedError("Unauthorized: Invalid token format");
+        throw new UnauthorizedError("Unauthorized: No token provided");
       });
 
       const response = await request(app)
-        .get("/api/v1/networks/NET01/stats")
+        .get(`/api/v1/networks/${networkCode}/stats`)
         .set("Authorization", "Bearer invalid");
 
       expect(response.status).toBe(401);
-      expect(response.body.message).toMatch(/Unauthorized/);
+      expect(response.body.message).toMatch("Unauthorized");
     });
 
     it("returns 404 when network not found", async () => {
@@ -430,25 +509,39 @@ describe("MeasurementsRoutes integration", () => {
       expect(response.body.message).toBe("Entity not found");
     });
 
-    it("handles controller errors", async () => {
+    it("returns empty results when network has no measurements", async () => {
       (authService.processToken as jest.Mock).mockResolvedValue(undefined);
-      (measurementsController.getStatsByNetwork as jest.Mock).mockRejectedValue(
-        new Error("Database error")
-      );
+      (measurementsController.getStatsByNetwork as jest.Mock).mockResolvedValue([]);
 
       const response = await request(app)
-        .get("/api/v1/networks/NET01/stats")
+        .get(`/api/v1/networks/${networkCode}/stats`)
         .set("Authorization", token);
 
-      expect(response.status).toBe(500);
+      expect(response.status).toBe(200);
+      expect(response.body).toEqual([]);
     });
+    it("returns 400 Invalid Date", async () => {
+      (authService.processToken as jest.Mock).mockResolvedValue(undefined);
+      (measurementsController.getStatsByNetwork as jest.Mock).mockResolvedValue([]);
+
+      const response = await request(app)
+        .get(`/api/v1/networks/${networkCode}/stats`)
+        .set("Authorization", token)
+        .query({
+          startDate: "not-a-date",
+          endDate: "2025-02-18T18:00:00+01:00"
+        });
+
+      expect(response.status).toBe(400);
+    }
+    );
   });
 
   // GET /networks/{networkCode}/outliers
   describe("GET /networks/:networkCode/outliers", () => {
     const mockOutliers = [
       {
-        sensorMacAddress: "71:B1:CE:01:C6:A9",
+        sensorMacAddress: sensorMac,
         stats: { mean: 23.45, variance: 7.56, upperThreshold: 28.95, lowerThreshold: 17.95 },
         measurements: [{ createdAt: "2025-02-18T15:30:00Z", value: 30.86, isOutlier: true }]
       }
@@ -459,10 +552,10 @@ describe("MeasurementsRoutes integration", () => {
       (measurementsController.getOutliersByNetwork as jest.Mock).mockResolvedValue(mockOutliers);
 
       const response = await request(app)
-        .get("/api/v1/networks/NET01/outliers")
+        .get(`/api/v1/networks/${networkCode}/outliers`)
         .set("Authorization", token)
         .query({
-          sensorMacs: ["71:B1:CE:01:C6:A9"],
+          sensorMacs: [sensorMac],
           startDate: "2025-02-18T16:00:00+01:00",
           endDate: "2025-02-18T18:00:00+01:00"
         });
@@ -471,21 +564,21 @@ describe("MeasurementsRoutes integration", () => {
       expect(response.body).toEqual(mockOutliers);
       expect(authService.processToken).toHaveBeenCalledWith(token, []);
       expect(measurementsController.getOutliersByNetwork).toHaveBeenCalledWith(
-        "NET01", "2025-02-18T16:00:00+01:00", "2025-02-18T18:00:00+01:00", ["71:B1:CE:01:C6:A9"]
+        networkCode, "2025-02-18T16:00:00+01:00", "2025-02-18T18:00:00+01:00", [sensorMac]
       );
     });
 
     it("returns 401 UnauthorizedError", async () => {
       (authService.processToken as jest.Mock).mockImplementation(() => {
-        throw new UnauthorizedError("Unauthorized: Invalid token format");
+        throw new UnauthorizedError("Unauthorized: No token provided");
       });
 
       const response = await request(app)
-        .get("/api/v1/networks/NET01/outliers")
+        .get(`/api/v1/networks/${networkCode}/outliers`)
         .set("Authorization", "Bearer invalid");
 
       expect(response.status).toBe(401);
-      expect(response.body.message).toMatch(/Unauthorized/);
+      expect(response.body.message).toMatch("Unauthorized");
     });
 
     it("returns 404 when network not found", async () => {
@@ -502,17 +595,32 @@ describe("MeasurementsRoutes integration", () => {
       expect(response.body.message).toBe("Entity not found");
     });
 
-    it("handles controller errors", async () => {
+    it("returns empty results when network has no measurements", async () => {
       (authService.processToken as jest.Mock).mockResolvedValue(undefined);
-      (measurementsController.getOutliersByNetwork as jest.Mock).mockRejectedValue(
-        new Error("Database error")
-      );
+      (measurementsController.getOutliersByNetwork as jest.Mock).mockResolvedValue([]);
 
       const response = await request(app)
-        .get("/api/v1/networks/NET01/outliers")
+        .get(`/api/v1/networks/${networkCode}/outliers`)
         .set("Authorization", token);
 
-      expect(response.status).toBe(500);
+      console.log(response.body);
+
+      expect(response.status).toBe(200);
+    });
+
+    it("returns 400 Invalid Date", async () => {
+      (authService.processToken as jest.Mock).mockResolvedValue(undefined);
+      (measurementsController.getOutliersByNetwork as jest.Mock).mockResolvedValue([]);
+
+      const response = await request(app)
+        .get(`/api/v1/networks/${networkCode}/outliers`)
+        .set("Authorization", token)
+        .query({
+          startDate: "not-a-date",
+          endDate: "2025-02-18T18:00:00+01:00"
+        });
+
+      expect(response.status).toBe(400);
     });
   });
 });
