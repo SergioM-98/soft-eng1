@@ -27,12 +27,12 @@ export class MeasurementRepository {
       );
     });
 
-     return Promise.all (measurements.map(entry => {this.repo.save({
+     return Promise.all (measurements.map(async (entry) => { await this.repo.save({
       measurementId: entry.measurementId,
       createdAt: entry.createdAt,
       value: entry.value,
       measurements: { measurementsId: measurementsId }
-    })}))
+    })}));
  
   }
   
