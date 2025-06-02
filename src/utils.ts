@@ -92,10 +92,14 @@ export function computeStats(
   startDate: string,
   endDate: string
 ) {
+  // Ensure dates are in ISO UTC format
+  const startDateUtc = startDate ? new Date(decodeURIComponent(startDate)).toISOString() : startDate;
+  const endDateUtc = endDate ? new Date(decodeURIComponent(endDate)).toISOString() : endDate;
+
   if (!values.length) {
     return {
-      startDate,
-      endDate,
+      startDate: startDateUtc,
+      endDate: endDateUtc,
       mean: 0,
       variance: 0,
       upperThreshold: 0,
@@ -109,8 +113,8 @@ export function computeStats(
   const stdDev = Math.sqrt(variance);
 
   return {
-    startDate,
-    endDate,
+    startDate: startDateUtc,
+    endDate: endDateUtc,
     mean: parseFloat(mean.toFixed(2)),
     variance: parseFloat(variance.toFixed(2)),
     upperThreshold: parseFloat((mean + 2 * stdDev).toFixed(2)),
