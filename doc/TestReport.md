@@ -83,7 +83,6 @@
 
 # Tests
 
-<in the table below list the test cases defined For each test report the object tested, the test level (API, integration, unit) and the technique used to define the test case (BB/ eq partitioning, BB/ boundary, WB/ statement coverage, etc)> <split the table if needed>
 
 ## Service tests table
 
@@ -99,7 +98,7 @@ _*test done just to have a full coverage_
 
 | Test suite name                                                        | Object(s) tested                                 | Test level   | Technique used       |
 |-----------------------------------------------------------------------|--------------------------------------------------|--------------|----------------------|
-| Gateway Repository (mock test) | GatewayRepository | Unit | 10 test BB/eq partitioning, 32 test BB/boundary |
+| Gateway Repository (mock test) | GatewayRepository | Unit | 10 test BB/eq partitioning, 34 test BB/boundary |
 | Gateway Controller (repository mocked) | gatewayController, validationService, mapperService | Integration | 10 BB/eq partitioning | 
 | Gateway Routes e2e (DB in memory) | gatewayRoutes, gatewayController, GatewayRepository | System | 7 test BB/eq partitioning, 14 test BB/boundary |
 
@@ -135,11 +134,10 @@ _*test done just to have a full coverage_
 
 | Test suite name                                   | Object(s) tested                                         | Test level   | Technique used                                 |
 |---------------------------------------------------|----------------------------------------------------------|--------------|-----------------------------------------------|
-| Network Repository (mock test)                    | NetworkRepository                                        | Unit         | 4 test WB/Path Coverage, 2 test WB/Decision Coverage |
-| Network Repository (DB in memory)                 | NetworkRepository                                        | Unit         | 2 test WB/Path Coverage, 2 test WB/Decision Coverage |
-| Network Controller (repository mocked)            | networkController, validationService, mapperService      | Integration  | 4 test WB/Path Coverage, 2 test WB/Decision Coverage |
-| Network Routes (controller mocked)                | networkRoutes                                            | Integration  | 2 test WB/Path Coverage, 3 test WB/Decision Coverage |
-| Network Routes e2e (DB in memory)                 | networkRoutes, networkController, NetworkRepository      | System       | 4 test BB/eq partitioning, 5 test BB/boundary |
+| Network Repository (mock test)                    | NetworkRepository                                        | Unit         | 5 test WB/Path Coverage, 14 test WB/Decision Coverage |
+| Network Controller (repository mocked)            | networkController, validationService, mapperService      | Integration  | 1 test WB/Path Coverage |
+| Network Routes (controller mocked)                | networkRoutes                                            | Integration  | 5 est BB/eq partitioning, 16 test BB/boundary |
+| Network Routes e2e (DB in memory)                 | networkRoutes, networkController, NetworkRepository      | System       | 5 test BB/eq partitioning, 11 test BB/boundary |
 
 ## Measurement tests table
 
@@ -148,8 +146,9 @@ _*test done just to have a full coverage_
 | Measurement Repository (mock test)          | MeasurementRepository                                              | Unit        | 2 test WB/Path Coverage, 3 test WB/Decision Coverage   |
 | Measurements Repository (mock test)         | MeasurementsRepository                                             | Unit        | 4 test WB/Path Coverage, 3 test WB/Decision Coverage   |
 | Measurements Controller (repository mocked) | measurementsController, validationService, mapperService           | Integration |        12 testWB/Path Coverage, 8 test WB/Decision Coverage                                               |
-| Measurement Routes (controller mocked)     | measurementRoutes                                                 | Integration | 7 test WB/Path Coverage, 22 test WB/Decision Coverage  |
+| Measurement Routes (controller mocked)     | measurementRoutes                                                 | Integration | 10 test WB/Path Coverage, 26 test WB/Decision Coverage  |
 | Measurements Routes e2e (db-in-memory)      | measurementRoutes, measurementsController, MeasurementsRepository, MeasurementRepository | System      | 16 test WB/Path Coverage, 22 test WB/Decision Coverage |
+
 # Coverage
 
 ## Coverage of FR
@@ -170,11 +169,11 @@ _*test done just to have a full coverage_
 | FR3.4 Update a network                                                   |    8    |
 | FR3.5 Delete a specific network                                          |    6    |
 | **FR4 Manage gateways**                                                  |         |
-| FR4.1 Retrieve all gateways of a network                                 |    9    |
+| FR4.1 Retrieve all gateways of a network                                 |    12    |
 | FR4.2 Create a new gateway for a network                                 |    16   |
 | FR4.3 Retrieve a specific gateway                                        |    14   |
-| FR4.4 Update a gateway                                                   |    20   |
-| FR4.5 Delete a specific gateway                                          |    14   |
+| FR4.4 Update a gateway                                                   |    26   |
+| FR4.5 Delete a specific gateway                                          |    18   |
 | **FR5 Manage sensors**                                                   |         |
 | FR5.1 Retrieve all sensors of a gateway                                  |    9     |
 | FR5.2 Create a new sensor for a gateway                                  |     16    |
@@ -182,16 +181,17 @@ _*test done just to have a full coverage_
 | FR5.4 Update a sensor                                                    |    15     |
 | FR5.5 Delete a specific sensor                                           |    8     |
 | **FR6 Manage measurements**                                              |         |
-| FR6.1 Retrieve measurements for a set of sensors of a specific network |  14      |
-| FR6.2 Retrieve statistics for a set of sensors of a specific network   |     10    |
-| FR6.3 Retrieve outliers for a set of sensors of a specific network     |      9   |
-| FR6.4 Store measurements for a specific sensor                           |   22     |
-| FR6.5 Retrieve measurements for a specific sensor                        |    17    |
-| FR6.6 Retrieve statistics for a specific sensor                          |    15    |
-| FR6.7 Retrieve outliers for a specific sensor                            |      14   |
+| FR6.1 Retrieve measurements for a set of sensors of a specific network |  15      |
+| FR6.2 Retrieve statistics for a set of sensors of a specific network   |     11    |
+| FR6.3 Retrieve outliers for a set of sensors of a specific network     |     10    |
+| FR6.4 Store measurements for a specific sensor                           |   23     |
+| FR6.5 Retrieve measurements for a specific sensor                        |    18    |
+| FR6.6 Retrieve statistics for a specific sensor                          |    16    |
+| FR6.7 Retrieve outliers for a specific sensor                            |      15   |
 
-there are more test than in this table, because some are used to have a better coverage, but don't have FR associated to it
 
 ## Coverage white box
 
 ![Coverage Report](./images/coverage.png "Coverage Report")
+
+The uncovered line is a type check on createdAt, which is always a string in the current implementation since it is received as such from the database. We decided to keep the function this way to make the code more robust in case of issues with the date value, and we decided to not do a Unit test to check just that possibility.

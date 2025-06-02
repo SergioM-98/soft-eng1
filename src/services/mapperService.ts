@@ -131,10 +131,21 @@ export function createMeasurementDTO(
   }) as unknown as MeasurementDTO;
 }
 export function mapMeasurementDAOToDTO(measurementDAO: MeasurementDAO, stats : any): MeasurementDTO {
+
+  let isoDateString: string;
+  
+  if ((measurementDAO.createdAt as any) instanceof Date) {
+    isoDateString = ((measurementDAO.createdAt as unknown) as Date).toISOString();
+  } else {
+    try {
+      isoDateString = new Date(measurementDAO.createdAt as any).toISOString();
+    } catch (error) {
+      isoDateString = new Date().toISOString();
+    }
+  }
+
   return createMeasurementDTO(
-    (measurementDAO.createdAt as any) instanceof Date
-      ? ((measurementDAO.createdAt as unknown) as Date).toISOString()
-      : String(measurementDAO.createdAt),
+    isoDateString,
     measurementDAO.value,
     isOutlier(measurementDAO, stats)
   );
@@ -146,6 +157,7 @@ export function createMeasurementsDTO(
   stats: StatsDTO,
   measurements: MeasurementDAO[]
 ): MeasurementsDTO {
+  
   return removeNullAttributes({
     sensorMacAddress: sensorMac,
     stats: {

@@ -20,7 +20,7 @@ These figures will not be used to evaluate neither the project nor the team, the
 |  May 12 - 18   |                         |        |   16   |              |                     |                    |                  |      4     |
 |  May 19 - 25   |                         |        |   20   |      20      |          10         |                    |                  |      4     |
 | May 26 - Jun 1 |                         |        |   14   |      13      |          12         |                    |                  |      8     |
-|   Jun 2 - 8    |                         |        |        |              |                     |                    |                  |            |
+|   Jun 2 - 8    |                         |        |   2    |              |                     |                    |                  |            |
 |   Jun 9 - 15   |                         |        |        |              |                     |                    |                  |            |
 |  Jun 16 - 22   |                         |        |        |              |                     |                    |                  |            |
 |  Jun 23 - 29   |                         |        |        |              |                     |                    |                  |            |
