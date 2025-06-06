@@ -4,6 +4,7 @@ import { ConflictError } from "@models/errors/ConflictError";
 import { NotFoundError } from "@models/errors/NotFoundError";
 import { BadRequest } from "@models/errors/BadRequestError";
 
+
 const mockFind = jest.fn();
 const mockSave = jest.fn();
 const mockRemove = jest.fn();
@@ -78,28 +79,100 @@ describe("GatewayRepository: mocked database", () => {
         ).rejects.toThrow(BadRequest);
     });
 
-    it("create gateway: bad request if name is undefined", async () => {
-        await expect(
-            repo.createGateway("networkCode", "AA:BB:CC:DD:EE:FF", undefined, "Descrizione")
-        ).rejects.toThrow(BadRequest);
+    it("create gateway: name undefined", async () => {
+        mockFind.mockResolvedValue([]);
+
+        const savedGateway = new GatewayDAO();
+        savedGateway.macAddress = "00:11:22:33:44:55";
+        savedGateway.name = undefined;
+        savedGateway.description = "Description 1";
+        savedGateway.network = { code: "networkCode" } as any;
+
+        mockSave.mockResolvedValue(savedGateway);
+
+        const result = await repo.createGateway("networkCode", "00:11:22:33:44:55", undefined, "Description 1");
+
+        expect(result).toBeInstanceOf(GatewayDAO);
+        expect(result.macAddress).toBe("00:11:22:33:44:55");
+        expect(result.description).toBe("Description 1");
+        expect(mockSave).toHaveBeenCalledWith({
+            macAddress: "00:11:22:33:44:55",
+            name: undefined,
+            description: "Description 1",
+            network: { code: "networkCode" }
+        });
     });
 
-    it("create gateway: bad request if name is null", async () => {
-        await expect(
-            repo.createGateway("networkCode", "AA:BB:CC:DD:EE:FF", null, "Descrizione")
-        ).rejects.toThrow(BadRequest);
+    it("create gateway: name null", async () => {
+        mockFind.mockResolvedValue([]);
+
+        const savedGateway = new GatewayDAO();
+        savedGateway.macAddress = "00:11:22:33:44:55";
+        savedGateway.name = null;
+        savedGateway.description = "Description 1";
+        savedGateway.network = { code: "networkCode" } as any;
+
+        mockSave.mockResolvedValue(savedGateway);
+
+        const result = await repo.createGateway("networkCode", "00:11:22:33:44:55", null, "Description 1");
+
+        expect(result).toBeInstanceOf(GatewayDAO);
+        expect(result.macAddress).toBe("00:11:22:33:44:55");
+        expect(result.description).toBe("Description 1");
+        expect(mockSave).toHaveBeenCalledWith({
+            macAddress: "00:11:22:33:44:55",
+            name: null,
+            description: "Description 1",
+            network: { code: "networkCode" }
+        });
     });
 
-    it("create gateway: bad request if description is undefined", async () => {
-        await expect(
-            repo.createGateway("networkCode", "AA:BB:CC:DD:EE:FF", "Gateway", undefined)
-        ).rejects.toThrow(BadRequest);
+    it("create gateway: description undefined", async () => {
+        mockFind.mockResolvedValue([]);
+
+        const savedGateway = new GatewayDAO();
+        savedGateway.macAddress = "00:11:22:33:44:55";
+        savedGateway.description = undefined;
+        savedGateway.name = "Gateway 1";
+        savedGateway.network = { code: "networkCode" } as any;
+
+        mockSave.mockResolvedValue(savedGateway);
+
+        const result = await repo.createGateway("networkCode", "00:11:22:33:44:55", "Gateway 1", undefined);
+
+        expect(result).toBeInstanceOf(GatewayDAO);
+        expect(result.macAddress).toBe("00:11:22:33:44:55");
+        expect(result.name).toBe("Gateway 1");
+        expect(mockSave).toHaveBeenCalledWith({
+            macAddress: "00:11:22:33:44:55",
+            name: "Gateway 1",
+            description: undefined,
+            network: { code: "networkCode" }
+        });
     });
 
-    it("create gateway: bad request if description is null", async () => {
-        await expect(
-            repo.createGateway("networkCode", "AA:BB:CC:DD:EE:FF", "Gateway", null)
-        ).rejects.toThrow(BadRequest);
+    it("create gateway: description null", async () => {
+        mockFind.mockResolvedValue([]);
+
+        const savedGateway = new GatewayDAO();
+        savedGateway.macAddress = "00:11:22:33:44:55";
+        savedGateway.name = "Gateway 1";
+        savedGateway.description = null;
+        savedGateway.network = { code: "networkCode" } as any;
+
+        mockSave.mockResolvedValue(savedGateway);
+
+        const result = await repo.createGateway("networkCode", "00:11:22:33:44:55", "Gateway 1", null);
+
+        expect(result).toBeInstanceOf(GatewayDAO);
+        expect(result.macAddress).toBe("00:11:22:33:44:55");
+        expect(result.name).toBe("Gateway 1");
+        expect(mockSave).toHaveBeenCalledWith({
+            macAddress: "00:11:22:33:44:55",
+            name: "Gateway 1",
+            description: null,
+            network: { code: "networkCode" }
+        });
     });
 
     it("create gateway: bad request if macAddress is empty", async () => {
@@ -193,6 +266,7 @@ describe("GatewayRepository: mocked database", () => {
         mockFind.mockReturnValueOnce([existingGateway]);
         mockFind.mockReturnValueOnce([]);
         mockUpdate.mockReturnValueOnce([updatedGateway]);
+        mockFind.mockReturnValueOnce([updatedGateway]);
         
 
         // Chiamata al metodo da testare
@@ -228,8 +302,8 @@ describe("GatewayRepository: mocked database", () => {
         updatedGateway.network = { code: "networkCode" } as any;
 
         mockFind.mockReturnValueOnce([existingGateway]);
-        mockFind.mockReturnValueOnce([]);
         mockUpdate.mockReturnValueOnce([updatedGateway]);
+        mockFind.mockReturnValueOnce([updatedGateway]);
 
         await repo.updateGateway(
             "networkCode",
@@ -264,6 +338,7 @@ describe("GatewayRepository: mocked database", () => {
         mockFind.mockReturnValueOnce([existingGateway]);
         mockFind.mockReturnValueOnce([]);
         mockUpdate.mockReturnValueOnce([updatedGateway]);
+        mockFind.mockReturnValueOnce([updatedGateway]);
 
         await repo.updateGateway(
             "networkCode",
@@ -298,6 +373,7 @@ describe("GatewayRepository: mocked database", () => {
         mockFind.mockReturnValueOnce([existingGateway]);
         mockFind.mockReturnValueOnce([]);
         mockUpdate.mockReturnValueOnce([updatedGateway]);
+        mockFind.mockReturnValueOnce([updatedGateway]);
 
 
         await repo.updateGateway(
@@ -305,7 +381,7 @@ describe("GatewayRepository: mocked database", () => {
             "00:11:22:33:44:55",
             "66:77:88:99:AA:BB",
             "Updated Gateway",
-            "" // description vuota
+            "" // descrizione vuota
         );
         expect(mockUpdate).toHaveBeenCalledWith(
             "00:11:22:33:44:55",
@@ -326,39 +402,213 @@ describe("GatewayRepository: mocked database", () => {
     });
 
     it("update gateway: macAddressBody undefined", async () => {
-        await expect(
-            repo.updateGateway("networkCode", "00:11:22:33:44:55", undefined, "name", "description")
-        ).rejects.toThrow(BadRequest);
+        const existingGateway = new GatewayDAO();
+        existingGateway.macAddress = "00:11:22:33:44:55";
+        existingGateway.name = "Gateway 1";
+        existingGateway.description = "Description 123";
+        existingGateway.network = { code: "networkCode" } as any;
+
+        const updatedGateway = new GatewayDAO();
+        updatedGateway.macAddress = "00:11:22:33:44:55"; // mantiene il macAddress originale
+        updatedGateway.name = "Updated Gateway";
+        updatedGateway.description = "Updated Description";
+        updatedGateway.network = { code: "networkCode" } as any;
+
+        mockFind.mockReturnValueOnce([existingGateway]);
+        mockUpdate.mockReturnValueOnce([updatedGateway]);
+        mockFind.mockReturnValueOnce([updatedGateway]);
+
+        await repo.updateGateway(
+            "networkCode",
+            "00:11:22:33:44:55",
+            undefined,
+            "Updated Gateway",
+            "Updated Description"
+        );
+        expect(mockUpdate).toHaveBeenCalledWith(
+            "00:11:22:33:44:55",
+            {
+                macAddress: "00:11:22:33:44:55", // mantiene il macAddress originale
+                name: "Updated Gateway", 
+                description: "Updated Description"
+            }
+        );
     });
 
     it("update gateway: name undefined", async () => {
-        await expect(
-            repo.updateGateway("networkCode", "00:11:22:33:44:55", "another", undefined, "description")
-        ).rejects.toThrow(BadRequest);
+        const existingGateway = new GatewayDAO();
+        existingGateway.macAddress = "00:11:22:33:44:55";
+        existingGateway.name = "Gateway 1";
+        existingGateway.description = "Description 123";
+        existingGateway.network = { code: "networkCode" } as any;
+
+        const updatedGateway = new GatewayDAO();
+        updatedGateway.macAddress = "66:77:88:99:AA:BB";
+        updatedGateway.name = "Gateway 1"; // nome originale
+        updatedGateway.description = "Updated Description";
+        updatedGateway.network = { code: "networkCode" } as any;
+
+        mockFind.mockReturnValueOnce([existingGateway]);
+        mockFind.mockReturnValueOnce([]);
+        mockUpdate.mockReturnValueOnce([updatedGateway]);
+        mockFind.mockReturnValueOnce([updatedGateway]);
+
+        await repo.updateGateway(
+            "networkCode",
+            "00:11:22:33:44:55",
+            "66:77:88:99:AA:BB",
+            undefined, // name vuoto
+            "Updated Description"
+        );
+        expect(mockUpdate).toHaveBeenCalledWith(
+            "00:11:22:33:44:55",
+            {
+                macAddress: "66:77:88:99:AA:BB",
+                name: "Gateway 1", // nome originale
+                description: "Updated Description"
+            }
+        );
     });
 
     it("update gateway: description undefined", async () => {
-        await expect(
-            repo.updateGateway("networkCode", "00:11:22:33:44:55", "another", "name", undefined)
-        ).rejects.toThrow(BadRequest);
+        const existingGateway = new GatewayDAO();
+        existingGateway.macAddress = "00:11:22:33:44:55";
+        existingGateway.name = "Gateway 1";
+        existingGateway.description = "Description 123";
+        existingGateway.network = { code: "networkCode" } as any;
+
+        const updatedGateway = new GatewayDAO();
+        updatedGateway.macAddress = "66:77:88:99:AA:BB";
+        updatedGateway.name = "Updated Gateway";
+        updatedGateway.description = "Description 123"; // descrizione originale
+        updatedGateway.network = { code: "networkCode" } as any;
+
+        mockFind.mockReturnValueOnce([existingGateway]);
+        mockFind.mockReturnValueOnce([]);
+        mockUpdate.mockReturnValueOnce([updatedGateway]);
+        mockFind.mockReturnValueOnce([updatedGateway]);
+
+
+        await repo.updateGateway(
+            "networkCode",
+            "00:11:22:33:44:55",
+            "66:77:88:99:AA:BB",
+            "Updated Gateway",
+            undefined // descrizione undefined
+        );
+        expect(mockUpdate).toHaveBeenCalledWith(
+            "00:11:22:33:44:55",
+            {
+                macAddress: "66:77:88:99:AA:BB",
+                name: "Updated Gateway",
+                description: "Description 123" // descrizione originale
+            }
+        );
     });
 
     it("update gateway: macAddressBody null", async () => {
-        await expect(
-            repo.updateGateway("networkCode", "00:11:22:33:44:55", null, "name", "description")
-        ).rejects.toThrow(BadRequest);
+        const existingGateway = new GatewayDAO();
+        existingGateway.macAddress = "00:11:22:33:44:55";
+        existingGateway.name = "Gateway 1";
+        existingGateway.description = "Description 123";
+        existingGateway.network = { code: "networkCode" } as any;
+
+        const updatedGateway = new GatewayDAO();
+        updatedGateway.macAddress = "00:11:22:33:44:55"; // mantiene il macAddress originale
+        updatedGateway.name = "Updated Gateway";
+        updatedGateway.description = "Updated Description";
+        updatedGateway.network = { code: "networkCode" } as any;
+
+        mockFind.mockReturnValueOnce([existingGateway]);
+        mockUpdate.mockReturnValueOnce([updatedGateway]);
+        mockFind.mockReturnValueOnce([updatedGateway]);
+
+        await repo.updateGateway(
+            "networkCode",
+            "00:11:22:33:44:55",
+            null,
+            "Updated Gateway",
+            "Updated Description"
+        );
+        expect(mockUpdate).toHaveBeenCalledWith(
+            "00:11:22:33:44:55",
+            {
+                macAddress: "00:11:22:33:44:55", // mantiene il macAddress originale
+                name: "Updated Gateway", 
+                description: "Updated Description"
+            })
     });
+    
 
     it("update gateway: name null", async () => {
-        await expect(
-            repo.updateGateway("networkCode", "00:11:22:33:44:55", "another", null, "description")
-        ).rejects.toThrow(BadRequest);
+        const existingGateway = new GatewayDAO();
+        existingGateway.macAddress = "00:11:22:33:44:55";
+        existingGateway.name = "Gateway 1";
+        existingGateway.description = "Description 123";
+        existingGateway.network = { code: "networkCode" } as any;
+
+        const updatedGateway = new GatewayDAO();
+        updatedGateway.macAddress = "66:77:88:99:AA:BB";
+        updatedGateway.name = "Gateway 1"; // nome originale
+        updatedGateway.description = "Updated Description";
+        updatedGateway.network = { code: "networkCode" } as any;
+
+        mockFind.mockReturnValueOnce([existingGateway]);
+        mockFind.mockReturnValueOnce([]);
+        mockUpdate.mockReturnValueOnce([updatedGateway]);
+        mockFind.mockReturnValueOnce([updatedGateway]);
+
+        await repo.updateGateway(
+            "networkCode",
+            "00:11:22:33:44:55",
+            "66:77:88:99:AA:BB",
+            null, // name vuoto
+            "Updated Description"
+        );
+        expect(mockUpdate).toHaveBeenCalledWith(
+            "00:11:22:33:44:55",
+            {
+                macAddress: "66:77:88:99:AA:BB",
+                name: "Gateway 1", // nome originale
+                description: "Updated Description"
+            }
+        );
     });
 
     it("update gateway: description null", async () => {
-        await expect(
-            repo.updateGateway("networkCode", "00:11:22:33:44:55", "another", "name", null)
-        ).rejects.toThrow(BadRequest);
+        const existingGateway = new GatewayDAO();
+        existingGateway.macAddress = "00:11:22:33:44:55";
+        existingGateway.name = "Gateway 1";
+        existingGateway.description = "Description 123";
+        existingGateway.network = { code: "networkCode" } as any;
+
+        const updatedGateway = new GatewayDAO();
+        updatedGateway.macAddress = "66:77:88:99:AA:BB";
+        updatedGateway.name = "Updated Gateway";
+        updatedGateway.description = "Description 123"; // descrizione originale
+        updatedGateway.network = { code: "networkCode" } as any;
+
+        mockFind.mockReturnValueOnce([existingGateway]);
+        mockFind.mockReturnValueOnce([]);
+        mockUpdate.mockReturnValueOnce([updatedGateway]);
+        mockFind.mockReturnValueOnce([updatedGateway]);
+
+
+        await repo.updateGateway(
+            "networkCode",
+            "00:11:22:33:44:55",
+            "66:77:88:99:AA:BB",
+            "Updated Gateway",
+            null // descrizione null
+        );
+        expect(mockUpdate).toHaveBeenCalledWith(
+            "00:11:22:33:44:55",
+            {
+                macAddress: "66:77:88:99:AA:BB",
+                name: "Updated Gateway",
+                description: "Description 123" // descrizione originale
+            }
+        );
     });
 
     it("update gateway: conflict", async () => {

@@ -18,7 +18,7 @@ constructor() {
 async saveMeasurements(
     //Controllo che esiste un sansorMAC, collegato a Measurements, che è collegato a Measurement
     sensorMac: string,
-    measurements: MeasurementDAO[] 
+    measurements: any[]
 ): Promise<void> {
     measurements.forEach(entry => {
         throwBadRequestIfMissingFields(
@@ -55,17 +55,19 @@ async getMeasurementsBySensor(
         throwBadRequestIfInvalidDate(
             startDate, endDate);
             const measurementRepo = new MeasurementRepository();
-            const measurementsObj = findOrThrowNotFound( 
-                await this.repo.find({where: { sensor: { macAddress: sensorMac }}, relations: {singleMeasurements: true, sensor: true}}),
-                () => true, 
-                `Sensor with MAC address ${sensorMac} not found`);
-            const measurements = await measurementRepo.getMeasurementsByID(measurementsObj.measurementsId);
-            measurements.filter(measurement => {
+            const measurementsObjs = await this.repo.find({where: { sensor: { macAddress: sensorMac }}, relations: {singleMeasurements: true, sensor: true}});
+            if (!measurementsObjs || measurementsObjs.length === 0) {
+                return [];
+            }
+            
+            const measurements = await measurementRepo.getMeasurementsByID(measurementsObjs[0].measurementsId);
+
+            
+            return measurements.filter(measurement => {
                 const createdAt = new Date(measurement.createdAt);
                 return (!startDate || createdAt >= new Date(startDate)) &&
                     (!endDate || createdAt <= new Date(endDate));
-            });
-            return measurements;           
+            });           
 }
 
 async getMeasurementsByNetwork(

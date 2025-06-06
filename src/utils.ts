@@ -28,20 +28,18 @@ export function throwConflictIfFound<T>(
 
 // Funzione utils... data ( controlla se è una data valida ) e la converte in UTC
 //  e chiamo errore 400 che sta in utils.ts // se mi da undefined e se le date sono inserite in modo sequenziale
-export function  throwBadRequestIfInvalidDate<T>(
-  start: string,
-  end: string,
+export function  throwBadRequestIfInvalidDate(
+  start?: string,
+  end?: string,
 ): void {
-  // Arriva in formato string, non date:
-  const startDate = parseISO(decodeURIComponent(start));
-  const endDate = parseISO(decodeURIComponent(end));
-  if (startDate === undefined) {
-    throw new BadRequest("request/query/startDate must match format 'date-time'");
+  if (start !== undefined) {
+    const startDate = parseISO(decodeURIComponent(start));
   }
-  if (endDate === undefined) {
-    throw new BadRequest("request/query/endDate must match format 'date-time'");
+  if (end !== undefined) {
+    const endDate = parseISO(decodeURIComponent(end));
+    }
   }
-}
+
 
 export function throwBadRequestIfMissingFields<T>(
   object: T,
@@ -55,20 +53,14 @@ export function throwBadRequestIfMissingFields<T>(
 
   // If any required fields is missing, throw a BadRequest error
   // with a message indicating which fields are missing
-  if (missingFields.length > 0) {
+  if (missingFields.length > 0 || object["macAddress"] === "") {
+    object["macAddress"] === "" && missingFields.unshift("macAddress");
     throw new BadRequest(
       missingFields
       .map((field) => `'/body/${field}' must have required property '${field}'`)
       .join(", ")
     );
   }
-}
-
-export function parseISODateParamToUTC(param: unknown): Date | undefined {
-  if (typeof param !== "string") return undefined;
-
-  const date = parseISO(decodeURIComponent(param));
-  return isValid(date) ? new Date(date.getTime()) : undefined;
 }
 
 export function parseStringArrayParam(param?: unknown): string[] | undefined {
@@ -100,10 +92,14 @@ export function computeStats(
   startDate: string,
   endDate: string
 ) {
+  // Ensure dates are in ISO UTC format
+  const startDateUtc = startDate ? new Date(decodeURIComponent(startDate)).toISOString() : startDate;
+  const endDateUtc = endDate ? new Date(decodeURIComponent(endDate)).toISOString() : endDate;
+
   if (!values.length) {
     return {
-      startDate,
-      endDate,
+      startDate: startDateUtc,
+      endDate: endDateUtc,
       mean: 0,
       variance: 0,
       upperThreshold: 0,
@@ -117,8 +113,8 @@ export function computeStats(
   const stdDev = Math.sqrt(variance);
 
   return {
-    startDate,
-    endDate,
+    startDate: startDateUtc,
+    endDate: endDateUtc,
     mean: parseFloat(mean.toFixed(2)),
     variance: parseFloat(variance.toFixed(2)),
     upperThreshold: parseFloat((mean + 2 * stdDev).toFixed(2)),
@@ -126,17 +122,7 @@ export function computeStats(
   };
 }
 
-/**
- * Restituisce solo le misurazioni outlier rispetto alle soglie.
- */
-export function filterOutliers(
-  measurements: MeasurementDAO[],
-  stats: { upperThreshold: number; lowerThreshold: number }
-) {
-  return measurements.filter(
-    (m) => m.value > stats.upperThreshold || m.value < stats.lowerThreshold
-  );
-}
+
 /// Restituisce true se la misurazione è un outlier rispetto alle soglie.
 export function isOutlier(
   measurement: MeasurementDAO,
@@ -146,13 +132,5 @@ export function isOutlier(
     measurement.value > stats.upperThreshold ||
     measurement.value < stats.lowerThreshold
   );
-}
-
-export function validateMeasurementsBody(body: any) {
-  if (!Array.isArray(body) || body.length === 0) {
-    const error: any = new Error("Request body must be a non-empty array");
-    error.status = 400;
-    throw error;
-  }
 }
 

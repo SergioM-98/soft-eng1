@@ -32,13 +32,14 @@ productivity = ((LOC of production code)+ (LOC of test code)) / effort
 
 |                                        | Estimated (end of task 1) | Actual (june 7, end of task 3)|
 | -------------------------------------------------------------------------------- | -------- |----|
-| production code size | unknown  ||
-| test code size | unknown ||
-| total size  |||
-| effort |||
-| productivity  | 10 loc / hour ||
+| production code size | 1100 LOC |2206 LOC|
+| test code size | 1160 LOC |9615 LOC|
+| total size  |2260 LOC|11821 LOC|
+| effort |226 ph|201 ph|
+| productivity  | 10 loc / hour |58,81 loc / hour|
 
 
 Report, as estimate of effort, the value obtained via activity decomposition technique.
 
+In task 1 estimations calculated are 110 ph for production code and 116 ph for tests, for a total of 226 ph. So we obtain the relative code size, multiply each effort to productivity considerated (10 loc/hour).
 

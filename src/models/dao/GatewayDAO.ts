@@ -8,10 +8,10 @@ export class GatewayDAO {
   @PrimaryColumn({nullable: false})
   macAddress: string;
 
-  @Column({nullable: false})
+  @Column({nullable: true})
   name: string;
 
-  @Column({nullable: false})
+  @Column({nullable: true})
   description: string;
 
   @OneToMany(() => SensorDAO, (sensor) => sensor.gateway)

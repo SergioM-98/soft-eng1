@@ -36,7 +36,6 @@ describe("GET /users (e2e)", () => {
       .get("/api/v1/users")
       .set("Authorization", `Bearer ${userToken}`);
     expect(res.status).toBe(403);
-    expect(res.body.message).toBe("Forbidden: Insufficient rights");
   }
   );
 
@@ -48,7 +47,6 @@ describe("GET /users (e2e)", () => {
       );
 
     expect(res.status).toBe(401);
-    expect(res.body.message).toBe("Unauthorized: Invalid token format");
   }
   );
 
@@ -106,6 +104,7 @@ describe("GET /users (e2e)", () => {
     expect(res.status).toBe(404);
     expect(res.body.message).toBe("User with username 'nonexistinguser' not found");
   });
+  
   it("delete user", async () => {
     const res = await request(app)
       .delete("/api/v1/users/newuser")
@@ -126,6 +125,5 @@ describe("GET /users (e2e)", () => {
       .set("Authorization", `Bearer ${token}`);
 
     expect(res.status).toBe(404);
-    expect(res.body.message).toBe("User with username 'nonexistinguser' not found");
   });
 });

@@ -16,7 +16,7 @@ export class MeasurementRepository {
 
   //Salvo in measurement, get/store - non le chiamo cosi ma sono cosi
   async saveMeasurements(
-    measurements: MeasurementDAO[],
+    measurements: any[],
     measurementsId: number
   ): Promise<void[]> {
     measurements.forEach(entry => {
@@ -27,12 +27,12 @@ export class MeasurementRepository {
       );
     });
 
-     return Promise.all (measurements.map(entry => {this.repo.save({
+     return Promise.all (measurements.map(async (entry) => { await this.repo.save({
       measurementId: entry.measurementId,
       createdAt: entry.createdAt,
       value: entry.value,
       measurements: { measurementsId: measurementsId }
-    })}))
+    })}));
  
   }
   

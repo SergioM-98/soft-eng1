@@ -81,7 +81,7 @@ export function createGatewayDTO(
     macAddress,
     name,
     description,
-    sensors: sensors ? sensors.map((sensor) => mapSensorDAOToDTO(sensor)) : undefined
+    sensors: sensors?.length ? sensors.map((sensor) => mapSensorDAOToDTO(sensor)) : undefined
   }) as GatewayDTO;
 }
 
@@ -99,7 +99,7 @@ export function createNetworkDTO(
     code,
     name,
     description,
-    gateways: gateways ? gateways.map((gateway) => mapGatewayDAOToDTO(gateway)) : undefined
+    gateways: gateways?.length ? gateways.map((gateway) => mapGatewayDAOToDTO(gateway)) : undefined
   }) as NetworkDTO;
 }
 
@@ -131,10 +131,21 @@ export function createMeasurementDTO(
   }) as unknown as MeasurementDTO;
 }
 export function mapMeasurementDAOToDTO(measurementDAO: MeasurementDAO, stats : any): MeasurementDTO {
+
+  let isoDateString: string;
+  
+  if ((measurementDAO.createdAt as any) instanceof Date) {
+    isoDateString = ((measurementDAO.createdAt as unknown) as Date).toISOString();
+  } else {
+    try {
+      isoDateString = new Date(measurementDAO.createdAt as any).toISOString();
+    } catch (error) {
+      isoDateString = new Date().toISOString();
+    }
+  }
+
   return createMeasurementDTO(
-    (measurementDAO.createdAt as any) instanceof Date
-      ? ((measurementDAO.createdAt as unknown) as Date).toISOString()
-      : String(measurementDAO.createdAt),
+    isoDateString,
     measurementDAO.value,
     isOutlier(measurementDAO, stats)
   );
@@ -146,8 +157,9 @@ export function createMeasurementsDTO(
   stats: StatsDTO,
   measurements: MeasurementDAO[]
 ): MeasurementsDTO {
+  
   return removeNullAttributes({
-    sensorMac,
+    sensorMacAddress: sensorMac,
     stats: {
       startDate: stats.startDate,
       endDate: stats.endDate,
