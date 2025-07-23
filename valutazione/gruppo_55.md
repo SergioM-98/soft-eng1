@@ -11,9 +11,9 @@ Criteri di valutazione:
 - Personas: 2 %
 - Stories: 2 %
 - Functional requirements (FR): 15 %
-- Non‐functional requirements (NFR): 10 %
+- Non‑functional requirements (NFR): 10 %
 - Use cases: 10 %
-- UCD (User–Centered Design): 10 %
+- UCD (User‑Centered Design): 10 %
 - Glossario: 10 %
 - System design: 5 %
 - Deployment diagram: 5 %
@@ -36,37 +36,37 @@ Criteri di valutazione:
 **Griglia valutazione Acceptance Test:**
 
 | Failure | Percentuale |
-|:-------|:------------|
-| 0      | 100%        |
-| 1-5    | 95%         |
-| 6-20   | 90%         |
-| 21-40  | 80%         |
-| 41-60  | 70%         |
-| 61-80  | 60%         |
-| 80-100 | 50%         |
-| 100-149| 30%         |
-| 150-200| 20%         |
+|:-------|:-----------|
+| 0       | 100% |
+| 1‑5     | 95%  |
+| 6‑20    | 90%  |
+| 21‑40   | 80%  |
+| 41‑60   | 70%  |
+| 61‑80   | 60%  |
+| 81‑100  | 50%  |
+| 101‑149 | 30%  |
+| 150‑200 | 20%  |
 
 |   Gruppo |   Statement Coverage |   Branch Coverage |   Function Coverage |   Line Coverage |   #Fails Acceptance |   pt_Statement Cov |   pt_Branch Coverage |   pt_Function Coverage |   pt_Line Coverage |   fail_pct |   pt_acceptances |   punti |
 |---------:|---------------------:|------------------:|--------------------:|----------------:|--------------------:|-------------------:|---------------------:|-----------------------:|-------------------:|-----------:|-----------------:|--------:|
 |       55 |                  100 |              99.2 |                 100 |             100 |                   6 |                1.7 |                 1.69 |                    1.7 |                1.7 |        0.9 |             9.18 |   15.97 |
 
 ## Punteggi Task 3
-**Griglia valutazione Task 3 (Linee cambiate -> punteggio):**
+**Griglia valutazione Task 3 (linee modificate → percentuale):**
 
-| Intervallo linee modificate | Percentuale |
-|:------------------|:------------|
-| 0               | 100%        |
-| 1-50            | 95%         |
-| 51-100          | 90%         |
-| 101-200         | 80%         |
-| 201-300         | 70%         |
-| 301-400         | 60%         |
-| 401-500         | 50%         |
-| 501-600         | 40%         |
-| 601-700         | 30%         |
-| 801-900         | 20%         |
-| 901-1000        | 10%         |
+| Intervallo | Percentuale |
+|:-----------|:-----------|
+| 0             | 100% |
+| 1‑50          | 95%  |
+| 51‑100        | 90%  |
+| 101‑200       | 80%  |
+| 201‑300       | 70%  |
+| 301‑400       | 60%  |
+| 401‑500       | 50%  |
+| 501‑600       | 40%  |
+| 601‑700       | 30%  |
+| 801‑900       | 20%  |
+| 901‑1000      | 10%  |
 
 |   Gruppo |   Insertions |   Deletions |   Totale |   pct_total |   points5 |
 |---------:|-------------:|------------:|---------:|------------:|----------:|
@@ -78,24 +78,25 @@ Criteri di valutazione:
 |       55 |      100 |       3 |
 
 ## Contributo Studenti
-Il coefficiente di contributo di ciascun studente si basa sulla percentuale di commit effettuati nel proprio gruppo. Si calcola dividendo il numero di commit dello studente per il totale di commit del gruppo, ottenendo una percentuale`pct`. In un gruppo di 4 persone, le soglie per il coefficiente sono: 
-- oltre 75% → 1.5
-- tra 51% e 75% → 1.3
-- tra 36% e 50% → 1.1
-- tra 15% e 35% → 1.0
-- tra 10% e 14% → 0.9
-- tra 5% e 9% → 0.8
-- tra 0% e 4% → 0.6
+Il coefficiente di contributo di ciascun studente si basa sulla percentuale di commit effettuati nel proprio gruppo (`commit / totale_commit`).
+Gruppo di **4 persone** – soglie del coefficiente:
+- oltre 75 % → 1.5
+- 51‑75 % → 1.3
+- 36‑50 % → 1.1
+- 15‑35 % → 1.0
+- 10‑14 % → 0.9
+- 5‑9 % → 0.8
+- 0‑4 % → 0.6
 
-Per gruppi di 3 persone le soglie cambiano leggermente:
-- oltre 75%→1.5
-- 61–75%→1.2
-- 41–60%→1.1
-- 20–40%→1.0
-- 5–9%→0.8
-- 0–4%→0.6.
+Gruppo di **3 persone** – soglie:
+- oltre 75 % → 1.5
+- 61‑75 % → 1.2
+- 41‑60 % → 1.1
+- 20‑40 % → 1.0
+- 5‑9 % → 0.8
+- 0‑4 % → 0.6
 
-Il coefficiente catme e quello dei commit vengono sommati con un peso 0.8 per catme e 0.2 per commit e vengono scalati: il più alto diventa 1 mentre gli altri sono scalati di conseguenza
+Il coefficiente catme pesa 0.8, quello dei commit 0.2, poi si scala in modo che il valore più alto del gruppo valga 1 e gli altri proporzionalmente.
 
 |     ID | Cognome   | Nome           |   coefficiente catme |   commit |   coefficiente commit |   coefficiente progetto scalato |
 |-------:|:----------|:---------------|---------------------:|---------:|----------------------:|--------------------------------:|
@@ -104,10 +105,16 @@ Il coefficiente catme e quello dei commit vengono sommati con un peso 0.8 per ca
 | 336415 | RROTANI   | ROKI           |                 1    |       36 |                     1 |                            0.98 |
 | 346253 | MAESTRALE | SERGIO         |                 1.01 |       53 |                     1 |                            0.99 |
 
+## Calcolo voti individuali
+Per ciascun appello: `0,6 × voto esame + 0,4 × voto progetto`.
+- Se il voto esame è **< 18** il risultato è **INS** (insufficiente).
+- Se il totale è **≥ 32,5** viene assegnato **30 L**.
+- Gli studenti con `esperimento = 1` ricevono **+1 punto** sul voto finale dell’appello (senza superare 30).
+
 ## Voti Studenti
-|     ID | Cognome   | Nome           |   voto progetto |   esperimento | voto primo appello   | voto finale primo appello   |
-|-------:|:----------|:---------------|----------------:|--------------:|:---------------------|:----------------------------|
-| 345027 | VRETO     | ERESTINA       |           30.51 |             1 |                      |                             |
-| 345220 | IANNELLO  | FILIPPO SIMONE |           30.82 |             0 |                      |                             |
-| 336415 | RROTANI   | ROKI           |           30.2  |             0 |                      |                             |
-| 346253 | MAESTRALE | SERGIO         |           30.51 |             1 | 26.0                 | 29                          |
+|     ID | Cognome   | Nome           |   voto progetto |   esperimento | voto primo appello   | voto finale primo appello   | voto secondo appello   | voto finale secondo appello   |
+|-------:|:----------|:---------------|----------------:|--------------:|:---------------------|:----------------------------|:-----------------------|:------------------------------|
+| 345027 | VRETO     | ERESTINA       |           30.51 |             1 |                      |                             | 27,67                  | 30                            |
+| 345220 | IANNELLO  | FILIPPO SIMONE |           30.82 |             0 |                      |                             | 21,83                  | 26                            |
+| 336415 | RROTANI   | ROKI           |           30.2  |             0 |                      |                             | 10,50                  | INS                           |
+| 346253 | MAESTRALE | SERGIO         |           30.51 |             1 | 26,00                | 29                          |                        |                               |
