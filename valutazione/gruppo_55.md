@@ -112,9 +112,9 @@ Per ciascun appello: `0,6 × voto esame + 0,4 × voto progetto`.
 - Gli studenti con `esperimento = 1` ricevono **+1 punto** sul voto finale dell’appello (senza superare 30).
 
 ## Voti Studenti
-|     ID | Cognome   | Nome           |   voto progetto |   esperimento | voto primo appello   | voto finale primo appello   | voto secondo appello   | voto finale secondo appello   |
-|-------:|:----------|:---------------|----------------:|--------------:|:---------------------|:----------------------------|:-----------------------|:------------------------------|
-| 345027 | VRETO     | ERESTINA       |           30.51 |             1 |                      |                             | 27,67                  | 30                            |
-| 345220 | IANNELLO  | FILIPPO SIMONE |           30.82 |             0 |                      |                             | 21,83                  | 26                            |
-| 336415 | RROTANI   | ROKI           |           30.2  |             0 |                      |                             | 10,50                  | INS                           |
-| 346253 | MAESTRALE | SERGIO         |           30.51 |             1 | 26,00                | 29                          |                        |                               |
+|     ID | Cognome   | Nome           |   voto progetto |   esperimento | voto primo appello   | voto finale primo appello   | voto secondo appello   | voto finale secondo appello   | voto terzo appello            | voto finale terzo appello     |
+|-------:|:----------|:---------------|----------------:|--------------:|:---------------------|:----------------------------|:-----------------------|:------------------------------|:------------------------------|:------------------------------|
+| 345027 | VRETO     | ERESTINA       |           30.51 |             1 |                      |                             | 27,67                  | 30                            |                               |                               |
+| 345220 | IANNELLO  | FILIPPO SIMONE |           30.82 |             0 |                      |                             | 21,83                  | 26                            |                               |                               |
+| 336415 | RROTANI   | ROKI           |           30.2  |             0 |                      |                             | 10,50                  | INS                           | 18,23                         |  24                           |
+| 346253 | MAESTRALE | SERGIO         |           30.51 |             1 | 26,00                | 29                          |                        |                               |                               |                               |
